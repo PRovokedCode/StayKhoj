@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+@theme {
+  /* ─── Colors (DESIGN.md §10) ─── */
+  --color-*: initial;
+  --color-cream: #EFE9D9;
+  --color-cream-2: #E4DCC4;
+  --color-ink: #0F0F0F;
+  --color-ink-2: #2A2A2A;
+  --color-green: #1F8A4C;
+  --color-green-dark: #136636;
+  --color-pink: #F06CA8;
+  --color-pink-dark: #D14E8B;
+  --color-orange: #E85A1F;
+  --color-yellow: #F5C518;
+
+  /* ─── Typography (DESIGN.md §3 & §10) ─── */
+  --font-*: initial;
+  --font-display: "Archivo Black", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-display-xl: clamp(2.5rem, 7vw, 5rem);
+  --text-display-xl--line-height: 1.0;
+
+  --text-display-lg: clamp(2rem, 5vw, 3.25rem);
+  --text-display-lg--line-height: 1.0;
+
+  --text-display-md: clamp(1.5rem, 3.5vw, 2.25rem);
+  --text-display-md--line-height: 1.05;
+
+  --text-display-sm: 1.25rem;
+  --text-display-sm--line-height: 1.1;
+
+  --text-stat: clamp(1.75rem, 4vw, 2.5rem);
+  --text-stat--line-height: 1.0;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.5;
+  --text-body-lg--font-weight: 400;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-body--font-weight: 400;
+
+  --text-body-strong: 1rem;
+  --text-body-strong--line-height: 1.4;
+  --text-body-strong--font-weight: 700;
+
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.2;
+  --text-label--font-weight: 500;
+  --text-label--letter-spacing: 0.08em;
+
+  --text-kicker: 0.75rem;
+  --text-kicker--line-height: 1.2;
+  --text-kicker--font-weight: 500;
+  --text-kicker--letter-spacing: 0.14em;
+
+  /* ─── Radii (DESIGN.md §4 & §10) ─── */
+  --radius-*: initial;
+  --radius-none: 0px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* ─── Hard Offset Shadows (DESIGN.md §4 & §10) ─── */
+  --shadow-*: initial;
+  --shadow-none: none;
+  --shadow-sm: 3px 3px 0 #0F0F0F;
+  --shadow-md: 5px 5px 0 #0F0F0F;
+  --shadow-lg: 8px 8px 0 #0F0F0F;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .nb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 20px;
+    border: 3px solid var(--color-ink);
+    border-radius: 0;
+    box-shadow: var(--shadow-sm);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    transition: transform 120ms linear, box-shadow 120ms linear;
+  }
+
+  .nb-btn:focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 3px 3px 0 var(--color-yellow);
+  }
+
+  .nb-btn:disabled {
+    background-color: var(--color-cream-2);
+    color: var(--color-ink-2);
+    border-color: var(--color-ink-2);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .nb-input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    border: 3px solid var(--color-ink);
+    border-radius: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    transition: box-shadow 120ms linear;
+  }
+
+  .nb-input::placeholder {
+    color: var(--color-ink-2);
+    opacity: 0.8;
+  }
+
+  .nb-input:focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 3px 3px 0 var(--color-yellow);
+  }
+
+  .nb-input:disabled {
+    background-color: var(--color-cream-2);
+    color: var(--color-ink-2);
+    border-color: var(--color-ink-2);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .nb-card {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    border: 3px solid var(--color-ink);
+    border-radius: 0;
+    box-shadow: var(--shadow-md);
+  }
+
+  .nb-card-featured {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    border: 4px solid var(--color-ink);
+    border-radius: 0;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .nb-card-selected {
+    box-shadow: 5px 5px 0 var(--color-pink), 5px 5px 0 3px var(--color-ink);
+  }
+}
+
+/* ─── Leaflet neo-brutalist styling (DESIGN.md §6) ─── */
+.sk-map-container .leaflet-control-zoom {
+  border: 3px solid var(--color-ink);
+  border-radius: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.sk-map-container .leaflet-control-zoom a {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  border-radius: 0;
+  border-bottom: 2px solid var(--color-ink);
+  font-family: var(--font-display);
+  width: 34px;
+  height: 34px;
+  line-height: 32px;
+}
+
+.sk-map-container .leaflet-control-zoom a:last-child {
+  border-bottom: none;
+}
+
+.sk-map-container .leaflet-control-attribution {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border-top: 2px solid var(--color-ink);
+  border-left: 2px solid var(--color-ink);
+  padding: 2px 6px;
+}
+
+.sk-map-container .leaflet-control-attribution a {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+
+.sk-map-container .leaflet-popup-content-wrapper {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  border: 3px solid var(--color-ink);
+  border-radius: 0;
+  box-shadow: var(--shadow-sm);
+  padding: 0;
+}
+
+.sk-map-container .leaflet-popup-content {
+  margin: 12px;
+  font-family: var(--font-body);
+}
+
+.sk-map-container .leaflet-popup-tip {
+  background-color: var(--color-cream);
+  border-right: 3px solid var(--color-ink);
+  border-bottom: 3px solid var(--color-ink);
+  box-shadow: none;
+}
+
+.sk-map-container .leaflet-popup-close-button {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  padding: 4px 6px;
+}
+
+.sk-marker-pin {
+  width: 28px;
+  height: 28px;
+  background-color: var(--color-pink);
+  border: 3px solid var(--color-ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.sk-marker-pin--selected {
+  background-color: var(--color-yellow);
+}
+
+.sk-marker-search {
+  width: 28px;
+  height: 28px;
+  background-color: var(--color-ink);
+  border: 3px solid var(--color-ink);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sk-marker-search__dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-cream);
+  border-radius: 50%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nb-btn:not(:disabled):hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.nb-btn:not(:disabled):active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-btn,
+  .nb-input {
+    transition: none;
+  }
+
+  .nb-btn:not(:disabled):hover,
+  .nb-btn:not(:disabled):active {
+    transform: none;
+  }
+}

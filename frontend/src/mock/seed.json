@@ -1,0 +1,622 @@
+{
+  "_README": "MOCK DATA ONLY. Coordinates are approximate. Images are picsum.photos placeholders. All users share the mock password below. Never use this file with a real backend.",
+  "mockPassword": "Password@123",
+  "users": [
+    {
+      "_id": "u_admin",
+      "name": "StayKhoj Admin",
+      "email": "admin@staykhoj.test",
+      "phone": "9876500000",
+      "role": "admin",
+      "isActive": true,
+      "createdAt": "2026-09-15T09:00:00.000Z"
+    },
+    {
+      "_id": "u_owner1",
+      "name": "Ramesh Sharma",
+      "email": "ramesh@staykhoj.test",
+      "phone": "9876500001",
+      "role": "owner",
+      "isActive": true,
+      "createdAt": "2026-09-15T09:00:00.000Z"
+    },
+    {
+      "_id": "u_owner2",
+      "name": "Sunita Verma",
+      "email": "sunita@staykhoj.test",
+      "phone": "9876500002",
+      "role": "owner",
+      "isActive": true,
+      "createdAt": "2026-09-15T09:00:00.000Z"
+    },
+    {
+      "_id": "u_seeker1",
+      "name": "Aarav Mehta",
+      "email": "aarav@staykhoj.test",
+      "phone": "9876500011",
+      "role": "seeker",
+      "isActive": true,
+      "createdAt": "2026-09-15T09:00:00.000Z"
+    },
+    {
+      "_id": "u_seeker2",
+      "name": "Priya Singh",
+      "email": "priya@staykhoj.test",
+      "phone": "9876500012",
+      "role": "seeker",
+      "isActive": true,
+      "createdAt": "2026-09-15T09:00:00.000Z"
+    }
+  ],
+  "listings": [
+    {
+      "_id": "lst_001",
+      "owner": "u_owner1",
+      "title": "Sunrise PG for Boys",
+      "description": "Quiet lane, 5 minutes from the main road. No smoking. Fixed meal timings.",
+      "rent": 5500,
+      "deposit": 5500,
+      "sharingType": "double",
+      "genderPreference": "boys",
+      "food": "with meals",
+      "amenities": [
+        "Wi-Fi",
+        "AC",
+        "laundry",
+        "power backup"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_001-1/800/600",
+        "https://picsum.photos/seed/lst_001-2/800/600",
+        "https://picsum.photos/seed/lst_001-3/800/600"
+      ],
+      "address": "Sitapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8433,
+          26.7733
+        ]
+      },
+      "status": "active",
+      "rejectionReason": null,
+      "createdAt": "2026-10-02T10:00:00.000Z",
+      "updatedAt": "2026-10-03T10:00:00.000Z",
+      "reviewCount": 2,
+      "avgRating": 4.5
+    },
+    {
+      "_id": "lst_002",
+      "owner": "u_owner1",
+      "title": "Green Nest PG",
+      "description": "Spacious rooms with study tables. Visitors allowed in common area only.",
+      "rent": 6200,
+      "deposit": 6200,
+      "sharingType": "double",
+      "genderPreference": "any",
+      "food": "with meals",
+      "amenities": [
+        "Wi-Fi",
+        "laundry",
+        "parking"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_002-1/800/600",
+        "https://picsum.photos/seed/lst_002-2/800/600",
+        "https://picsum.photos/seed/lst_002-3/800/600"
+      ],
+      "address": "Sitapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8473,
+          26.7793
+        ]
+      },
+      "status": "active",
+      "rejectionReason": null,
+      "createdAt": "2026-10-03T10:00:00.000Z",
+      "updatedAt": "2026-10-04T10:00:00.000Z",
+      "reviewCount": 1,
+      "avgRating": 4.0
+    },
+    {
+      "_id": "lst_003",
+      "owner": "u_owner2",
+      "title": "City Stay Girls PG",
+      "description": "Safe locality with a caretaker on site. Gate closes at 10 PM.",
+      "rent": 4800,
+      "deposit": 4800,
+      "sharingType": "triple",
+      "genderPreference": "girls",
+      "food": "with meals",
+      "amenities": [
+        "Wi-Fi",
+        "power backup"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_003-1/800/600",
+        "https://picsum.photos/seed/lst_003-2/800/600",
+        "https://picsum.photos/seed/lst_003-3/800/600"
+      ],
+      "address": "Ramchandrapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.867,
+          26.774
+        ]
+      },
+      "status": "active",
+      "rejectionReason": null,
+      "createdAt": "2026-10-04T10:00:00.000Z",
+      "updatedAt": "2026-10-05T10:00:00.000Z",
+      "reviewCount": 2,
+      "avgRating": 4.5
+    },
+    {
+      "_id": "lst_004",
+      "owner": "u_owner2",
+      "title": "Scholars Nest",
+      "description": "Private rooms with attached bath. Shared kitchen on every floor.",
+      "rent": 7500,
+      "deposit": 10000,
+      "sharingType": "single",
+      "genderPreference": "any",
+      "food": "kitchen",
+      "amenities": [
+        "Wi-Fi",
+        "AC",
+        "laundry",
+        "power backup",
+        "parking"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_004-1/800/600",
+        "https://picsum.photos/seed/lst_004-2/800/600",
+        "https://picsum.photos/seed/lst_004-3/800/600"
+      ],
+      "address": "Jagatpura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8571,
+          26.8266
+        ]
+      },
+      "status": "active",
+      "rejectionReason": null,
+      "createdAt": "2026-10-05T10:00:00.000Z",
+      "updatedAt": "2026-10-06T10:00:00.000Z",
+      "reviewCount": 1,
+      "avgRating": 5.0
+    },
+    {
+      "_id": "lst_005",
+      "owner": "u_owner1",
+      "title": "Malviya Comfort PG",
+      "description": "Near market and bus stop. Meals available at nearby messes.",
+      "rent": 6800,
+      "deposit": 6800,
+      "sharingType": "double",
+      "genderPreference": "boys",
+      "food": "without meals",
+      "amenities": [
+        "Wi-Fi",
+        "AC",
+        "parking"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_005-1/800/600",
+        "https://picsum.photos/seed/lst_005-2/800/600",
+        "https://picsum.photos/seed/lst_005-3/800/600"
+      ],
+      "address": "Malviya Nagar, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8123,
+          26.8537
+        ]
+      },
+      "status": "active",
+      "rejectionReason": null,
+      "createdAt": "2026-10-06T10:00:00.000Z",
+      "updatedAt": "2026-10-07T10:00:00.000Z",
+      "reviewCount": 1,
+      "avgRating": 3.0
+    },
+    {
+      "_id": "lst_006",
+      "owner": "u_owner2",
+      "title": "Lakshmi Girls Hostel",
+      "description": "Women-only hostel with warden. Home-style food.",
+      "rent": 5200,
+      "deposit": 5200,
+      "sharingType": "triple",
+      "genderPreference": "girls",
+      "food": "with meals",
+      "amenities": [
+        "Wi-Fi",
+        "laundry",
+        "power backup"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_006-1/800/600",
+        "https://picsum.photos/seed/lst_006-2/800/600",
+        "https://picsum.photos/seed/lst_006-3/800/600"
+      ],
+      "address": "Mansarovar, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.7645,
+          26.8449
+        ]
+      },
+      "status": "active",
+      "rejectionReason": null,
+      "createdAt": "2026-10-07T10:00:00.000Z",
+      "updatedAt": "2026-10-08T10:00:00.000Z",
+      "reviewCount": 1,
+      "avgRating": 4.0
+    },
+    {
+      "_id": "lst_007",
+      "owner": "u_owner1",
+      "title": "Vaishali Executive Stay",
+      "description": "Premium single rooms for working professionals. Housekeeping included.",
+      "rent": 9000,
+      "deposit": 18000,
+      "sharingType": "single",
+      "genderPreference": "any",
+      "food": "with meals",
+      "amenities": [
+        "Wi-Fi",
+        "AC",
+        "laundry",
+        "power backup",
+        "parking"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_007-1/800/600",
+        "https://picsum.photos/seed/lst_007-2/800/600",
+        "https://picsum.photos/seed/lst_007-3/800/600"
+      ],
+      "address": "Vaishali Nagar, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.7273,
+          26.9124
+        ]
+      },
+      "status": "active",
+      "rejectionReason": null,
+      "createdAt": "2026-10-08T10:00:00.000Z",
+      "updatedAt": "2026-10-09T10:00:00.000Z",
+      "reviewCount": 0,
+      "avgRating": 0
+    },
+    {
+      "_id": "lst_008",
+      "owner": "u_owner2",
+      "title": "Durgapura Budget PG",
+      "description": "Basic and affordable. Close to the metro line.",
+      "rent": 3500,
+      "deposit": 3500,
+      "sharingType": "triple",
+      "genderPreference": "boys",
+      "food": "without meals",
+      "amenities": [
+        "Wi-Fi"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_008-1/800/600",
+        "https://picsum.photos/seed/lst_008-2/800/600",
+        "https://picsum.photos/seed/lst_008-3/800/600"
+      ],
+      "address": "Durgapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.794,
+          26.859
+        ]
+      },
+      "status": "active",
+      "rejectionReason": null,
+      "createdAt": "2026-10-09T10:00:00.000Z",
+      "updatedAt": "2026-10-10T10:00:00.000Z",
+      "reviewCount": 1,
+      "avgRating": 3.0
+    },
+    {
+      "_id": "lst_009",
+      "owner": "u_owner2",
+      "title": "Campus Corner PG",
+      "description": "Self-cooking kitchen allowed. Walking distance from the university.",
+      "rent": 4200,
+      "deposit": 4200,
+      "sharingType": "double",
+      "genderPreference": "any",
+      "food": "kitchen",
+      "amenities": [
+        "Wi-Fi",
+        "laundry"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_009-1/800/600",
+        "https://picsum.photos/seed/lst_009-2/800/600",
+        "https://picsum.photos/seed/lst_009-3/800/600"
+      ],
+      "address": "Ramchandrapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.876,
+          26.765
+        ]
+      },
+      "status": "active",
+      "rejectionReason": null,
+      "createdAt": "2026-10-10T10:00:00.000Z",
+      "updatedAt": "2026-10-11T10:00:00.000Z",
+      "reviewCount": 1,
+      "avgRating": 4.0
+    },
+    {
+      "_id": "lst_010",
+      "owner": "u_owner1",
+      "title": "Jagatpura Heights",
+      "description": "New property, rooms ready from next month.",
+      "rent": 6000,
+      "deposit": 6000,
+      "sharingType": "double",
+      "genderPreference": "girls",
+      "food": "with meals",
+      "amenities": [
+        "Wi-Fi",
+        "AC"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_010-1/800/600",
+        "https://picsum.photos/seed/lst_010-2/800/600",
+        "https://picsum.photos/seed/lst_010-3/800/600"
+      ],
+      "address": "Jagatpura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8621,
+          26.8306
+        ]
+      },
+      "status": "pending",
+      "rejectionReason": null,
+      "createdAt": "2026-10-11T10:00:00.000Z",
+      "updatedAt": "2026-10-12T10:00:00.000Z",
+      "reviewCount": 0,
+      "avgRating": 0
+    },
+    {
+      "_id": "lst_011",
+      "owner": "u_owner2",
+      "title": "Mansarovar Home Stay",
+      "description": "Independent house with two rooms for rent.",
+      "rent": 5000,
+      "deposit": 5000,
+      "sharingType": "single",
+      "genderPreference": "any",
+      "food": "without meals",
+      "amenities": [
+        "Wi-Fi",
+        "parking"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_011-1/800/600",
+        "https://picsum.photos/seed/lst_011-2/800/600",
+        "https://picsum.photos/seed/lst_011-3/800/600"
+      ],
+      "address": "Mansarovar, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.7685,
+          26.8389
+        ]
+      },
+      "status": "pending",
+      "rejectionReason": null,
+      "createdAt": "2026-10-12T10:00:00.000Z",
+      "updatedAt": "2026-10-13T10:00:00.000Z",
+      "reviewCount": 0,
+      "avgRating": 0
+    },
+    {
+      "_id": "lst_012",
+      "owner": "u_owner1",
+      "title": "Quick Stay PG",
+      "description": "Cheap rooms available.",
+      "rent": 2500,
+      "deposit": 2500,
+      "sharingType": "triple",
+      "genderPreference": "boys",
+      "food": "without meals",
+      "amenities": [],
+      "images": [
+        "https://picsum.photos/seed/lst_012-1/800/600",
+        "https://picsum.photos/seed/lst_012-2/800/600",
+        "https://picsum.photos/seed/lst_012-3/800/600"
+      ],
+      "address": "Sitapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8333,
+          26.7833
+        ]
+      },
+      "status": "rejected",
+      "rejectionReason": "Photos do not match the listed address. Please upload clear photos of the property.",
+      "createdAt": "2026-10-13T10:00:00.000Z",
+      "updatedAt": "2026-10-14T10:00:00.000Z",
+      "reviewCount": 0,
+      "avgRating": 0
+    }
+  ],
+  "reviews": [
+    {
+      "_id": "rev_001",
+      "listing": "lst_001",
+      "user": "u_seeker1",
+      "rating": 4,
+      "comment": "Good food and clean rooms.",
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "updatedAt": "2026-10-20T10:00:00.000Z"
+    },
+    {
+      "_id": "rev_002",
+      "listing": "lst_001",
+      "user": "u_seeker2",
+      "rating": 5,
+      "comment": "Owner is cooperative.",
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "updatedAt": "2026-10-20T10:00:00.000Z"
+    },
+    {
+      "_id": "rev_003",
+      "listing": "lst_002",
+      "user": "u_seeker1",
+      "rating": 4,
+      "comment": "Spacious rooms, fair price.",
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "updatedAt": "2026-10-20T10:00:00.000Z"
+    },
+    {
+      "_id": "rev_004",
+      "listing": "lst_003",
+      "user": "u_seeker2",
+      "rating": 5,
+      "comment": "Feels very safe and the caretaker is helpful.",
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "updatedAt": "2026-10-20T10:00:00.000Z"
+    },
+    {
+      "_id": "rev_005",
+      "listing": "lst_003",
+      "user": "u_seeker1",
+      "rating": 4,
+      "comment": "Food is decent. Wi-Fi is sometimes slow.",
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "updatedAt": "2026-10-20T10:00:00.000Z"
+    },
+    {
+      "_id": "rev_006",
+      "listing": "lst_004",
+      "user": "u_seeker2",
+      "rating": 5,
+      "comment": "Worth the price for a private room.",
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "updatedAt": "2026-10-20T10:00:00.000Z"
+    },
+    {
+      "_id": "rev_007",
+      "listing": "lst_005",
+      "user": "u_seeker1",
+      "rating": 3,
+      "comment": "Location is great but rooms are small.",
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "updatedAt": "2026-10-20T10:00:00.000Z"
+    },
+    {
+      "_id": "rev_008",
+      "listing": "lst_006",
+      "user": "u_seeker2",
+      "rating": 4,
+      "comment": "Warden is strict but it is safe.",
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "updatedAt": "2026-10-20T10:00:00.000Z"
+    },
+    {
+      "_id": "rev_009",
+      "listing": "lst_008",
+      "user": "u_seeker1",
+      "rating": 3,
+      "comment": "Basic but affordable.",
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "updatedAt": "2026-10-20T10:00:00.000Z"
+    },
+    {
+      "_id": "rev_010",
+      "listing": "lst_009",
+      "user": "u_seeker2",
+      "rating": 4,
+      "comment": "Kitchen access is a big plus.",
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "updatedAt": "2026-10-20T10:00:00.000Z"
+    }
+  ],
+  "inquiries": [
+    {
+      "_id": "inq_001",
+      "listing": "lst_001",
+      "seeker": "u_seeker1",
+      "owner": "u_owner1",
+      "message": "Is a double room available from 1 December?",
+      "status": "new",
+      "createdAt": "2026-11-01T10:00:00.000Z",
+      "updatedAt": "2026-11-01T10:00:00.000Z"
+    },
+    {
+      "_id": "inq_002",
+      "listing": "lst_003",
+      "seeker": "u_seeker2",
+      "owner": "u_owner2",
+      "message": "Is the gate timing flexible for working hours?",
+      "status": "contacted",
+      "createdAt": "2026-11-01T10:00:00.000Z",
+      "updatedAt": "2026-11-01T10:00:00.000Z"
+    },
+    {
+      "_id": "inq_003",
+      "listing": "lst_004",
+      "seeker": "u_seeker1",
+      "owner": "u_owner2",
+      "message": "Can I visit this Saturday?",
+      "status": "closed",
+      "createdAt": "2026-11-01T10:00:00.000Z",
+      "updatedAt": "2026-11-01T10:00:00.000Z"
+    },
+    {
+      "_id": "inq_004",
+      "listing": "lst_002",
+      "seeker": "u_seeker2",
+      "owner": "u_owner1",
+      "message": "Are meals included in the rent?",
+      "status": "new",
+      "createdAt": "2026-11-01T10:00:00.000Z",
+      "updatedAt": "2026-11-01T10:00:00.000Z"
+    }
+  ],
+  "shortlists": [
+    {
+      "_id": "sl_001",
+      "seeker": "u_seeker1",
+      "listing": "lst_001",
+      "createdAt": "2026-11-02T10:00:00.000Z"
+    },
+    {
+      "_id": "sl_002",
+      "seeker": "u_seeker1",
+      "listing": "lst_004",
+      "createdAt": "2026-11-02T11:00:00.000Z"
+    },
+    {
+      "_id": "sl_003",
+      "seeker": "u_seeker2",
+      "listing": "lst_003",
+      "createdAt": "2026-11-03T10:00:00.000Z"
+    }
+  ]
+}
