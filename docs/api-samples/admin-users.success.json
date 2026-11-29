@@ -1,0 +1,56 @@
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "u_admin",
+      "name": "StayKhoj Admin",
+      "email": "admin@staykhoj.test",
+      "phone": "9876500000",
+      "role": "admin",
+      "isActive": true,
+      "createdAt": "2026-09-15T09:00:00.000Z"
+    },
+    {
+      "_id": "u_owner1",
+      "name": "Ramesh Sharma",
+      "email": "ramesh@staykhoj.test",
+      "phone": "9876500001",
+      "role": "owner",
+      "isActive": true,
+      "createdAt": "2026-09-15T09:00:00.000Z"
+    },
+    {
+      "_id": "u_owner2",
+      "name": "Sunita Verma",
+      "email": "sunita@staykhoj.test",
+      "phone": "9876500002",
+      "role": "owner",
+      "isActive": true,
+      "createdAt": "2026-09-15T09:00:00.000Z"
+    },
+    {
+      "_id": "u_seeker1",
+      "name": "Aarav Mehta",
+      "email": "aarav@staykhoj.test",
+      "phone": "9876500011",
+      "role": "seeker",
+      "isActive": true,
+      "createdAt": "2026-09-15T09:00:00.000Z"
+    },
+    {
+      "_id": "u_seeker2",
+      "name": "Priya Singh",
+      "email": "priya@staykhoj.test",
+      "phone": "9876500012",
+      "role": "seeker",
+      "isActive": true,
+      "createdAt": "2026-09-15T09:00:00.000Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 5,
+    "totalPages": 1
+  }
+}

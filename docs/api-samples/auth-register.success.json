@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "data": {
+    "user": {
+      "_id": "u_101",
+      "name": "Vikram Rao",
+      "email": "vikram@staykhoj.test",
+      "phone": "9876543210",
+      "role": "owner",
+      "isActive": true,
+      "createdAt": "2026-11-29T07:31:49.067Z"
+    }
+  }
+}

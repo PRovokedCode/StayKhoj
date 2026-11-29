@@ -1,0 +1,74 @@
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "inq_102",
+      "listing": {
+        "_id": "lst_001",
+        "title": "Sunrise PG for Boys"
+      },
+      "seeker": {
+        "_id": "u_seeker1",
+        "name": "Aarav Mehta",
+        "email": "aarav@staykhoj.test",
+        "phone": "9876500011"
+      },
+      "owner": {
+        "_id": "u_owner1",
+        "name": "Ramesh Sharma"
+      },
+      "message": "Is a double room available next month?",
+      "status": "new",
+      "createdAt": "2026-11-29T07:31:49.086Z",
+      "updatedAt": "2026-11-29T07:31:49.086Z"
+    },
+    {
+      "_id": "inq_001",
+      "listing": {
+        "_id": "lst_001",
+        "title": "Sunrise PG for Boys"
+      },
+      "seeker": {
+        "_id": "u_seeker1",
+        "name": "Aarav Mehta",
+        "email": "aarav@staykhoj.test",
+        "phone": "9876500011"
+      },
+      "owner": {
+        "_id": "u_owner1",
+        "name": "Ramesh Sharma"
+      },
+      "message": "Is a double room available from 1 December?",
+      "status": "new",
+      "createdAt": "2026-11-01T10:00:00.000Z",
+      "updatedAt": "2026-11-01T10:00:00.000Z"
+    },
+    {
+      "_id": "inq_004",
+      "listing": {
+        "_id": "lst_002",
+        "title": "Green Nest PG"
+      },
+      "seeker": {
+        "_id": "u_seeker2",
+        "name": "Priya Singh",
+        "email": "priya@staykhoj.test",
+        "phone": "9876500012"
+      },
+      "owner": {
+        "_id": "u_owner1",
+        "name": "Ramesh Sharma"
+      },
+      "message": "Are meals included in the rent?",
+      "status": "new",
+      "createdAt": "2026-11-01T10:00:00.000Z",
+      "updatedAt": "2026-11-01T10:00:00.000Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 3,
+    "totalPages": 1
+  }
+}

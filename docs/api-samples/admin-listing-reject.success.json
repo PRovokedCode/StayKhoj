@@ -1,0 +1,41 @@
+{
+  "success": true,
+  "data": {
+    "_id": "lst_010",
+    "owner": {
+      "_id": "u_owner1",
+      "name": "Ramesh Sharma",
+      "phone": "9876500001"
+    },
+    "title": "Jagatpura Heights",
+    "description": "New property, rooms ready from next month.",
+    "rent": 6000,
+    "deposit": 6000,
+    "sharingType": "double",
+    "genderPreference": "girls",
+    "food": "with meals",
+    "amenities": [
+      "Wi-Fi",
+      "AC"
+    ],
+    "images": [
+      "https://picsum.photos/seed/lst_010-1/800/600",
+      "https://picsum.photos/seed/lst_010-2/800/600",
+      "https://picsum.photos/seed/lst_010-3/800/600"
+    ],
+    "address": "Jagatpura, Jaipur, Rajasthan",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        75.8621,
+        26.8306
+      ]
+    },
+    "status": "rejected",
+    "rejectionReason": "Photos do not show room interiors clearly.",
+    "avgRating": 0,
+    "reviewCount": 0,
+    "createdAt": "2026-10-11T10:00:00.000Z",
+    "updatedAt": "2026-11-29T07:31:49.096Z"
+  }
+}

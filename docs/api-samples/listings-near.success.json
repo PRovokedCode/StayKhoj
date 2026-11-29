@@ -1,0 +1,119 @@
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "lst_001",
+      "owner": {
+        "_id": "u_owner1",
+        "name": "Ramesh Sharma"
+      },
+      "title": "Sunrise PG for Boys",
+      "rent": 5500,
+      "deposit": 5500,
+      "sharingType": "double",
+      "genderPreference": "boys",
+      "food": "with meals",
+      "amenities": [
+        "Wi-Fi",
+        "AC",
+        "laundry",
+        "power backup"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_001-1/800/600",
+        "https://picsum.photos/seed/lst_001-2/800/600",
+        "https://picsum.photos/seed/lst_001-3/800/600"
+      ],
+      "address": "Sitapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8433,
+          26.7733
+        ]
+      },
+      "status": "active",
+      "avgRating": 4.5,
+      "reviewCount": 2,
+      "createdAt": "2026-10-02T10:00:00.000Z",
+      "distanceKm": 0
+    },
+    {
+      "_id": "lst_002",
+      "owner": {
+        "_id": "u_owner1",
+        "name": "Ramesh Sharma"
+      },
+      "title": "Green Nest PG",
+      "rent": 6200,
+      "deposit": 6200,
+      "sharingType": "double",
+      "genderPreference": "any",
+      "food": "with meals",
+      "amenities": [
+        "Wi-Fi",
+        "laundry",
+        "parking"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_002-1/800/600",
+        "https://picsum.photos/seed/lst_002-2/800/600",
+        "https://picsum.photos/seed/lst_002-3/800/600"
+      ],
+      "address": "Sitapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8473,
+          26.7793
+        ]
+      },
+      "status": "active",
+      "avgRating": 4,
+      "reviewCount": 1,
+      "createdAt": "2026-10-03T10:00:00.000Z",
+      "distanceKm": 0.7763976356150041
+    },
+    {
+      "_id": "lst_003",
+      "owner": {
+        "_id": "u_owner2",
+        "name": "Sunita Verma"
+      },
+      "title": "City Stay Girls PG",
+      "rent": 4800,
+      "deposit": 4800,
+      "sharingType": "triple",
+      "genderPreference": "girls",
+      "food": "with meals",
+      "amenities": [
+        "Wi-Fi",
+        "power backup"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_003-1/800/600",
+        "https://picsum.photos/seed/lst_003-2/800/600",
+        "https://picsum.photos/seed/lst_003-3/800/600"
+      ],
+      "address": "Ramchandrapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.867,
+          26.774
+        ]
+      },
+      "status": "active",
+      "avgRating": 4.5,
+      "reviewCount": 2,
+      "createdAt": "2026-10-04T10:00:00.000Z",
+      "distanceKm": 2.354082405043589
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 6,
+    "total": 3,
+    "totalPages": 1
+  }
+}

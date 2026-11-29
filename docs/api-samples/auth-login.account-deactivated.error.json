@@ -1,0 +1,10 @@
+{
+  "httpStatus": 403,
+  "body": {
+    "success": false,
+    "error": {
+      "code": "ACCOUNT_DEACTIVATED",
+      "message": "Your account has been deactivated. Contact an administrator."
+    }
+  }
+}

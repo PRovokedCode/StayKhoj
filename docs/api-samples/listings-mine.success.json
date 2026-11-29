@@ -1,0 +1,243 @@
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "lst_012",
+      "owner": {
+        "_id": "u_owner1",
+        "name": "Ramesh Sharma",
+        "phone": "9876500001"
+      },
+      "title": "Quick Stay PG",
+      "description": "Cheap rooms available.",
+      "rent": 2500,
+      "deposit": 2500,
+      "sharingType": "triple",
+      "genderPreference": "boys",
+      "food": "without meals",
+      "amenities": [],
+      "images": [
+        "https://picsum.photos/seed/lst_012-1/800/600",
+        "https://picsum.photos/seed/lst_012-2/800/600",
+        "https://picsum.photos/seed/lst_012-3/800/600"
+      ],
+      "address": "Sitapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8333,
+          26.7833
+        ]
+      },
+      "status": "rejected",
+      "rejectionReason": "Photos do not match the listed address. Please upload clear photos of the property.",
+      "avgRating": 0,
+      "reviewCount": 0,
+      "createdAt": "2026-10-13T10:00:00.000Z",
+      "updatedAt": "2026-10-14T10:00:00.000Z"
+    },
+    {
+      "_id": "lst_010",
+      "owner": {
+        "_id": "u_owner1",
+        "name": "Ramesh Sharma",
+        "phone": "9876500001"
+      },
+      "title": "Jagatpura Heights",
+      "description": "New property, rooms ready from next month.",
+      "rent": 6000,
+      "deposit": 6000,
+      "sharingType": "double",
+      "genderPreference": "girls",
+      "food": "with meals",
+      "amenities": [
+        "Wi-Fi",
+        "AC"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_010-1/800/600",
+        "https://picsum.photos/seed/lst_010-2/800/600",
+        "https://picsum.photos/seed/lst_010-3/800/600"
+      ],
+      "address": "Jagatpura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8621,
+          26.8306
+        ]
+      },
+      "status": "pending",
+      "rejectionReason": null,
+      "avgRating": 0,
+      "reviewCount": 0,
+      "createdAt": "2026-10-11T10:00:00.000Z",
+      "updatedAt": "2026-10-12T10:00:00.000Z"
+    },
+    {
+      "_id": "lst_007",
+      "owner": {
+        "_id": "u_owner1",
+        "name": "Ramesh Sharma",
+        "phone": "9876500001"
+      },
+      "title": "Vaishali Executive Stay",
+      "description": "Premium single rooms for working professionals. Housekeeping included.",
+      "rent": 9000,
+      "deposit": 18000,
+      "sharingType": "single",
+      "genderPreference": "any",
+      "food": "with meals",
+      "amenities": [
+        "Wi-Fi",
+        "AC",
+        "laundry",
+        "power backup",
+        "parking"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_007-1/800/600",
+        "https://picsum.photos/seed/lst_007-2/800/600",
+        "https://picsum.photos/seed/lst_007-3/800/600"
+      ],
+      "address": "Vaishali Nagar, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.7273,
+          26.9124
+        ]
+      },
+      "status": "active",
+      "rejectionReason": null,
+      "avgRating": 0,
+      "reviewCount": 0,
+      "createdAt": "2026-10-08T10:00:00.000Z",
+      "updatedAt": "2026-10-09T10:00:00.000Z"
+    },
+    {
+      "_id": "lst_005",
+      "owner": {
+        "_id": "u_owner1",
+        "name": "Ramesh Sharma",
+        "phone": "9876500001"
+      },
+      "title": "Malviya Comfort PG",
+      "description": "Near market and bus stop. Meals available at nearby messes.",
+      "rent": 6800,
+      "deposit": 6800,
+      "sharingType": "double",
+      "genderPreference": "boys",
+      "food": "without meals",
+      "amenities": [
+        "Wi-Fi",
+        "AC",
+        "parking"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_005-1/800/600",
+        "https://picsum.photos/seed/lst_005-2/800/600",
+        "https://picsum.photos/seed/lst_005-3/800/600"
+      ],
+      "address": "Malviya Nagar, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8123,
+          26.8537
+        ]
+      },
+      "status": "active",
+      "rejectionReason": null,
+      "avgRating": 3,
+      "reviewCount": 1,
+      "createdAt": "2026-10-06T10:00:00.000Z",
+      "updatedAt": "2026-10-07T10:00:00.000Z"
+    },
+    {
+      "_id": "lst_002",
+      "owner": {
+        "_id": "u_owner1",
+        "name": "Ramesh Sharma",
+        "phone": "9876500001"
+      },
+      "title": "Green Nest PG",
+      "description": "Spacious rooms with study tables. Visitors allowed in common area only.",
+      "rent": 6200,
+      "deposit": 6200,
+      "sharingType": "double",
+      "genderPreference": "any",
+      "food": "with meals",
+      "amenities": [
+        "Wi-Fi",
+        "laundry",
+        "parking"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_002-1/800/600",
+        "https://picsum.photos/seed/lst_002-2/800/600",
+        "https://picsum.photos/seed/lst_002-3/800/600"
+      ],
+      "address": "Sitapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8473,
+          26.7793
+        ]
+      },
+      "status": "active",
+      "rejectionReason": null,
+      "avgRating": 4,
+      "reviewCount": 1,
+      "createdAt": "2026-10-03T10:00:00.000Z",
+      "updatedAt": "2026-10-04T10:00:00.000Z"
+    },
+    {
+      "_id": "lst_001",
+      "owner": {
+        "_id": "u_owner1",
+        "name": "Ramesh Sharma",
+        "phone": "9876500001"
+      },
+      "title": "Sunrise PG for Boys",
+      "description": "Quiet lane, 5 minutes from the main road. No smoking. Fixed meal timings.",
+      "rent": 5500,
+      "deposit": 5500,
+      "sharingType": "double",
+      "genderPreference": "boys",
+      "food": "with meals",
+      "amenities": [
+        "Wi-Fi",
+        "AC",
+        "laundry",
+        "power backup"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_001-1/800/600",
+        "https://picsum.photos/seed/lst_001-2/800/600",
+        "https://picsum.photos/seed/lst_001-3/800/600"
+      ],
+      "address": "Sitapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8433,
+          26.7733
+        ]
+      },
+      "status": "active",
+      "rejectionReason": null,
+      "avgRating": 4.5,
+      "reviewCount": 2,
+      "createdAt": "2026-10-02T10:00:00.000Z",
+      "updatedAt": "2026-10-03T10:00:00.000Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 6,
+    "totalPages": 1
+  }
+}

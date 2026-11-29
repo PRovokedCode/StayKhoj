@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "rev_001",
+      "listing": "lst_001",
+      "user": {
+        "_id": "u_seeker1",
+        "name": "Aarav Mehta"
+      },
+      "rating": 4,
+      "comment": "Good food and clean rooms.",
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "updatedAt": "2026-10-20T10:00:00.000Z"
+    },
+    {
+      "_id": "rev_002",
+      "listing": "lst_001",
+      "user": {
+        "_id": "u_seeker2",
+        "name": "Priya Singh"
+      },
+      "rating": 5,
+      "comment": "Owner is cooperative.",
+      "createdAt": "2026-10-20T10:00:00.000Z",
+      "updatedAt": "2026-10-20T10:00:00.000Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 2,
+    "totalPages": 1
+  }
+}

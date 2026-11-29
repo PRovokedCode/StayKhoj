@@ -1,0 +1,151 @@
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "lst_009",
+      "owner": {
+        "_id": "u_owner2",
+        "name": "Sunita Verma"
+      },
+      "title": "Campus Corner PG",
+      "rent": 4200,
+      "deposit": 4200,
+      "sharingType": "double",
+      "genderPreference": "any",
+      "food": "kitchen",
+      "amenities": [
+        "Wi-Fi",
+        "laundry"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_009-1/800/600",
+        "https://picsum.photos/seed/lst_009-2/800/600",
+        "https://picsum.photos/seed/lst_009-3/800/600"
+      ],
+      "address": "Ramchandrapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.876,
+          26.765
+        ]
+      },
+      "status": "active",
+      "avgRating": 4,
+      "reviewCount": 1,
+      "createdAt": "2026-10-10T10:00:00.000Z"
+    },
+    {
+      "_id": "lst_001",
+      "owner": {
+        "_id": "u_owner1",
+        "name": "Ramesh Sharma"
+      },
+      "title": "Sunrise PG for Boys",
+      "rent": 5500,
+      "deposit": 5500,
+      "sharingType": "double",
+      "genderPreference": "boys",
+      "food": "with meals",
+      "amenities": [
+        "Wi-Fi",
+        "AC",
+        "laundry",
+        "power backup"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_001-1/800/600",
+        "https://picsum.photos/seed/lst_001-2/800/600",
+        "https://picsum.photos/seed/lst_001-3/800/600"
+      ],
+      "address": "Sitapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8433,
+          26.7733
+        ]
+      },
+      "status": "active",
+      "avgRating": 4.5,
+      "reviewCount": 2,
+      "createdAt": "2026-10-02T10:00:00.000Z"
+    },
+    {
+      "_id": "lst_002",
+      "owner": {
+        "_id": "u_owner1",
+        "name": "Ramesh Sharma"
+      },
+      "title": "Green Nest PG",
+      "rent": 6200,
+      "deposit": 6200,
+      "sharingType": "double",
+      "genderPreference": "any",
+      "food": "with meals",
+      "amenities": [
+        "Wi-Fi",
+        "laundry",
+        "parking"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_002-1/800/600",
+        "https://picsum.photos/seed/lst_002-2/800/600",
+        "https://picsum.photos/seed/lst_002-3/800/600"
+      ],
+      "address": "Sitapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8473,
+          26.7793
+        ]
+      },
+      "status": "active",
+      "avgRating": 4,
+      "reviewCount": 1,
+      "createdAt": "2026-10-03T10:00:00.000Z"
+    },
+    {
+      "_id": "lst_005",
+      "owner": {
+        "_id": "u_owner1",
+        "name": "Ramesh Sharma"
+      },
+      "title": "Malviya Comfort PG",
+      "rent": 6800,
+      "deposit": 6800,
+      "sharingType": "double",
+      "genderPreference": "boys",
+      "food": "without meals",
+      "amenities": [
+        "Wi-Fi",
+        "AC",
+        "parking"
+      ],
+      "images": [
+        "https://picsum.photos/seed/lst_005-1/800/600",
+        "https://picsum.photos/seed/lst_005-2/800/600",
+        "https://picsum.photos/seed/lst_005-3/800/600"
+      ],
+      "address": "Malviya Nagar, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8123,
+          26.8537
+        ]
+      },
+      "status": "active",
+      "avgRating": 3,
+      "reviewCount": 1,
+      "createdAt": "2026-10-06T10:00:00.000Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 6,
+    "total": 4,
+    "totalPages": 1
+  }
+}

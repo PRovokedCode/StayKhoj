@@ -1,0 +1,13 @@
+{
+  "httpStatus": 400,
+  "body": {
+    "success": false,
+    "error": {
+      "code": "VALIDATION_ERROR",
+      "message": "Please fix the highlighted listing fields.",
+      "fields": {
+        "rent": "Monthly rent is required and must be a positive whole number."
+      }
+    }
+  }
+}

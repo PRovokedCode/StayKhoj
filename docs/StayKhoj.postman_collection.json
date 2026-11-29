@@ -1,0 +1,339 @@
+{
+  "info": {
+    "name": "StayKhoj V1 API",
+    "description": "Postman collection generated from API_CONTRACT.md for the StayKhoj V1 backend developer handoff.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" },
+    { "key": "listingId", "value": "lst_001" },
+    { "key": "pendingListingId", "value": "lst_010" },
+    { "key": "inquiryId", "value": "inq_001" },
+    { "key": "reviewId", "value": "rev_001" },
+    { "key": "userId", "value": "u_seeker1" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth & Profile",
+      "item": [
+        {
+          "name": "Register (Public)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vikram Rao\",\n  \"email\": \"vikram@staykhoj.test\",\n  \"phone\": \"9876543210\",\n  \"password\": \"Password@123\",\n  \"role\": \"owner\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login (Public)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ramesh@staykhoj.test\",\n  \"password\": \"Password@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Own Profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/me"
+          }
+        },
+        {
+          "name": "Update Own Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/users/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ramesh K. Sharma\",\n  \"phone\": \"9876500099\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Listings (Public)",
+      "item": [
+        {
+          "name": "Search Active Listings",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings?minRent=4000&maxRent=7000&sharingType=double&sort=rent_asc&page=1&limit=6"
+          }
+        },
+        {
+          "name": "Search Nearby Active Listings",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/near?lat=26.7733&lng=75.8433&radius=3&sort=distance&page=1&limit=6"
+          }
+        },
+        {
+          "name": "Get Listing Details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/{{listingId}}"
+          }
+        },
+        {
+          "name": "Get Listing Reviews",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/{{listingId}}/reviews?page=1&limit=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Listings (Owner)",
+      "item": [
+        {
+          "name": "Get My Listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/listings/mine?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Create Listing (Multipart)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/listings",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "title", "value": "Malviya Residency PG", "type": "text" },
+                { "key": "description", "value": "Clean rooms with Wi-Fi and meals.", "type": "text" },
+                { "key": "rent", "value": "6800", "type": "text" },
+                { "key": "deposit", "value": "6800", "type": "text" },
+                { "key": "sharingType", "value": "double", "type": "text" },
+                { "key": "genderPreference", "value": "any", "type": "text" },
+                { "key": "food", "value": "with meals", "type": "text" },
+                { "key": "address", "value": "Malviya Nagar, Jaipur, Rajasthan", "type": "text" },
+                { "key": "lat", "value": "26.8537", "type": "text" },
+                { "key": "lng", "value": "75.8123", "type": "text" },
+                { "key": "amenities", "value": "Wi-Fi", "type": "text" },
+                { "key": "amenities", "value": "AC", "type": "text" },
+                { "key": "images", "type": "file", "src": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Listing (Multipart)",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/listings/{{listingId}}",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "title", "value": "Sunrise PG for Boys", "type": "text" },
+                { "key": "description", "value": "Updated listing details.", "type": "text" },
+                { "key": "rent", "value": "5800", "type": "text" },
+                { "key": "deposit", "value": "5800", "type": "text" },
+                { "key": "sharingType", "value": "double", "type": "text" },
+                { "key": "genderPreference", "value": "boys", "type": "text" },
+                { "key": "food", "value": "with meals", "type": "text" },
+                { "key": "address", "value": "Sitapura, Jaipur, Rajasthan", "type": "text" },
+                { "key": "lat", "value": "26.7733", "type": "text" },
+                { "key": "lng", "value": "75.8433", "type": "text" },
+                { "key": "amenities", "value": "Wi-Fi", "type": "text" },
+                { "key": "keepImages", "value": "https://picsum.photos/seed/lst_001-1/800/600", "type": "text" },
+                { "key": "images", "type": "file", "src": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Own Listing",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/listings/{{listingId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shortlist (Seeker)",
+      "item": [
+        {
+          "name": "Add to Shortlist",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/shortlist/{{listingId}}"
+          }
+        },
+        {
+          "name": "Get Shortlist",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/shortlist?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Remove from Shortlist",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/shortlist/{{listingId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inquiries",
+      "item": [
+        {
+          "name": "Send Inquiry (Seeker)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/inquiries",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"listingId\": \"{{listingId}}\",\n  \"message\": \"Is a double room available from 1 December?\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Sent Inquiries (Seeker)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/inquiries/sent?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Received Inquiries (Owner)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/inquiries/received?status=new&page=1&limit=10"
+          }
+        },
+        {
+          "name": "Update Inquiry Status (Owner)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/inquiries/{{inquiryId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"contacted\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "item": [
+        {
+          "name": "Create Review (Seeker)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/reviews",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"listingId\": \"{{listingId}}\",\n  \"rating\": 5,\n  \"comment\": \"Clean rooms and reliable meals.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Own Review (Seeker)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/reviews/{{reviewId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 4,\n  \"comment\": \"Updated review comment.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Review (Own Seeker or Admin)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/reviews/{{reviewId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Get Overview Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/overview"
+          }
+        },
+        {
+          "name": "Get Pending Listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/listings/pending?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Listings by Status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/listings?status=rejected&page=1&limit=10"
+          }
+        },
+        {
+          "name": "Review Listing (Approve / Reject)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/admin/listings/{{pendingListingId}}/review",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approve\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/admin/users?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Update User Active Status",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/admin/users/{{userId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

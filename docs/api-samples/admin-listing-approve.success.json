@@ -1,0 +1,41 @@
+{
+  "success": true,
+  "data": {
+    "_id": "lst_011",
+    "owner": {
+      "_id": "u_owner2",
+      "name": "Sunita Verma",
+      "phone": "9876500002"
+    },
+    "title": "Mansarovar Home Stay",
+    "description": "Independent house with two rooms for rent.",
+    "rent": 5000,
+    "deposit": 5000,
+    "sharingType": "single",
+    "genderPreference": "any",
+    "food": "without meals",
+    "amenities": [
+      "Wi-Fi",
+      "parking"
+    ],
+    "images": [
+      "https://picsum.photos/seed/lst_011-1/800/600",
+      "https://picsum.photos/seed/lst_011-2/800/600",
+      "https://picsum.photos/seed/lst_011-3/800/600"
+    ],
+    "address": "Mansarovar, Jaipur, Rajasthan",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        75.7685,
+        26.8389
+      ]
+    },
+    "status": "active",
+    "rejectionReason": null,
+    "avgRating": 0,
+    "reviewCount": 0,
+    "createdAt": "2026-10-12T10:00:00.000Z",
+    "updatedAt": "2026-11-29T07:31:49.096Z"
+  }
+}

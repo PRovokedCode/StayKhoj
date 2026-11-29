@@ -1,0 +1,40 @@
+{
+  "success": true,
+  "data": {
+    "_id": "lst_101",
+    "owner": {
+      "_id": "u_owner1",
+      "name": "Ramesh Sharma",
+      "phone": "9876500001"
+    },
+    "title": "Sample Emerald PG Updated",
+    "description": "Updated description.",
+    "rent": 6800,
+    "deposit": 6800,
+    "sharingType": "double",
+    "genderPreference": "any",
+    "food": "with meals",
+    "amenities": [
+      "Wi-Fi",
+      "AC",
+      "laundry"
+    ],
+    "images": [
+      "https://picsum.photos/seed/sample-1/800/600"
+    ],
+    "address": "Malviya Nagar, Jaipur, Rajasthan",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        75.8123,
+        26.8537
+      ]
+    },
+    "status": "pending",
+    "rejectionReason": null,
+    "avgRating": 0,
+    "reviewCount": 0,
+    "createdAt": "2026-11-29T07:31:49.080Z",
+    "updatedAt": "2026-11-29T07:31:49.081Z"
+  }
+}

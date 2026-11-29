@@ -1,0 +1,13 @@
+{
+  "httpStatus": 400,
+  "body": {
+    "success": false,
+    "error": {
+      "code": "VALIDATION_ERROR",
+      "message": "Invalid nearby search parameters.",
+      "fields": {
+        "location": "Valid lat and lng coordinates are required."
+      }
+    }
+  }
+}

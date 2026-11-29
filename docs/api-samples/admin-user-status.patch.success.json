@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "data": {
+    "_id": "u_seeker2",
+    "name": "Priya Singh",
+    "email": "priya@staykhoj.test",
+    "phone": "9876500012",
+    "role": "seeker",
+    "isActive": false,
+    "createdAt": "2026-09-15T09:00:00.000Z"
+  }
+}

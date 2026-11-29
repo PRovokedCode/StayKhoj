@@ -1,0 +1,13 @@
+{
+  "httpStatus": 409,
+  "body": {
+    "success": false,
+    "error": {
+      "code": "EMAIL_EXISTS",
+      "message": "An account with this email already exists.",
+      "fields": {
+        "email": "Email already exists"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "data": {
+    "totalUsers": 5,
+    "owners": 2,
+    "seekers": 2,
+    "totalListings": 12,
+    "activeListings": 9,
+    "pendingListings": 2
+  }
+}

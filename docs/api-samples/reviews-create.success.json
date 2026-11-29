@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "data": {
+    "_id": "rev_103",
+    "listing": "lst_004",
+    "user": {
+      "_id": "u_seeker1",
+      "name": "Aarav Mehta"
+    },
+    "rating": 5,
+    "comment": "Peaceful single room and reliable Wi-Fi.",
+    "createdAt": "2026-11-29T07:31:49.090Z",
+    "updatedAt": "2026-11-29T07:31:49.090Z"
+  }
+}

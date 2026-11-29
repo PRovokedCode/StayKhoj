@@ -85,11 +85,11 @@
 
 ## M10 — Contract handoff
 The backend is built later, by the backend developer, from `API_CONTRACT.md`. This milestone makes the contract complete and trustworthy.
-- [ ] **Contract audit:** compare every function in `src/api/` and every mock handler against `API_CONTRACT.md`. Fix any drift in the contract (or the mock), and list every difference found.
-- [ ] Make sure every endpoint has a realistic request and response example, and every error code the frontend handles is listed.
-- [ ] Export sample responses from the mock into `docs/api-samples/` (one JSON file per endpoint, including error cases).
-- [ ] Add a short **"Notes for the backend developer"** section to `API_CONTRACT.md`: route order (`/listings/mine` and `/listings/near` before `/listings/:id`), the 2dsphere index on `location`, coordinate order (`[lng, lat]`), rules the server must enforce (ownership, role checks, active-only visibility, one review per user per listing, re-pending on edit), rate limits, CORS origin, and image upload handling (multipart, limits).
-- [ ] List the environment variables the frontend expects (`VITE_API_BASE_URL`, `VITE_USE_MOCK`, anything else) in `.env.example` and in the contract.
-- [ ] Optionally generate a Postman collection from the contract.
+- [x] **Contract audit:** compare every function in `src/api/` and every mock handler against `API_CONTRACT.md`. Fix any drift in the contract (or the mock), and list every difference found.
+- [x] Make sure every endpoint has a realistic request and response example, and every error code the frontend handles is listed.
+- [x] Export sample responses from the mock into `docs/api-samples/` (one JSON file per endpoint, including error cases).
+- [x] Add a short **"Notes for the backend developer"** section to `API_CONTRACT.md`: route order (`/listings/mine` and `/listings/near` before `/listings/:id`), the 2dsphere index on `location`, coordinate order (`[lng, lat]`), rules the server must enforce (ownership, role checks, active-only visibility, one review per user per listing, re-pending on edit), rate limits, CORS origin, and image upload handling (multipart, limits).
+- [x] List the environment variables the frontend expects (`VITE_API_BASE_URL`, `VITE_USE_MOCK`, anything else) in `.env.example` and in the contract.
+- [x] Optionally generate a Postman collection from the contract.
 - [ ] Later, when the real backend exists: set `VITE_API_BASE_URL`, turn on real calls one resource at a time (auth → listings → shortlist → inquiries → reviews → admin), verify CORS, the `Authorization` header, multipart upload, coordinate order, `429`s and expired-token `401`s, re-run TC1–TC10 and the 7 demos, and deploy (Vercel/Netlify), confirming the deployed frontend calls the deployed backend. Fix mismatches in `src/api/` or by agreeing a contract change with the backend developer. Never patch components.
 **Done when:** a backend developer could build the API from `API_CONTRACT.md` alone, and the frontend works unchanged with `VITE_USE_MOCK=false` once their server matches it.

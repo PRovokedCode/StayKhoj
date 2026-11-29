@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "data": {
+    "token": "mock.eyJzdWIiOiJ1X293bmVyMSIsInJvbGUiOiJvd25lciIsImV4cCI6MTc5NjAyMzkwOTA2OX0=.sig",
+    "user": {
+      "_id": "u_owner1",
+      "name": "Ramesh Sharma",
+      "email": "ramesh@staykhoj.test",
+      "phone": "9876500001",
+      "role": "owner",
+      "isActive": true,
+      "createdAt": "2026-09-15T09:00:00.000Z"
+    }
+  }
+}

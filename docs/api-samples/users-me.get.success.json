@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "data": {
+    "_id": "u_owner1",
+    "name": "Ramesh Sharma",
+    "email": "ramesh@staykhoj.test",
+    "phone": "9876500001",
+    "role": "owner",
+    "isActive": true,
+    "createdAt": "2026-09-15T09:00:00.000Z"
+  }
+}

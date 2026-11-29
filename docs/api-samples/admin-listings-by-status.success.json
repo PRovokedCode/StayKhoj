@@ -1,0 +1,46 @@
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "lst_012",
+      "owner": {
+        "_id": "u_owner1",
+        "name": "Ramesh Sharma",
+        "phone": "9876500001"
+      },
+      "title": "Quick Stay PG",
+      "description": "Cheap rooms available.",
+      "rent": 2500,
+      "deposit": 2500,
+      "sharingType": "triple",
+      "genderPreference": "boys",
+      "food": "without meals",
+      "amenities": [],
+      "images": [
+        "https://picsum.photos/seed/lst_012-1/800/600",
+        "https://picsum.photos/seed/lst_012-2/800/600",
+        "https://picsum.photos/seed/lst_012-3/800/600"
+      ],
+      "address": "Sitapura, Jaipur, Rajasthan",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          75.8333,
+          26.7833
+        ]
+      },
+      "status": "rejected",
+      "rejectionReason": "Photos do not match the listed address. Please upload clear photos of the property.",
+      "avgRating": 0,
+      "reviewCount": 0,
+      "createdAt": "2026-10-13T10:00:00.000Z",
+      "updatedAt": "2026-10-14T10:00:00.000Z"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "limit": 10,
+    "total": 1,
+    "totalPages": 1
+  }
+}

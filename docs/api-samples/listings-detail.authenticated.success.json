@@ -1,0 +1,43 @@
+{
+  "success": true,
+  "data": {
+    "_id": "lst_001",
+    "owner": {
+      "_id": "u_owner1",
+      "name": "Ramesh Sharma",
+      "phone": "9876500001"
+    },
+    "title": "Sunrise PG for Boys",
+    "description": "Quiet lane, 5 minutes from the main road. No smoking. Fixed meal timings.",
+    "rent": 5500,
+    "deposit": 5500,
+    "sharingType": "double",
+    "genderPreference": "boys",
+    "food": "with meals",
+    "amenities": [
+      "Wi-Fi",
+      "AC",
+      "laundry",
+      "power backup"
+    ],
+    "images": [
+      "https://picsum.photos/seed/lst_001-1/800/600",
+      "https://picsum.photos/seed/lst_001-2/800/600",
+      "https://picsum.photos/seed/lst_001-3/800/600"
+    ],
+    "address": "Sitapura, Jaipur, Rajasthan",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        75.8433,
+        26.7733
+      ]
+    },
+    "status": "active",
+    "rejectionReason": null,
+    "avgRating": 4.5,
+    "reviewCount": 2,
+    "createdAt": "2026-10-02T10:00:00.000Z",
+    "updatedAt": "2026-10-03T10:00:00.000Z"
+  }
+}

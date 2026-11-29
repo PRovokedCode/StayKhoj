@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "data": {
+    "_id": "inq_001",
+    "listing": {
+      "_id": "lst_001",
+      "title": "Sunrise PG for Boys"
+    },
+    "seeker": {
+      "_id": "u_seeker1",
+      "name": "Aarav Mehta",
+      "email": "aarav@staykhoj.test",
+      "phone": "9876500011"
+    },
+    "owner": {
+      "_id": "u_owner1",
+      "name": "Ramesh Sharma"
+    },
+    "message": "Is a double room available from 1 December?",
+    "status": "contacted",
+    "createdAt": "2026-11-01T10:00:00.000Z",
+    "updatedAt": "2026-11-29T07:31:49.089Z"
+  }
+}
