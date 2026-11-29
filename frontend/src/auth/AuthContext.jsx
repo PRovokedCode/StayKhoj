@@ -45,6 +45,9 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     setUnauthorizedHandler((error) => {
+      if (!getToken() && error?.code !== ERROR_CODES.ACCOUNT_DEACTIVATED) {
+        return;
+      }
       const message =
         error?.code === ERROR_CODES.ACCOUNT_DEACTIVATED
           ? error.message || 'Your account has been deactivated. Contact an administrator.'

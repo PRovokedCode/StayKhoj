@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./auth/AuthContext.jsx";
 import RequireAuth from "./auth/RequireAuth.jsx";
 import RequireRole from "./auth/RequireRole.jsx";
+import AdminLayout from "./components/AdminLayout.jsx";
 import AppLayout from "./components/AppLayout.jsx";
 import OwnerLayout from "./components/OwnerLayout.jsx";
 import { ROLES } from "./constants/enums.js";
@@ -26,6 +27,13 @@ const OwnerInquiriesPage = lazy(
   () => import("./pages/owner/OwnerInquiriesPage.jsx")
 );
 const OverviewPage = lazy(() => import("./pages/admin/OverviewPage.jsx"));
+const AdminListingsPage = lazy(
+  () => import("./pages/admin/AdminListingsPage.jsx")
+);
+const AdminListingReviewPage = lazy(
+  () => import("./pages/admin/AdminListingReviewPage.jsx")
+);
+const AdminUsersPage = lazy(() => import("./pages/admin/AdminUsersPage.jsx"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage.jsx"));
 
 function PageFallback() {
@@ -81,7 +89,15 @@ export default function App() {
             </Route>
 
             <Route element={<RequireRole allowedRoles={[ROLES.ADMIN]} />}>
-              <Route path="/admin" element={<OverviewPage />} />
+              <Route element={<AdminLayout />}>
+                <Route path="/admin" element={<OverviewPage />} />
+                <Route path="/admin/listings" element={<AdminListingsPage />} />
+                <Route
+                  path="/admin/listings/:id"
+                  element={<AdminListingReviewPage />}
+                />
+                <Route path="/admin/users" element={<AdminUsersPage />} />
+              </Route>
             </Route>
 
             <Route path="*" element={<NotFoundPage />} />

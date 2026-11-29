@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { getListingById } from '../api/listings.js';
-import { getListingReviews } from '../api/reviews.js';
+import { deleteReview, getListingReviews } from '../api/reviews.js';
 import { useAuth } from '../auth/AuthContext.jsx';
+import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import ErrorState from '../components/ErrorState.jsx';
 import InquiryForm from '../components/InquiryForm.jsx';
 import ListingActions from '../components/ListingActions.jsx';
@@ -18,6 +19,7 @@ import {
   FOOD_OPTION_LABELS,
   GENDER_PREFERENCE_LABELS,
   LISTING_STATUSES,
+  ROLES,
   SHARING_TYPE_LABELS,
 } from '../constants/enums.js';
 import { haversineKm } from '../utils/distance.js';
@@ -43,6 +45,10 @@ export default function ListingDetailsPage() {
   const [reviewsError, setReviewsError] = useState(null);
   const [reviewPaging, setReviewPaging] = useState({ id, page: 1 });
   const [reviewRetryCounter, setReviewRetryCounter] = useState(0);
+  const [pendingDeleteReview, setPendingDeleteReview] = useState(null);
+  const [deletingReviewId, setDeletingReviewId] = useState(null);
+  const [reviewModNotice, setReviewModNotice] = useState('');
+  const [reviewModError, setReviewModError] = useState('');
 
   const reviewPage = reviewPaging.id === id ? reviewPaging.page : 1;
 
@@ -164,6 +170,29 @@ export default function ListingDetailsPage() {
   function handleReviewSaved() {
     setReviewRetryCounter((n) => n + 1);
     setSilentRefreshCounter((n) => n + 1);
+  }
+
+  async function handleConfirmAdminDeleteReview() {
+    if (!pendingDeleteReview) {
+      return;
+    }
+
+    const targetId = pendingDeleteReview._id;
+    setDeletingReviewId(targetId);
+    setReviewModError('');
+    setReviewModNotice('');
+
+    try {
+      await deleteReview(targetId);
+      setPendingDeleteReview(null);
+      setReviewModNotice('Removed inappropriate review.');
+      handleReviewSaved();
+    } catch (error) {
+      setReviewModError(error.message || 'Could not remove review.');
+      setPendingDeleteReview(null);
+    } finally {
+      setDeletingReviewId(null);
+    }
   }
 
   if (isLoading) {
@@ -412,6 +441,25 @@ export default function ListingDetailsPage() {
           onReviewSaved={handleReviewSaved}
         />
 
+        {reviewModError ? (
+          <div
+            role="alert"
+            className="border-2 border-ink bg-orange p-3 text-body text-ink"
+          >
+            {reviewModError}
+          </div>
+        ) : null}
+
+        {reviewModNotice ? (
+          <div
+            role="status"
+            aria-live="polite"
+            className="border-2 border-ink bg-green-dark p-3 text-body text-cream"
+          >
+            {reviewModNotice}
+          </div>
+        ) : null}
+
         <ReviewList
           reviews={reviews}
           meta={reviewsMeta}
@@ -419,8 +467,30 @@ export default function ListingDetailsPage() {
           error={reviewsError}
           onRetry={() => setReviewRetryCounter((n) => n + 1)}
           onPageChange={(nextPage) => setReviewPaging({ id, page: nextPage })}
+          canModerate={user?.role === ROLES.ADMIN}
+          deletingReviewId={deletingReviewId}
+          onDeleteReview={(review) => setPendingDeleteReview(review)}
         />
       </section>
+
+      <ConfirmDialog
+        isOpen={Boolean(pendingDeleteReview)}
+        title="Remove review?"
+        message={
+          pendingDeleteReview
+            ? `Permanently delete this review by ${pendingDeleteReview.user?.name || 'seeker'}?`
+            : ''
+        }
+        confirmLabel="Remove review"
+        cancelLabel="Cancel"
+        isPending={Boolean(deletingReviewId)}
+        onConfirm={handleConfirmAdminDeleteReview}
+        onCancel={() => {
+          if (!deletingReviewId) {
+            setPendingDeleteReview(null);
+          }
+        }}
+      />
     </div>
   );
 }

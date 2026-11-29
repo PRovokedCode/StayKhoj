@@ -3,10 +3,10 @@
 **How to use:** work on **one milestone per session**. Before starting, read `AGENTS.md`, `FRONTEND.md`, `API_CONTRACT.md` and `DESIGN.md`, plus the skills named in `AGENTS.md`. Do not start the next milestone until the human confirms the current one. Tick the boxes as you go and write a short report.
 
 **Ground rules for all milestones**
-- The frontend is built **against `API_CONTRACT.md` with a mock backend** (see M0). The real backend does not exist yet.
+- The frontend is built **against `API_CONTRACT.md` with a mock backend** (see M0). The real backend does not exist yet. It will be built later by the backend developer **from `API_CONTRACT.md`**, so the contract must always match what the mock actually does.
 - Components never call `axios`/`fetch` directly. They call functions in `src/api/`.
-- Mock and real responses must have **identical shapes**. If you need a field the contract doesn't have, stop and ask. Don't add it.
-- Each milestone's "Done when" must be demonstrated in the browser and the build must pass.
+- Mock and real responses must have **identical shapes**. If you need a field the contract doesn't have, stop and ask. Don't add it. When a change is approved, update the contract, the mock and the frontend together.
+- Each milestone's "Done when" must be demonstrated in the browser, and build, lint and test must pass.
 
 ---
 
@@ -68,11 +68,11 @@
 **Done when:** an owner can create a listing (it shows as pending), edit it (back to pending), see a rejection reason, delete it, and manage inquiry status.
 
 ## M8 — Admin panel
-- [ ] Overview with the six counts.
-- [ ] Pending listings → review page (photos, details, map) → Approve / Reject (reason required).
-- [ ] Active/rejected listing views.
-- [ ] Users list with activate/deactivate (confirmation; cannot deactivate self). Remove inappropriate review action.
-- [ ] No reporting UI unless the contract adds a reports endpoint.
+- [x] Overview with the six counts.
+- [x] Pending listings → review page (photos, details, map) → Approve / Reject (reason required).
+- [x] Active/rejected listing views.
+- [x] Users list with activate/deactivate (confirmation; cannot deactivate self). Remove inappropriate review action.
+- [x] No reporting UI unless the contract adds a reports endpoint.
 **Done when:** TC9 passes — approved listing becomes active and appears in public search; a deactivated user is rejected on next call and logged out with a clear message.
 
 ## M9 — Polish and QA
@@ -80,13 +80,16 @@
 - [ ] Empty/loading/error states on every data screen. Failed-upload and expired-token paths.
 - [ ] `web-design-guidelines` review pass: accessibility, keyboard, focus, labels, contrast, responsive. Check against `DESIGN.md`.
 - [ ] `vercel-react-best-practices` pass: avoid needless re-renders, route-level code splitting, image sizing.
-- [ ] Lint, format, and `npm run build` clean.
+- [ ] Build, lint and test all clean; format check clean.
 **Done when:** all of the above, plus no console errors during the demo flows.
 
-## M10 — Backend integration (when the backend exists)
-- [ ] Get real sample responses from the backend and diff them against `API_CONTRACT.md`. Fix mismatches in `src/api/` (adapters), or agree with the backend owner on changing the contract. Never patch components.
-- [ ] Set `VITE_API_BASE_URL`; turn on real calls **one resource at a time** (auth → listings → shortlist → inquiries → reviews → admin).
-- [ ] Verify CORS, the `Authorization` header, multipart image upload, coordinate order, rate-limit `429`s, and expired-token `401`s.
-- [ ] Re-run all test cases TC1–TC10 and the 7 demos against the real backend.
-- [ ] Deploy (Vercel/Netlify); confirm the deployed frontend calls the deployed backend.
-**Done when:** `VITE_USE_MOCK=false` and every demo flow passes with the real backend.
+## M10 — Contract handoff
+The backend is built later, by the backend developer, from `API_CONTRACT.md`. This milestone makes the contract complete and trustworthy.
+- [ ] **Contract audit:** compare every function in `src/api/` and every mock handler against `API_CONTRACT.md`. Fix any drift in the contract (or the mock), and list every difference found.
+- [ ] Make sure every endpoint has a realistic request and response example, and every error code the frontend handles is listed.
+- [ ] Export sample responses from the mock into `docs/api-samples/` (one JSON file per endpoint, including error cases).
+- [ ] Add a short **"Notes for the backend developer"** section to `API_CONTRACT.md`: route order (`/listings/mine` and `/listings/near` before `/listings/:id`), the 2dsphere index on `location`, coordinate order (`[lng, lat]`), rules the server must enforce (ownership, role checks, active-only visibility, one review per user per listing, re-pending on edit), rate limits, CORS origin, and image upload handling (multipart, limits).
+- [ ] List the environment variables the frontend expects (`VITE_API_BASE_URL`, `VITE_USE_MOCK`, anything else) in `.env.example` and in the contract.
+- [ ] Optionally generate a Postman collection from the contract.
+- [ ] Later, when the real backend exists: set `VITE_API_BASE_URL`, turn on real calls one resource at a time (auth → listings → shortlist → inquiries → reviews → admin), verify CORS, the `Authorization` header, multipart upload, coordinate order, `429`s and expired-token `401`s, re-run TC1–TC10 and the 7 demos, and deploy (Vercel/Netlify), confirming the deployed frontend calls the deployed backend. Fix mismatches in `src/api/` or by agreeing a contract change with the backend developer. Never patch components.
+**Done when:** a backend developer could build the API from `API_CONTRACT.md` alone, and the frontend works unchanged with `VITE_USE_MOCK=false` once their server matches it.

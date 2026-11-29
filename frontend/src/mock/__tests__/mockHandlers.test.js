@@ -10,6 +10,11 @@ import {
   SORT_OPTIONS,
 } from '../../constants/enums.js';
 import { resetDb } from '../db.js';
+import {
+  mockGetOverview,
+  mockReviewListing,
+  mockUpdateUserStatus,
+} from '../handlers/admin.js';
 import { mockLogin } from '../handlers/auth.js';
 import { mockUpdateInquiryStatus } from '../handlers/inquiries.js';
 import {
@@ -21,7 +26,8 @@ import {
   mockSearchNearListings,
   mockUpdateListing,
 } from '../handlers/listings.js';
-import { mockCreateReview } from '../handlers/reviews.js';
+import { mockCreateReview, mockDeleteReview } from '../handlers/reviews.js';
+import { mockGetMe } from '../handlers/users.js';
 
 let currentToken = null;
 setTokenGetter(() => currentToken);
@@ -401,6 +407,76 @@ describe('mock backend rules', () => {
       ).rejects.toMatchObject({
         status: 403,
         code: ERROR_CODES.FORBIDDEN,
+      });
+    });
+  });
+
+  describe('admin moderation and account deactivation', () => {
+    it('approves pending listings into public search and requires reason on reject', async () => {
+      await loginAs('admin@staykhoj.test');
+
+      const overview = await mockGetOverview();
+      expect(overview.data).toEqual({
+        totalUsers: 5,
+        owners: 2,
+        seekers: 2,
+        totalListings: 12,
+        activeListings: 9,
+        pendingListings: 2,
+      });
+
+      await expect(
+        mockReviewListing('lst_010', { decision: 'reject', reason: '   ' })
+      ).rejects.toMatchObject({
+        status: 400,
+        code: ERROR_CODES.VALIDATION_ERROR,
+      });
+
+      const approved = await mockReviewListing('lst_011', {
+        decision: 'approve',
+      });
+      expect(approved.data.status).toBe(LISTING_STATUSES.ACTIVE);
+
+      const publicSearch = await mockSearchListings({ limit: 50 });
+      expect(publicSearch.data.map((item) => item._id)).toContain('lst_011');
+    });
+
+    it('prevents self-deactivation, blocks deactivated users on next call, and lets admin remove reviews', async () => {
+      const admin = await loginAs('admin@staykhoj.test');
+
+      await expect(
+        mockUpdateUserStatus(admin._id, false)
+      ).rejects.toMatchObject({
+        status: 403,
+        code: ERROR_CODES.FORBIDDEN,
+      });
+
+      const deleted = await mockDeleteReview('rev_001');
+      expect(deleted.data).toEqual({ deleted: true });
+
+      await mockUpdateUserStatus('u_seeker1', false);
+
+      await expect(
+        mockLogin({ email: 'aarav@staykhoj.test', password: 'Password@123' })
+      ).rejects.toMatchObject({
+        status: 403,
+        code: ERROR_CODES.ACCOUNT_DEACTIVATED,
+      });
+
+      // Re-activate temporarily to issue a token, then deactivate again and verify next API call rejects
+      await mockUpdateUserStatus('u_seeker1', true);
+      const seekerLogin = await mockLogin({
+        email: 'aarav@staykhoj.test',
+        password: 'Password@123',
+      });
+      const seekerToken = seekerLogin.data.token;
+
+      await mockUpdateUserStatus('u_seeker1', false);
+      currentToken = seekerToken;
+
+      await expect(mockGetMe()).rejects.toMatchObject({
+        status: 403,
+        code: ERROR_CODES.ACCOUNT_DEACTIVATED,
       });
     });
   });

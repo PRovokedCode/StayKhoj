@@ -12,10 +12,29 @@ const INQUIRY_STYLES = {
   closed: 'bg-cream-2 text-ink',
 };
 
+const USER_STYLES = {
+  active: 'bg-green-dark text-cream',
+  inactive: 'bg-orange text-ink',
+};
+
+const USER_LABELS = {
+  active: 'Active',
+  inactive: 'Inactive',
+};
+
 export default function StatusBadge({ type = 'listing', status }) {
   const isInquiry = type === 'inquiry';
-  const styles = isInquiry ? INQUIRY_STYLES : LISTING_STYLES;
-  const labels = isInquiry ? INQUIRY_STATUS_LABELS : LISTING_STATUS_LABELS;
+  const isUser = type === 'user';
+  const styles = isInquiry
+    ? INQUIRY_STYLES
+    : isUser
+      ? USER_STYLES
+      : LISTING_STYLES;
+  const labels = isInquiry
+    ? INQUIRY_STATUS_LABELS
+    : isUser
+      ? USER_LABELS
+      : LISTING_STATUS_LABELS;
 
   const badgeStyle = styles[status] || 'bg-cream-2 text-ink';
   const label = labels[status] || status;

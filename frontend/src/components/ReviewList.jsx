@@ -24,6 +24,9 @@ export default function ReviewList({
   error = null,
   onRetry = null,
   onPageChange = null,
+  canModerate = false,
+  deletingReviewId = null,
+  onDeleteReview = null,
 }) {
   if (isLoading) {
     return (
@@ -83,6 +86,21 @@ export default function ReviewList({
             />
 
             <p className="max-w-[70ch] text-body text-ink">{review.comment}</p>
+
+            {canModerate && onDeleteReview ? (
+              <div className="pt-1">
+                <button
+                  type="button"
+                  disabled={deletingReviewId === review._id}
+                  onClick={() => onDeleteReview(review)}
+                  className="min-h-[44px] border-2 border-ink bg-orange px-3 py-1 font-mono text-kicker uppercase text-ink disabled:opacity-50"
+                >
+                  {deletingReviewId === review._id
+                    ? 'Removing…'
+                    : 'Remove review'}
+                </button>
+              </div>
+            ) : null}
           </li>
         ))}
       </ul>
