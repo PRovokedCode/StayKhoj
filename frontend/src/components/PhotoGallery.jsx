@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { IMAGE_LIMITS } from '../constants/config.js';
 
 export default function PhotoGallery({ images = [], title = 'PG listing' }) {
@@ -6,11 +6,12 @@ export default function PhotoGallery({ images = [], title = 'PG listing' }) {
     ? images.filter(Boolean).slice(0, IMAGE_LIMITS.MAX_COUNT)
     : [];
 
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  useEffect(() => {
-    setSelectedIndex(0);
-  }, [images]);
+  const imagesKey = safeImages.join('|');
+  const [selection, setSelection] = useState({ imagesKey, index: 0 });
+  const selectedIndex =
+    selection.imagesKey === imagesKey && selection.index < safeImages.length
+      ? selection.index
+      : 0;
 
   if (safeImages.length === 0) {
     return (
@@ -49,7 +50,7 @@ export default function PhotoGallery({ images = [], title = 'PG listing' }) {
                 type="button"
                 aria-label={`View photo ${index + 1} of ${safeImages.length}`}
                 aria-pressed={isSelected}
-                onClick={() => setSelectedIndex(index)}
+                onClick={() => setSelection({ imagesKey, index })}
                 className={`min-h-[44px] min-w-[44px] h-16 w-20 overflow-hidden border-2 border-ink bg-cream-2 p-0 ${
                   isSelected ? 'shadow-sm' : ''
                 }`}

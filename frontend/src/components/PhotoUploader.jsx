@@ -36,10 +36,17 @@ export default function PhotoUploader({
   const [previewUrls, setPreviewUrls] = useState([]);
 
   useEffect(() => {
+    let cancelled = false;
     const urls = newFiles.map((file) => URL.createObjectURL(file));
-    setPreviewUrls(urls);
+
+    Promise.resolve().then(() => {
+      if (!cancelled) {
+        setPreviewUrls(urls);
+      }
+    });
 
     return () => {
+      cancelled = true;
       urls.forEach((url) => URL.revokeObjectURL(url));
     };
   }, [newFiles]);

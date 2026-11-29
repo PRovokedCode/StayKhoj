@@ -60,8 +60,7 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     const existingToken = getToken();
     if (!existingToken) {
-      setIsBootstrapping(false);
-      return;
+      return undefined;
     }
 
     let cancelled = false;

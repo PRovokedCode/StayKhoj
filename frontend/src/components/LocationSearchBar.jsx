@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { geocodePlace } from '../api/geocode.js';
 import { DEFAULT_RADIUS_KM, RADIUS_OPTIONS_KM } from '../constants/config.js';
 import ErrorState from './ErrorState.jsx';
@@ -13,21 +13,25 @@ export default function LocationSearchBar({
 }) {
   const [query, setQuery] = useState(initialQuery);
   const [radius, setRadius] = useState(Number(initialRadius) || DEFAULT_RADIUS_KM);
+  const [prevInitialQuery, setPrevInitialQuery] = useState(initialQuery);
+  const [prevInitialRadius, setPrevInitialRadius] = useState(initialRadius);
   const [isGeocoding, setIsGeocoding] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
   const [alternateMatches, setAlternateMatches] = useState([]);
   const [searchIssue, setSearchIssue] = useState(null);
 
-  useEffect(() => {
+  if (prevInitialQuery !== initialQuery) {
+    setPrevInitialQuery(initialQuery);
     setQuery(initialQuery);
-  }, [initialQuery]);
+  }
 
-  useEffect(() => {
+  if (prevInitialRadius !== initialRadius) {
+    setPrevInitialRadius(initialRadius);
     const parsed = Number(initialRadius);
     if (RADIUS_OPTIONS_KM.includes(parsed)) {
       setRadius(parsed);
     }
-  }, [initialRadius]);
+  }
 
   async function handleSubmit(event) {
     event.preventDefault();

@@ -87,13 +87,16 @@ export default function MapView({
   const onOpenListingRef = useRef(onOpenListing);
   const selectedIdRef = useRef(selectedListingId);
 
-  onSelectListingRef.current = onSelectListing;
-  onMapPickRef.current = onMapPick;
-  onOpenListingRef.current = onOpenListing;
-  selectedIdRef.current = selectedListingId;
+  useEffect(() => {
+    onSelectListingRef.current = onSelectListing;
+    onMapPickRef.current = onMapPick;
+    onOpenListingRef.current = onOpenListing;
+    selectedIdRef.current = selectedListingId;
+  });
 
   useEffect(() => {
     const container = containerRef.current;
+    const markersById = markersByIdRef.current;
     if (!container) {
       return undefined;
     }
@@ -138,7 +141,7 @@ export default function MapView({
 
     return () => {
       resizeObserver?.disconnect();
-      markersByIdRef.current.clear();
+      markersById.clear();
       mapRef.current = null;
       markersLayerRef.current = null;
       map.stop();

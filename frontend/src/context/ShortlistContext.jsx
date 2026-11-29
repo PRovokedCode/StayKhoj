@@ -12,6 +12,7 @@ import { PAGINATION } from '../constants/config.js';
 import { ERROR_CODES, ROLES } from '../constants/enums.js';
 
 const ShortlistContext = createContext(null);
+const EMPTY_SET = new Set();
 
 export function ShortlistProvider({ children }) {
   const { user, isAuthenticated } = useAuth();
@@ -19,6 +20,8 @@ export function ShortlistProvider({ children }) {
 
   const [shortlistedIds, setShortlistedIds] = useState(() => new Set());
   const [pendingIds, setPendingIds] = useState(() => new Set());
+
+  const effectiveShortlistedIds = isSeeker ? shortlistedIds : EMPTY_SET;
 
   const refreshShortlistIds = useCallback(async () => {
     if (!isSeeker) {
@@ -43,12 +46,42 @@ export function ShortlistProvider({ children }) {
   }, [isSeeker]);
 
   useEffect(() => {
-    refreshShortlistIds();
-  }, [refreshShortlistIds]);
+    if (!isSeeker) {
+      return undefined;
+    }
+
+    let cancelled = false;
+
+    async function syncShortlist() {
+      try {
+        const { data } = await getShortlist({
+          page: 1,
+          limit: PAGINATION.MAX_LIMIT,
+        });
+        if (cancelled) {
+          return;
+        }
+        const ids = new Set(
+          (Array.isArray(data) ? data : [])
+            .map((item) => item?.listing?._id)
+            .filter(Boolean)
+        );
+        setShortlistedIds(ids);
+      } catch {
+        // ShortlistPage surfaces explicit fetch errors; keep badge cache silent
+      }
+    }
+
+    syncShortlist();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isSeeker]);
 
   const isShortlisted = useCallback(
-    (listingId) => shortlistedIds.has(listingId),
-    [shortlistedIds]
+    (listingId) => effectiveShortlistedIds.has(listingId),
+    [effectiveShortlistedIds]
   );
 
   const isToggling = useCallback(
@@ -59,10 +92,10 @@ export function ShortlistProvider({ children }) {
   const toggleShortlist = useCallback(
     async (listingId) => {
       if (!isSeeker || !listingId || pendingIds.has(listingId)) {
-        return { saved: shortlistedIds.has(listingId) };
+        return { saved: effectiveShortlistedIds.has(listingId) };
       }
 
-      const wasSaved = shortlistedIds.has(listingId);
+      const wasSaved = effectiveShortlistedIds.has(listingId);
 
       setPendingIds((prev) => {
         const next = new Set(prev);
@@ -106,7 +139,7 @@ export function ShortlistProvider({ children }) {
         });
       }
     },
-    [isSeeker, pendingIds, shortlistedIds]
+    [isSeeker, pendingIds, effectiveShortlistedIds]
   );
 
   const syncRemoved = useCallback((listingId) => {
@@ -122,7 +155,7 @@ export function ShortlistProvider({ children }) {
 
   const value = useMemo(
     () => ({
-      shortlistedIds,
+      shortlistedIds: effectiveShortlistedIds,
       isShortlisted,
       isToggling,
       toggleShortlist,
@@ -130,7 +163,7 @@ export function ShortlistProvider({ children }) {
       syncRemoved,
     }),
     [
-      shortlistedIds,
+      effectiveShortlistedIds,
       isShortlisted,
       isToggling,
       toggleShortlist,

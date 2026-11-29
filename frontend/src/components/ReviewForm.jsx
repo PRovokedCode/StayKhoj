@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { createReview, deleteReview, updateReview } from '../api/reviews.js';
 import { useAuth } from '../auth/AuthContext.jsx';
@@ -25,6 +25,7 @@ export default function ReviewForm({
 
   const [rating, setRating] = useState(existingReview?.rating || 5);
   const [comment, setComment] = useState(existingReview?.comment || '');
+  const [prevReview, setPrevReview] = useState(existingReview);
   const [isEditing, setIsEditing] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState('');
@@ -35,7 +36,8 @@ export default function ReviewForm({
 
   const commentRef = useRef(null);
 
-  useEffect(() => {
+  if (prevReview !== existingReview) {
+    setPrevReview(existingReview);
     if (existingReview) {
       setRating(existingReview.rating);
       setComment(existingReview.comment);
@@ -44,7 +46,7 @@ export default function ReviewForm({
       setComment('');
       setIsEditing(false);
     }
-  }, [existingReview]);
+  }
 
   if (isAuthenticated && user?.role !== ROLES.SEEKER) {
     return null;

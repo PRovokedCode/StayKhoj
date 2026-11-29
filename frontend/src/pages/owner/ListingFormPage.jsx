@@ -54,6 +54,9 @@ export default function ListingFormPage() {
   const addressRef = useRef(null);
   const descriptionRef = useRef(null);
 
+  const routeKey = id || 'new';
+  const [prevRouteKey, setPrevRouteKey] = useState(routeKey);
+
   const [form, setForm] = useState(INITIAL_FORM);
   const [existingImages, setExistingImages] = useState([]);
   const [newFiles, setNewFiles] = useState([]);
@@ -72,7 +75,8 @@ export default function ListingFormPage() {
   const [geocodeStatus, setGeocodeStatus] = useState('');
   const [geocodeMatches, setGeocodeMatches] = useState([]);
 
-  useEffect(() => {
+  if (prevRouteKey !== routeKey) {
+    setPrevRouteKey(routeKey);
     if (!isEdit) {
       setForm(INITIAL_FORM);
       setExistingImages([]);
@@ -82,6 +86,14 @@ export default function ListingFormPage() {
       setUploadError('');
       setLoadError(null);
       setIsLoadingInitial(false);
+    } else {
+      setIsLoadingInitial(true);
+      setLoadError(null);
+    }
+  }
+
+  useEffect(() => {
+    if (!isEdit) {
       return undefined;
     }
 

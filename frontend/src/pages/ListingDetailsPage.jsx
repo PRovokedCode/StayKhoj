@@ -41,8 +41,10 @@ export default function ListingDetailsPage() {
   const [reviewsMeta, setReviewsMeta] = useState(null);
   const [reviewsLoading, setReviewsLoading] = useState(true);
   const [reviewsError, setReviewsError] = useState(null);
-  const [reviewPage, setReviewPage] = useState(1);
+  const [reviewPaging, setReviewPaging] = useState({ id, page: 1 });
   const [reviewRetryCounter, setReviewRetryCounter] = useState(0);
+
+  const reviewPage = reviewPaging.id === id ? reviewPaging.page : 1;
 
   const searchCenter = useMemo(() => {
     const rawLat = searchParams.get('lat');
@@ -54,10 +56,6 @@ export default function ListingDetailsPage() {
     }
     return null;
   }, [searchParams]);
-
-  useEffect(() => {
-    setReviewPage(1);
-  }, [id]);
 
   useEffect(() => {
     let cancelled = false;
@@ -420,7 +418,7 @@ export default function ListingDetailsPage() {
           isLoading={reviewsLoading}
           error={reviewsError}
           onRetry={() => setReviewRetryCounter((n) => n + 1)}
-          onPageChange={(nextPage) => setReviewPage(nextPage)}
+          onPageChange={(nextPage) => setReviewPaging({ id, page: nextPage })}
         />
       </section>
     </div>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { deleteListing, getMyListings } from '../../api/listings.js';
 import ConfirmDialog from '../../components/ConfirmDialog.jsx';
@@ -39,7 +39,9 @@ export default function MyListingsPage() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const [notice, setNotice] = useState(() => location.state?.notice || '');
+  const routeNotice = location.state?.notice || '';
+  const [notice, setNotice] = useState(routeNotice);
+  const [prevRouteNotice, setPrevRouteNotice] = useState(routeNotice);
   const [statusFilter, setStatusFilter] = useState('');
   const [page, setPage] = useState(1);
   const [listings, setListings] = useState([]);
@@ -57,56 +59,64 @@ export default function MyListingsPage() {
   const [pendingDelete, setPendingDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
+  if (prevRouteNotice !== routeNotice) {
+    setPrevRouteNotice(routeNotice);
+    if (routeNotice) {
+      setNotice(routeNotice);
+    }
+  }
+
   useEffect(() => {
     if (location.state?.notice) {
-      setNotice(location.state.notice);
       navigate(location.pathname, { replace: true, state: null });
     }
   }, [location.pathname, location.state, navigate]);
 
-  const loadListings = useCallback(async (signalObj) => {
-    setIsLoading(true);
-    setApiError(null);
+  useEffect(() => {
+    let cancelled = false;
 
-    try {
-      const { data, meta: responseMeta } = await getMyListings({
-        status: statusFilter || undefined,
-        page,
-        limit: PAGINATION.DEFAULT_LIMIT,
-      });
+    async function loadListings() {
+      setIsLoading(true);
+      setApiError(null);
 
-      if (signalObj?.cancelled) {
-        return;
-      }
-
-      const items = Array.isArray(data) ? data : [];
-      setListings(items);
-      setMeta(
-        responseMeta || {
+      try {
+        const { data, meta: responseMeta } = await getMyListings({
+          status: statusFilter || undefined,
           page,
           limit: PAGINATION.DEFAULT_LIMIT,
-          total: items.length,
-          totalPages: items.length > 0 ? 1 : 0,
+        });
+
+        if (cancelled) {
+          return;
         }
-      );
-    } catch (error) {
-      if (!signalObj?.cancelled) {
-        setApiError(error);
-      }
-    } finally {
-      if (!signalObj?.cancelled) {
-        setIsLoading(false);
+
+        const items = Array.isArray(data) ? data : [];
+        setListings(items);
+        setMeta(
+          responseMeta || {
+            page,
+            limit: PAGINATION.DEFAULT_LIMIT,
+            total: items.length,
+            totalPages: items.length > 0 ? 1 : 0,
+          }
+        );
+      } catch (error) {
+        if (!cancelled) {
+          setApiError(error);
+        }
+      } finally {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
       }
     }
-  }, [statusFilter, page]);
 
-  useEffect(() => {
-    const signalObj = { cancelled: false };
-    loadListings(signalObj);
+    loadListings();
+
     return () => {
-      signalObj.cancelled = true;
+      cancelled = true;
     };
-  }, [loadListings, retryCounter]);
+  }, [statusFilter, page, retryCounter]);
 
   function handleSelectStatus(nextStatus) {
     setStatusFilter(nextStatus);

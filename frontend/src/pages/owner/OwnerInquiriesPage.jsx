@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   getReceivedInquiries,
@@ -50,8 +50,10 @@ export default function OwnerInquiriesPage() {
   const [updatingId, setUpdatingId] = useState(null);
   const [retryCounter, setRetryCounter] = useState(0);
 
-  const loadInquiries = useCallback(
-    async (signalObj) => {
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadInquiries() {
       setIsLoading(true);
       setApiError(null);
 
@@ -62,7 +64,7 @@ export default function OwnerInquiriesPage() {
           limit: PAGINATION.DEFAULT_LIMIT,
         });
 
-        if (signalObj?.cancelled) {
+        if (cancelled) {
           return;
         }
 
@@ -77,25 +79,22 @@ export default function OwnerInquiriesPage() {
           }
         );
       } catch (error) {
-        if (!signalObj?.cancelled) {
+        if (!cancelled) {
           setApiError(error);
         }
       } finally {
-        if (!signalObj?.cancelled) {
+        if (!cancelled) {
           setIsLoading(false);
         }
       }
-    },
-    [statusFilter, page]
-  );
+    }
 
-  useEffect(() => {
-    const signalObj = { cancelled: false };
-    loadInquiries(signalObj);
+    loadInquiries();
+
     return () => {
-      signalObj.cancelled = true;
+      cancelled = true;
     };
-  }, [loadInquiries, retryCounter]);
+  }, [statusFilter, page, retryCounter]);
 
   function handleSelectFilter(nextStatus) {
     setStatusFilter(nextStatus);

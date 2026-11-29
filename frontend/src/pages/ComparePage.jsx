@@ -26,9 +26,6 @@ export default function ComparePage() {
 
   useEffect(() => {
     if (compareItems.length === 0) {
-      setEntries([]);
-      setIsLoading(false);
-      setApiError(null);
       return undefined;
     }
 
@@ -95,6 +92,11 @@ export default function ComparePage() {
     };
   }, [compareItems, removeUnavailableItems, retryCounter]);
 
+  const hasItems = compareItems.length > 0;
+  const visibleEntries = hasItems ? entries : [];
+  const showLoading = hasItems && isLoading;
+  const visibleError = hasItems ? apiError : null;
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -127,18 +129,18 @@ export default function ComparePage() {
 
       {compareNotice ? <FormAlert variant="warning">{compareNotice}</FormAlert> : null}
 
-      {isLoading ? <Loader count={2} label="Loading compared PGs…" /> : null}
+      {showLoading ? <Loader count={2} label="Loading compared PGs…" /> : null}
 
-      {!isLoading && apiError ? (
+      {!showLoading && visibleError ? (
         <ErrorState
           kicker="COMPARE ERROR"
           title="Unable to load compared listings"
-          message={apiError.message || 'Could not load one or more selected PGs.'}
+          message={visibleError.message || 'Could not load one or more selected PGs.'}
           onRetry={() => setRetryCounter((n) => n + 1)}
         />
       ) : null}
 
-      {!isLoading && !apiError && entries.length === 0 ? (
+      {!showLoading && !visibleError && visibleEntries.length === 0 ? (
         <EmptyState
           kicker="COMPARE"
           title="No PGs selected to compare"
@@ -151,12 +153,12 @@ export default function ComparePage() {
         />
       ) : null}
 
-      {!isLoading && !apiError && entries.length > 0 ? (
+      {!showLoading && !visibleError && visibleEntries.length > 0 ? (
         <div className="space-y-3">
           <p className="font-mono text-label uppercase text-ink-2">
             Yellow cells highlight the best rent, distance, and rating.
           </p>
-          <CompareTable entries={entries} onRemove={removeFromCompare} />
+          <CompareTable entries={visibleEntries} onRemove={removeFromCompare} />
         </div>
       ) : null}
     </div>

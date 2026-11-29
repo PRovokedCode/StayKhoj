@@ -11,6 +11,7 @@ export default function ProfilePage() {
 
   const [name, setName] = useState(user?.name || "");
   const [phone, setPhone] = useState(user?.phone || "");
+  const [prevUser, setPrevUser] = useState(user);
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
@@ -19,12 +20,13 @@ export default function ProfilePage() {
   const nameRef = useRef(null);
   const phoneRef = useRef(null);
 
-  useEffect(() => {
+  if (prevUser !== user) {
+    setPrevUser(user);
     if (user) {
       setName(user.name || "");
       setPhone(user.phone || "");
     }
-  }, [user]);
+  }
 
   const isDirty = Boolean(
     user && (name !== (user.name || "") || phone !== (user.phone || "")),
@@ -78,7 +80,7 @@ export default function ProfilePage() {
         setFieldErrors(error.fields);
         focusFirstError(error.fields);
       }
-      setFormError(error?.message || 'Unable to update profile. Try again.');
+      setFormError(error?.message || "Unable to update profile. Try again.");
     } finally {
       setIsSaving(false);
     }

@@ -22,8 +22,10 @@ export default function LocationPicker({
   const disabledRef = useRef(disabled);
   const lastMarkerPosRef = useRef(null);
 
-  onChangeRef.current = onChange;
-  disabledRef.current = disabled;
+  useEffect(() => {
+    onChangeRef.current = onChange;
+    disabledRef.current = disabled;
+  }, [onChange, disabled]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -33,12 +35,9 @@ export default function LocationPicker({
 
     ensureLeafletIcons();
 
-    const hasInitial = isValidCoords(Number(lat), Number(lng)) && lat !== '' && lng !== '';
-    const initialCenter = hasInitial ? [Number(lat), Number(lng)] : DEFAULT_MAP_CENTER;
-
     const map = L.map(container, {
-      center: initialCenter,
-      zoom: hasInitial ? 15 : 12,
+      center: DEFAULT_MAP_CENTER,
+      zoom: 12,
       scrollWheelZoom: true,
       zoomAnimation: false,
       fadeAnimation: false,

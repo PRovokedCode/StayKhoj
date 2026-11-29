@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { AMENITIES, getAmenityLabel } from '../constants/amenities.js';
 import {
   FOOD_OPTION_LIST,
@@ -15,12 +15,23 @@ export default function FilterPanel({
   const [minRentDraft, setMinRentDraft] = useState(filters.minRent || '');
   const [maxRentDraft, setMaxRentDraft] = useState(filters.maxRent || '');
   const [budgetError, setBudgetError] = useState('');
+  const [prevRentBounds, setPrevRentBounds] = useState({
+    minRent: filters.minRent,
+    maxRent: filters.maxRent,
+  });
 
-  useEffect(() => {
+  if (
+    prevRentBounds.minRent !== filters.minRent ||
+    prevRentBounds.maxRent !== filters.maxRent
+  ) {
+    setPrevRentBounds({
+      minRent: filters.minRent,
+      maxRent: filters.maxRent,
+    });
     setMinRentDraft(filters.minRent || '');
     setMaxRentDraft(filters.maxRent || '');
     setBudgetError('');
-  }, [filters.minRent, filters.maxRent]);
+  }
 
   function handleBudgetSubmit(event) {
     event.preventDefault();
