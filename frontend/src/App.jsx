@@ -4,6 +4,7 @@ import { AuthProvider } from "./auth/AuthContext.jsx";
 import RequireAuth from "./auth/RequireAuth.jsx";
 import RequireRole from "./auth/RequireRole.jsx";
 import AppLayout from "./components/AppLayout.jsx";
+import OwnerLayout from "./components/OwnerLayout.jsx";
 import { ROLES } from "./constants/enums.js";
 import { CompareProvider } from "./context/CompareContext.jsx";
 import { ShortlistProvider } from "./context/ShortlistContext.jsx";
@@ -20,6 +21,10 @@ const SentInquiriesPage = lazy(
   () => import("./pages/seeker/SentInquiriesPage.jsx")
 );
 const MyListingsPage = lazy(() => import("./pages/owner/MyListingsPage.jsx"));
+const ListingFormPage = lazy(() => import("./pages/owner/ListingFormPage.jsx"));
+const OwnerInquiriesPage = lazy(
+  () => import("./pages/owner/OwnerInquiriesPage.jsx")
+);
 const OverviewPage = lazy(() => import("./pages/admin/OverviewPage.jsx"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage.jsx"));
 
@@ -60,8 +65,19 @@ export default function App() {
             </Route>
 
             <Route element={<RequireRole allowedRoles={[ROLES.OWNER]} />}>
-              <Route path="/owner/listings" element={<MyListingsPage />} />
-              <Route path="/owner/profile" element={<ProfilePage />} />
+              <Route element={<OwnerLayout />}>
+                <Route path="/owner/listings" element={<MyListingsPage />} />
+                <Route path="/owner/listings/new" element={<ListingFormPage />} />
+                <Route
+                  path="/owner/listings/:id/edit"
+                  element={<ListingFormPage />}
+                />
+                <Route
+                  path="/owner/inquiries"
+                  element={<OwnerInquiriesPage />}
+                />
+                <Route path="/owner/profile" element={<ProfilePage />} />
+              </Route>
             </Route>
 
             <Route element={<RequireRole allowedRoles={[ROLES.ADMIN]} />}>

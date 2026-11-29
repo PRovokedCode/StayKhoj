@@ -1,5 +1,11 @@
 import { RATING_LIMITS, TEXT_LIMITS } from '../constants/config.js';
-import { PUBLIC_ROLES } from '../constants/enums.js';
+import {
+  FOOD_OPTIONS,
+  GENDER_PREFERENCES,
+  PUBLIC_ROLES,
+  SHARING_TYPES,
+} from '../constants/enums.js';
+import { isValidCoords } from './geo.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -22,6 +28,7 @@ export function validateLogin({ email = '', password = '' }) {
     errors,
   };
 }
+
 
 export function validateRegister({
   name = '',
@@ -66,6 +73,7 @@ export function validateRegister({
   };
 }
 
+
 export function validateProfile({ name = '', phone = '' }) {
   const errors = {};
   const trimmedName = name.trim();
@@ -88,6 +96,7 @@ export function validateProfile({ name = '', phone = '' }) {
   };
 }
 
+
 export function validateInquiry({ message = '' }) {
   const errors = {};
   const trimmed = message.trim();
@@ -104,6 +113,7 @@ export function validateInquiry({ message = '' }) {
     errors,
   };
 }
+
 
 export function validateReview({ rating, comment = '' }) {
   const errors = {};
@@ -130,3 +140,89 @@ export function validateReview({ rating, comment = '' }) {
     errors,
   };
 }
+
+const VALID_SHARING_TYPES = Object.values(SHARING_TYPES);
+const VALID_GENDER_PREFERENCES = Object.values(GENDER_PREFERENCES);
+const VALID_FOOD_OPTIONS = Object.values(FOOD_OPTIONS);
+
+export function validateListing({
+  title = '',
+  description = '',
+  rent = '',
+  deposit = '',
+  sharingType = '',
+  genderPreference = '',
+  food = '',
+  address = '',
+  lat = '',
+  lng = '',
+}) {
+  const errors = {};
+  const trimmedTitle = String(title).trim();
+  const trimmedDescription = String(description).trim();
+  const trimmedAddress = String(address).trim();
+
+  if (
+    trimmedTitle.length < TEXT_LIMITS.TITLE_MIN ||
+    trimmedTitle.length > TEXT_LIMITS.TITLE_MAX
+  ) {
+    errors.title = `Title must be ${TEXT_LIMITS.TITLE_MIN}–${TEXT_LIMITS.TITLE_MAX} characters.`;
+  }
+
+  if (trimmedDescription.length > TEXT_LIMITS.DESCRIPTION_MAX) {
+    errors.description = `Description cannot exceed ${TEXT_LIMITS.DESCRIPTION_MAX} characters.`;
+  }
+
+  const rentStr = String(rent).trim();
+  if (!rentStr) {
+    errors.rent = 'Monthly rent is required.';
+  } else {
+    const numRent = Number(rentStr);
+    if (!Number.isInteger(numRent) || numRent <= 0) {
+      errors.rent = 'Monthly rent must be a positive whole number.';
+    }
+  }
+
+  const depositStr = String(deposit).trim();
+  if (depositStr) {
+    const numDeposit = Number(depositStr);
+    if (!Number.isInteger(numDeposit) || numDeposit < 0) {
+      errors.deposit = 'Deposit must be a non-negative whole number.';
+    }
+  }
+
+  if (!VALID_SHARING_TYPES.includes(sharingType)) {
+    errors.sharingType = 'Choose a sharing type.';
+  }
+
+  if (!VALID_GENDER_PREFERENCES.includes(genderPreference)) {
+    errors.genderPreference = 'Choose a gender preference.';
+  }
+
+  if (!VALID_FOOD_OPTIONS.includes(food)) {
+    errors.food = 'Choose a food option.';
+  }
+
+  if (!trimmedAddress) {
+    errors.address = 'Address is required.';
+  }
+
+  const hasCoords =
+    lat !== '' &&
+    lat !== null &&
+    lat !== undefined &&
+    lng !== '' &&
+    lng !== null &&
+    lng !== undefined &&
+    isValidCoords(Number(lat), Number(lng));
+
+  if (!hasCoords) {
+    errors.location = 'Pick the property pin on the map (or look up the address).';
+  }
+
+  return {
+    isValid: Object.keys(errors).length === 0,
+    errors,
+  };
+}
+

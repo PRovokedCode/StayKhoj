@@ -61,10 +61,10 @@
 **Done when:** TC10 passes; the average on the card and details changes after a review is added, edited or removed.
 
 ## M7 — Owner dashboard
-- [ ] Sidebar: My listings · Add listing · Inquiries · Profile (Fig. 5).
-- [ ] My listings with status badges and rejection reason; edit and delete (with confirmation).
-- [ ] Add/Edit listing form with all fields, photo uploader (max 6, type/size check, progress, failure state, remove/replace), map pin picker with address geocode, "Submit for approval". Edit shows the "may return to pending review" notice. TC5 validation.
-- [ ] Received inquiries with seeker contact and status control (new → contacted → closed).
+- [x] Sidebar: My listings · Add listing · Inquiries · Profile (Fig. 5).
+- [x] My listings with status badges and rejection reason; edit and delete (with confirmation).
+- [x] Add/Edit listing form with all fields, photo uploader (max 6, type/size check, progress, failure state, remove/replace), map pin picker with address geocode, "Submit for approval". Edit shows the "may return to pending review" notice. TC5 validation.
+- [x] Received inquiries with seeker contact and status control (new → contacted → closed).
 **Done when:** an owner can create a listing (it shows as pending), edit it (back to pending), see a rejection reason, delete it, and manage inquiry status.
 
 ## M8 — Admin panel
