@@ -29,7 +29,6 @@ export function validateLogin({ email = '', password = '' }) {
   };
 }
 
-
 export function validateRegister({
   name = '',
   email = '',
@@ -73,7 +72,6 @@ export function validateRegister({
   };
 }
 
-
 export function validateProfile({ name = '', phone = '' }) {
   const errors = {};
   const trimmedName = name.trim();
@@ -96,7 +94,6 @@ export function validateProfile({ name = '', phone = '' }) {
   };
 }
 
-
 export function validateInquiry({ message = '' }) {
   const errors = {};
   const trimmed = message.trim();
@@ -113,7 +110,6 @@ export function validateInquiry({ message = '' }) {
     errors,
   };
 }
-
 
 export function validateReview({ rating, comment = '' }) {
   const errors = {};
@@ -217,7 +213,8 @@ export function validateListing({
     isValidCoords(Number(lat), Number(lng));
 
   if (!hasCoords) {
-    errors.location = 'Pick the property pin on the map (or look up the address).';
+    errors.location =
+      'Pick the property pin on the map (or look up the address).';
   }
 
   return {
@@ -225,4 +222,3 @@ export function validateListing({
     errors,
   };
 }
-

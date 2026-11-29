@@ -58,7 +58,12 @@ export function toGeoJson(lat, lng) {
  * @returns {{ lat: number, lng: number } | null}
  */
 export function parseNominatimCoords(latValue, lonValue) {
-  if (latValue === '' || latValue == null || lonValue === '' || lonValue == null) {
+  if (
+    latValue === '' ||
+    latValue == null ||
+    lonValue === '' ||
+    lonValue == null
+  ) {
     return null;
   }
   const lat = Number(latValue);

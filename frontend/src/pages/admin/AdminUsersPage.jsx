@@ -78,8 +78,7 @@ export default function AdminUsersPage() {
       try {
         const { data, meta: responseMeta } = await getUsers({
           role: roleFilter || undefined,
-          isActive:
-            activeFilter === '' ? undefined : activeFilter === 'true',
+          isActive: activeFilter === '' ? undefined : activeFilter === 'true',
           page,
           limit: PAGINATION.DEFAULT_LIMIT,
         });
@@ -96,7 +95,7 @@ export default function AdminUsersPage() {
             limit: PAGINATION.DEFAULT_LIMIT,
             total: items.length,
             totalPages: items.length > 0 ? 1 : 0,
-          }
+          },
         );
       } catch (error) {
         if (!cancelled) {
@@ -142,21 +141,21 @@ export default function AdminUsersPage() {
     try {
       const { data: updatedUser } = await updateUserStatus(
         pendingToggleUser._id,
-        nextIsActive
+        nextIsActive,
       );
 
       setPendingToggleUser(null);
       setNotice(
-        `${updatedUser.name} is now ${updatedUser.isActive ? 'active' : 'inactive'}.`
+        `${updatedUser.name} is now ${updatedUser.isActive ? 'active' : 'inactive'}.`,
       );
       setUsers((prev) => {
         const updatedList = prev.map((item) =>
-          item._id === updatedUser._id ? updatedUser : item
+          item._id === updatedUser._id ? updatedUser : item,
         );
         if (activeFilter !== '') {
           const expectedActive = activeFilter === 'true';
           return updatedList.filter(
-            (item) => Boolean(item.isActive) === expectedActive
+            (item) => Boolean(item.isActive) === expectedActive,
           );
         }
         return updatedList;

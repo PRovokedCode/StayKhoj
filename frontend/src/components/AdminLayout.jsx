@@ -27,8 +27,16 @@ function isNavItemActive(key, pathname, statusParam) {
 
 const ADMIN_NAV_ITEMS = [
   { key: 'overview', to: '/admin', label: 'Overview' },
-  { key: 'pending', to: '/admin/listings?status=pending', label: 'Pending queue' },
-  { key: 'all-listings', to: '/admin/listings?status=all', label: 'All listings' },
+  {
+    key: 'pending',
+    to: '/admin/listings?status=pending',
+    label: 'Pending queue',
+  },
+  {
+    key: 'all-listings',
+    to: '/admin/listings?status=all',
+    label: 'All listings',
+  },
   { key: 'users', to: '/admin/users', label: 'Users' },
 ];
 

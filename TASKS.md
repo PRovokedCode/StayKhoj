@@ -76,11 +76,11 @@
 **Done when:** TC9 passes — approved listing becomes active and appears in public search; a deactivated user is rejected on next call and logged out with a clear message.
 
 ## M9 — Polish and QA
-- [ ] Walk the 7 end-to-end demos in `FRONTEND.md` §12 on desktop and phone width.
-- [ ] Empty/loading/error states on every data screen. Failed-upload and expired-token paths.
-- [ ] `web-design-guidelines` review pass: accessibility, keyboard, focus, labels, contrast, responsive. Check against `DESIGN.md`.
-- [ ] `vercel-react-best-practices` pass: avoid needless re-renders, route-level code splitting, image sizing.
-- [ ] Build, lint and test all clean; format check clean.
+- [x] Walk the 7 end-to-end demos in `FRONTEND.md` §12 on desktop and phone width.
+- [x] Empty/loading/error states on every data screen. Failed-upload and expired-token paths.
+- [x] `web-design-guidelines` review pass: accessibility, keyboard, focus, labels, contrast, responsive. Check against `DESIGN.md`.
+- [x] `vercel-react-best-practices` pass: avoid needless re-renders, route-level code splitting, image sizing.
+- [x] Build, lint and test all clean; format check clean.
 **Done when:** all of the above, plus no console errors during the demo flows.
 
 ## M10 — Contract handoff

@@ -8,6 +8,7 @@ export const MAX_RADIUS_KM = 25;
 export const PAGINATION = {
   DEFAULT_PAGE: 1,
   DEFAULT_LIMIT: 10,
+  SEARCH_LIMIT: 6,
   MAX_LIMIT: 50,
 };
 

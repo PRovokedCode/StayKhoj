@@ -13,10 +13,12 @@ export default function ListingCard({
   fallbackDistanceKm = null,
   searchCenter = null,
   isHighlighted = false,
+  layout = 'vertical',
   onHighlight = null,
   onClearHighlight = null,
   onShortlistChanged = null,
 }) {
+  const isHorizontal = layout === 'horizontal';
   const thumbnail = Array.isArray(listing.images) ? listing.images[0] : null;
   const distanceKm =
     typeof listing.distanceKm === 'number'
@@ -34,11 +36,15 @@ export default function ListingCard({
       onMouseLeave={onClearHighlight || undefined}
       onFocus={onHighlight || undefined}
       onBlur={onClearHighlight || undefined}
-      className={`nb-card flex flex-col ${isHighlighted ? 'nb-card-selected' : ''}`.trim()}
+      className={`nb-card flex ${isHorizontal ? 'flex-col sm:flex-row' : 'flex-col'} ${isHighlighted ? 'nb-card-selected' : ''}`.trim()}
     >
       <Link
         to={detailsHref}
-        className="block border-b-[3px] border-ink bg-cream-2"
+        className={`block bg-cream-2 ${
+          isHorizontal
+            ? 'border-b-[3px] border-ink sm:w-[196px] xl:w-[216px] sm:shrink-0 sm:border-b-0 sm:border-r-[3px]'
+            : 'border-b-[3px] border-ink'
+        }`}
       >
         {thumbnail ? (
           <img
@@ -47,16 +53,26 @@ export default function ListingCard({
             width="800"
             height="600"
             loading="lazy"
-            className="aspect-[4/3] w-full object-cover"
+            className={
+              isHorizontal
+                ? 'aspect-[4/3] w-full object-cover sm:aspect-auto sm:h-full'
+                : 'aspect-[4/3] w-full object-cover'
+            }
           />
         ) : (
-          <div className="aspect-[4/3] flex items-center justify-center bg-cream-2 font-mono text-label uppercase text-ink-2">
+          <div
+            className={`flex items-center justify-center bg-cream-2 font-mono text-label uppercase text-ink-2 ${
+              isHorizontal
+                ? 'aspect-[4/3] sm:aspect-auto sm:h-full sm:min-h-[180px]'
+                : 'aspect-[4/3]'
+            }`}
+          >
             NO PHOTO
           </div>
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col justify-between gap-4 p-4">
+      <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 p-4">
         <div className="space-y-2">
           <h3 className="font-body text-body-strong text-ink line-clamp-2">
             <Link
@@ -98,7 +114,8 @@ export default function ListingCard({
           <div className="flex flex-wrap gap-2 pt-1">
             {listing.sharingType ? (
               <span className="rounded-pill border-2 border-ink bg-cream px-2.5 py-0.5 font-mono text-kicker uppercase text-ink">
-                {SHARING_TYPE_LABELS[listing.sharingType] || listing.sharingType}
+                {SHARING_TYPE_LABELS[listing.sharingType] ||
+                  listing.sharingType}
               </span>
             ) : null}
             {listing.genderPreference ? (

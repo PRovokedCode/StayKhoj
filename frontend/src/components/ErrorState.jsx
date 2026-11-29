@@ -11,7 +11,9 @@ export default function ErrorState({
       <span className="inline-block bg-ink px-2 py-0.5 font-mono text-kicker uppercase text-cream">
         {kicker}
       </span>
-      <h2 className="font-display text-display-sm uppercase text-ink">{title}</h2>
+      <h2 className="font-display text-display-sm uppercase text-ink">
+        {title}
+      </h2>
       <p className="max-w-[70ch] text-body text-ink">{message}</p>
       {onRetry || extraAction ? (
         <div className="flex flex-wrap gap-3 pt-1">

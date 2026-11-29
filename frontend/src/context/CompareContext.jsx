@@ -1,4 +1,10 @@
-import { createContext, useCallback, useContext, useMemo, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from 'react';
 import { MAX_COMPARE_ITEMS } from '../constants/config.js';
 
 const CompareContext = createContext(null);
@@ -13,7 +19,7 @@ export function CompareProvider({ children }) {
 
   const isInCompare = useCallback(
     (listingId) => compareItems.some((item) => item.id === listingId),
-    [compareItems]
+    [compareItems],
   );
 
   const addToCompare = useCallback(
@@ -29,7 +35,7 @@ export function CompareProvider({ children }) {
 
       if (compareItems.length >= MAX_COMPARE_ITEMS) {
         setCompareNotice(
-          `Compare limit reached (${MAX_COMPARE_ITEMS}/${MAX_COMPARE_ITEMS}). Remove one PG to add another.`
+          `Compare limit reached (${MAX_COMPARE_ITEMS}/${MAX_COMPARE_ITEMS}). Remove one PG to add another.`,
         );
         return false;
       }
@@ -42,7 +48,10 @@ export function CompareProvider({ children }) {
             : null;
 
       setCompareItems((prev) => {
-        if (prev.some((item) => item.id === listing._id) || prev.length >= MAX_COMPARE_ITEMS) {
+        if (
+          prev.some((item) => item.id === listing._id) ||
+          prev.length >= MAX_COMPARE_ITEMS
+        ) {
           return prev;
         }
         return [
@@ -57,7 +66,7 @@ export function CompareProvider({ children }) {
       setCompareNotice('');
       return true;
     },
-    [compareItems]
+    [compareItems],
   );
 
   const removeFromCompare = useCallback((listingId) => {
@@ -72,7 +81,7 @@ export function CompareProvider({ children }) {
     const dropSet = new Set(unavailableIds);
     setCompareItems((prev) => prev.filter((item) => !dropSet.has(item.id)));
     setCompareNotice(
-      'One or more selected PGs are no longer active and were removed from comparison.'
+      'One or more selected PGs are no longer active and were removed from comparison.',
     );
   }, []);
 
@@ -104,7 +113,7 @@ export function CompareProvider({ children }) {
       removeFromCompare,
       removeUnavailableItems,
       clearCompare,
-    ]
+    ],
   );
 
   return (

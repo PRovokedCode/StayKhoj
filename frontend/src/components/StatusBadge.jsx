@@ -1,4 +1,7 @@
-import { INQUIRY_STATUS_LABELS, LISTING_STATUS_LABELS } from '../constants/enums.js';
+import {
+  INQUIRY_STATUS_LABELS,
+  LISTING_STATUS_LABELS,
+} from '../constants/enums.js';
 
 const LISTING_STYLES = {
   active: 'bg-green-dark text-cream',

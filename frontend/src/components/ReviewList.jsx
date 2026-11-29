@@ -54,7 +54,9 @@ export default function ReviewList({
   if (!reviews || reviews.length === 0) {
     return (
       <div className="border-[3px] border-ink bg-cream-2 p-4 space-y-1">
-        <p className="font-mono text-label uppercase text-ink">No reviews yet</p>
+        <p className="font-mono text-label uppercase text-ink">
+          No reviews yet
+        </p>
         <p className="text-body text-ink-2">
           Be the first seeker to share feedback on this PG.
         </p>

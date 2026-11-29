@@ -130,13 +130,16 @@ export default function AdminListingReviewPage() {
     setDecisionNotice(null);
 
     try {
-      const { data } = await reviewListing(listing._id, { decision: 'approve' });
+      const { data } = await reviewListing(listing._id, {
+        decision: 'approve',
+      });
       setListing(data);
       setIsRejectFormOpen(false);
       setRejectionReason('');
       setDecisionNotice({
         variant: 'success',
-        message: 'Listing approved. Status is now Active and visible in public search.',
+        message:
+          'Listing approved. Status is now Active and visible in public search.',
       });
     } catch (error) {
       setActionError(error.message || 'Could not approve this listing.');
@@ -182,7 +185,8 @@ export default function AdminListingReviewPage() {
       setRejectionReason('');
       setDecisionNotice({
         variant: 'warning',
-        message: 'Listing rejected. The rejection reason is now visible to the owner.',
+        message:
+          'Listing rejected. The rejection reason is now visible to the owner.',
       });
     } catch (error) {
       if (error.fields?.reason) {
@@ -207,7 +211,9 @@ export default function AdminListingReviewPage() {
     try {
       await deleteReview(targetId);
       setPendingDeleteReview(null);
-      setReviewNotice('Removed review and recalculated listing average rating.');
+      setReviewNotice(
+        'Removed review and recalculated listing average rating.',
+      );
       setReviewRetryCounter((n) => n + 1);
       const { data: refreshedListing } = await getListingById(id);
       setListing(refreshedListing || null);
@@ -296,7 +302,8 @@ export default function AdminListingReviewPage() {
 
       <FormAlert message={actionError} />
 
-      {listing.status === LISTING_STATUSES.REJECTED && listing.rejectionReason ? (
+      {listing.status === LISTING_STATUSES.REJECTED &&
+      listing.rejectionReason ? (
         <div
           role="note"
           className="border-[3px] border-ink bg-orange p-4 text-ink space-y-1.5"
@@ -314,7 +321,8 @@ export default function AdminListingReviewPage() {
             Moderation decision
           </span>
           <p className="text-body text-ink-2">
-            Inspect photos, details, and map coordinates before approving or rejecting this PG listing.
+            Inspect photos, details, and map coordinates before approving or
+            rejecting this PG listing.
           </p>
         </div>
 
@@ -373,7 +381,9 @@ export default function AdminListingReviewPage() {
                 placeholder="e.g., Photos do not match the listed address. Please upload clear room photos."
                 aria-invalid={Boolean(reasonError)}
                 aria-describedby={
-                  reasonError ? 'rejection-reason-error' : 'rejection-reason-hint'
+                  reasonError
+                    ? 'rejection-reason-error'
+                    : 'rejection-reason-hint'
                 }
                 className="nb-input min-h-[100px] resize-y"
               />
@@ -433,7 +443,8 @@ export default function AdminListingReviewPage() {
                 Sharing type
               </dt>
               <dd className="text-ink">
-                {SHARING_TYPE_LABELS[listing.sharingType] || listing.sharingType}
+                {SHARING_TYPE_LABELS[listing.sharingType] ||
+                  listing.sharingType}
               </dd>
             </div>
             <div>
@@ -446,7 +457,9 @@ export default function AdminListingReviewPage() {
               </dd>
             </div>
             <div>
-              <dt className="font-mono text-kicker uppercase text-ink-2">Food</dt>
+              <dt className="font-mono text-kicker uppercase text-ink-2">
+                Food
+              </dt>
               <dd className="text-ink">
                 {FOOD_OPTION_LABELS[listing.food] || listing.food}
               </dd>
@@ -531,9 +544,7 @@ export default function AdminListingReviewPage() {
           isLoading={reviewsLoading}
           error={reviewsError}
           onRetry={() => setReviewRetryCounter((n) => n + 1)}
-          onPageChange={(nextPage) =>
-            setReviewPaging({ id, page: nextPage })
-          }
+          onPageChange={(nextPage) => setReviewPaging({ id, page: nextPage })}
           canModerate
           deletingReviewId={deletingReviewId}
           onDeleteReview={(review) => setPendingDeleteReview(review)}

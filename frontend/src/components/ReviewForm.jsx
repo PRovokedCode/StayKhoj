@@ -234,7 +234,10 @@ export default function ReviewForm({
               })}
             </div>
             {fieldErrors.rating ? (
-              <p role="alert" className="text-body text-ink bg-orange px-2 py-1 border-2 border-ink">
+              <p
+                role="alert"
+                className="text-body text-ink bg-orange px-2 py-1 border-2 border-ink"
+              >
                 {fieldErrors.rating}
               </p>
             ) : null}
@@ -257,7 +260,9 @@ export default function ReviewForm({
               onChange={(e) => setComment(e.target.value)}
               aria-invalid={Boolean(fieldErrors.comment)}
               aria-describedby={
-                fieldErrors.comment ? 'review-comment-error' : 'review-comment-hint'
+                fieldErrors.comment
+                  ? 'review-comment-error'
+                  : 'review-comment-hint'
               }
               className="nb-input"
             />

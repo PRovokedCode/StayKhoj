@@ -51,7 +51,7 @@ describe('mock backend rules', () => {
       const publicRes = await mockSearchListings({ limit: 50 });
       expect(publicRes.meta.total).toBe(9);
       expect(
-        publicRes.data.every((item) => item.status === LISTING_STATUSES.ACTIVE)
+        publicRes.data.every((item) => item.status === LISTING_STATUSES.ACTIVE),
       ).toBe(true);
       const ids = publicRes.data.map((item) => item._id);
       expect(ids).not.toContain('lst_010');
@@ -120,21 +120,21 @@ describe('mock backend rules', () => {
       });
       for (let i = 1; i < wide.data.length; i += 1) {
         expect(wide.data[i].distanceKm).toBeGreaterThanOrEqual(
-          wide.data[i - 1].distanceKm
+          wide.data[i - 1].distanceKm,
         );
       }
     });
 
     it('validates radius boundaries', async () => {
       await expect(
-        mockSearchNearListings({ lat: 26.7733, lng: 75.8433, radius: 0.2 })
+        mockSearchNearListings({ lat: 26.7733, lng: 75.8433, radius: 0.2 }),
       ).rejects.toMatchObject({
         status: 400,
         code: ERROR_CODES.VALIDATION_ERROR,
       });
 
       await expect(
-        mockSearchNearListings({ lat: 26.7733, lng: 75.8433, radius: 30 })
+        mockSearchNearListings({ lat: 26.7733, lng: 75.8433, radius: 30 }),
       ).rejects.toMatchObject({
         status: 400,
         code: ERROR_CODES.VALIDATION_ERROR,
@@ -151,7 +151,7 @@ describe('mock backend rules', () => {
       });
       expect(budget.data.length).toBeGreaterThan(0);
       expect(
-        budget.data.every((item) => item.rent >= 5000 && item.rent <= 6500)
+        budget.data.every((item) => item.rent >= 5000 && item.rent <= 6500),
       ).toBe(true);
 
       const singleWithMeals = await mockSearchListings({
@@ -164,8 +164,8 @@ describe('mock backend rules', () => {
         singleWithMeals.data.every(
           (item) =>
             item.sharingType === SHARING_TYPES.SINGLE &&
-            item.food === FOOD_OPTIONS.WITH_MEALS
-        )
+            item.food === FOOD_OPTIONS.WITH_MEALS,
+        ),
       ).toBe(true);
 
       const multiAmenities = await mockSearchListings({
@@ -176,8 +176,8 @@ describe('mock backend rules', () => {
       expect(
         multiAmenities.data.every(
           (item) =>
-            item.amenities.includes('Wi-Fi') && item.amenities.includes('AC')
-        )
+            item.amenities.includes('Wi-Fi') && item.amenities.includes('AC'),
+        ),
       ).toBe(true);
 
       const csvAmenities = await mockSearchListings({
@@ -185,7 +185,7 @@ describe('mock backend rules', () => {
         limit: 50,
       });
       expect(csvAmenities.data.map((i) => i._id)).toEqual(
-        multiAmenities.data.map((i) => i._id)
+        multiAmenities.data.map((i) => i._id),
       );
     });
 
@@ -198,11 +198,15 @@ describe('mock backend rules', () => {
         boys.data.every(
           (item) =>
             item.genderPreference === GENDER_PREFERENCES.BOYS ||
-            item.genderPreference === GENDER_PREFERENCES.ANY
-        )
+            item.genderPreference === GENDER_PREFERENCES.ANY,
+        ),
       ).toBe(true);
-      expect(boys.data.some((i) => i.genderPreference === GENDER_PREFERENCES.BOYS)).toBe(true);
-      expect(boys.data.some((i) => i.genderPreference === GENDER_PREFERENCES.ANY)).toBe(true);
+      expect(
+        boys.data.some((i) => i.genderPreference === GENDER_PREFERENCES.BOYS),
+      ).toBe(true);
+      expect(
+        boys.data.some((i) => i.genderPreference === GENDER_PREFERENCES.ANY),
+      ).toBe(true);
 
       const anyOnly = await mockSearchListings({
         genderPreference: GENDER_PREFERENCES.ANY,
@@ -210,7 +214,9 @@ describe('mock backend rules', () => {
       });
       expect(anyOnly.data.length).toBeGreaterThan(0);
       expect(
-        anyOnly.data.every((item) => item.genderPreference === GENDER_PREFERENCES.ANY)
+        anyOnly.data.every(
+          (item) => item.genderPreference === GENDER_PREFERENCES.ANY,
+        ),
       ).toBe(true);
     });
 
@@ -238,12 +244,12 @@ describe('mock backend rules', () => {
               item.genderPreference === GENDER_PREFERENCES.ANY) &&
             item.food === FOOD_OPTIONS.WITH_MEALS &&
             item.amenities.includes('Wi-Fi') &&
-            item.distanceKm <= 15
-        )
+            item.distanceKm <= 15,
+        ),
       ).toBe(true);
 
       await expect(
-        mockSearchListings({ minRent: 9000, maxRent: 4000 })
+        mockSearchListings({ minRent: 9000, maxRent: 4000 }),
       ).rejects.toMatchObject({
         status: 400,
         code: ERROR_CODES.VALIDATION_ERROR,
@@ -253,25 +259,34 @@ describe('mock backend rules', () => {
 
   describe('sorting and pagination', () => {
     it('supports rent_asc, rent_desc, rating, and restricts distance sort to near search', async () => {
-      const asc = await mockSearchListings({ sort: SORT_OPTIONS.RENT_ASC, limit: 50 });
+      const asc = await mockSearchListings({
+        sort: SORT_OPTIONS.RENT_ASC,
+        limit: 50,
+      });
       for (let i = 1; i < asc.data.length; i += 1) {
         expect(asc.data[i].rent).toBeGreaterThanOrEqual(asc.data[i - 1].rent);
       }
 
-      const desc = await mockSearchListings({ sort: SORT_OPTIONS.RENT_DESC, limit: 50 });
+      const desc = await mockSearchListings({
+        sort: SORT_OPTIONS.RENT_DESC,
+        limit: 50,
+      });
       for (let i = 1; i < desc.data.length; i += 1) {
         expect(desc.data[i].rent).toBeLessThanOrEqual(desc.data[i - 1].rent);
       }
 
-      const byRating = await mockSearchListings({ sort: SORT_OPTIONS.RATING, limit: 50 });
+      const byRating = await mockSearchListings({
+        sort: SORT_OPTIONS.RATING,
+        limit: 50,
+      });
       for (let i = 1; i < byRating.data.length; i += 1) {
         expect(byRating.data[i].avgRating).toBeLessThanOrEqual(
-          byRating.data[i - 1].avgRating
+          byRating.data[i - 1].avgRating,
         );
       }
 
       await expect(
-        mockSearchListings({ sort: SORT_OPTIONS.DISTANCE })
+        mockSearchListings({ sort: SORT_OPTIONS.DISTANCE }),
       ).rejects.toMatchObject({
         status: 400,
         code: ERROR_CODES.VALIDATION_ERROR,
@@ -279,16 +294,35 @@ describe('mock backend rules', () => {
     });
 
     it('paginates results accurately with meta and clamps limit to 50', async () => {
-      const page1 = await mockSearchListings({ page: 1, limit: 4, sort: SORT_OPTIONS.RENT_ASC });
-      const page2 = await mockSearchListings({ page: 2, limit: 4, sort: SORT_OPTIONS.RENT_ASC });
-      const page3 = await mockSearchListings({ page: 3, limit: 4, sort: SORT_OPTIONS.RENT_ASC });
+      const page1 = await mockSearchListings({
+        page: 1,
+        limit: 4,
+        sort: SORT_OPTIONS.RENT_ASC,
+      });
+      const page2 = await mockSearchListings({
+        page: 2,
+        limit: 4,
+        sort: SORT_OPTIONS.RENT_ASC,
+      });
+      const page3 = await mockSearchListings({
+        page: 3,
+        limit: 4,
+        sort: SORT_OPTIONS.RENT_ASC,
+      });
 
-      expect(page1.meta).toEqual({ page: 1, limit: 4, total: 9, totalPages: 3 });
+      expect(page1.meta).toEqual({
+        page: 1,
+        limit: 4,
+        total: 9,
+        totalPages: 3,
+      });
       expect(page1.data).toHaveLength(4);
       expect(page2.data).toHaveLength(4);
       expect(page3.data).toHaveLength(1);
 
-      const allIds = [...page1.data, ...page2.data, ...page3.data].map((x) => x._id);
+      const allIds = [...page1.data, ...page2.data, ...page3.data].map(
+        (x) => x._id,
+      );
       expect(new Set(allIds).size).toBe(9);
 
       const clamped = await mockSearchListings({ limit: 100 });
@@ -306,7 +340,7 @@ describe('mock backend rules', () => {
           listingId: 'lst_001',
           rating: 5,
           comment: 'Trying a second review.',
-        })
+        }),
       ).rejects.toMatchObject({
         status: 409,
         code: ERROR_CODES.ALREADY_REVIEWED,
@@ -325,7 +359,7 @@ describe('mock backend rules', () => {
           listingId: 'lst_004',
           rating: 5,
           comment: 'Second attempt.',
-        })
+        }),
       ).rejects.toMatchObject({
         status: 409,
         code: ERROR_CODES.ALREADY_REVIEWED,
@@ -352,14 +386,14 @@ describe('mock backend rules', () => {
           address: 'Sitapura, Jaipur',
           lat: 26.7733,
           lng: 75.8433,
-        })
+        }),
       ).rejects.toMatchObject({
         status: 403,
         code: ERROR_CODES.FORBIDDEN,
       });
 
       await expect(
-        mockUpdateInquiryStatus('inq_001', INQUIRY_STATUSES.CONTACTED)
+        mockUpdateInquiryStatus('inq_001', INQUIRY_STATUSES.CONTACTED),
       ).rejects.toMatchObject({
         status: 403,
         code: ERROR_CODES.FORBIDDEN,
@@ -371,7 +405,7 @@ describe('mock backend rules', () => {
           listingId: 'lst_003',
           rating: 5,
           comment: 'Owners cannot review.',
-        })
+        }),
       ).rejects.toMatchObject({
         status: 403,
         code: ERROR_CODES.FORBIDDEN,
@@ -391,7 +425,7 @@ describe('mock backend rules', () => {
           address: 'Malviya Nagar, Jaipur',
           lat: 26.8537,
           lng: 75.8123,
-        })
+        }),
       ).rejects.toMatchObject({
         status: 403,
         code: ERROR_CODES.FORBIDDEN,
@@ -403,7 +437,7 @@ describe('mock backend rules', () => {
       });
 
       await expect(
-        mockUpdateInquiryStatus('inq_002', INQUIRY_STATUSES.CLOSED)
+        mockUpdateInquiryStatus('inq_002', INQUIRY_STATUSES.CLOSED),
       ).rejects.toMatchObject({
         status: 403,
         code: ERROR_CODES.FORBIDDEN,
@@ -426,7 +460,7 @@ describe('mock backend rules', () => {
       });
 
       await expect(
-        mockReviewListing('lst_010', { decision: 'reject', reason: '   ' })
+        mockReviewListing('lst_010', { decision: 'reject', reason: '   ' }),
       ).rejects.toMatchObject({
         status: 400,
         code: ERROR_CODES.VALIDATION_ERROR,
@@ -445,7 +479,7 @@ describe('mock backend rules', () => {
       const admin = await loginAs('admin@staykhoj.test');
 
       await expect(
-        mockUpdateUserStatus(admin._id, false)
+        mockUpdateUserStatus(admin._id, false),
       ).rejects.toMatchObject({
         status: 403,
         code: ERROR_CODES.FORBIDDEN,
@@ -457,7 +491,7 @@ describe('mock backend rules', () => {
       await mockUpdateUserStatus('u_seeker1', false);
 
       await expect(
-        mockLogin({ email: 'aarav@staykhoj.test', password: 'Password@123' })
+        mockLogin({ email: 'aarav@staykhoj.test', password: 'Password@123' }),
       ).rejects.toMatchObject({
         status: 403,
         code: ERROR_CODES.ACCOUNT_DEACTIVATED,
@@ -477,6 +511,70 @@ describe('mock backend rules', () => {
       await expect(mockGetMe()).rejects.toMatchObject({
         status: 403,
         code: ERROR_CODES.ACCOUNT_DEACTIVATED,
+      });
+    });
+  });
+
+  describe('failed uploads and expired token handling', () => {
+    it('rejects invalid image MIME types, >5 MB files, and >6 total images with UPLOAD_INVALID', async () => {
+      await loginAs('ramesh@staykhoj.test');
+
+      const basePayload = {
+        title: 'Upload Test PG',
+        rent: 7500,
+        sharingType: SHARING_TYPES.DOUBLE,
+        genderPreference: GENDER_PREFERENCES.ANY,
+        food: FOOD_OPTIONS.WITH_MEALS,
+        address: 'Sitapura, Jaipur',
+        lat: 26.7733,
+        lng: 75.8433,
+      };
+
+      const badTypeFile = new File(['hello'], 'notes.txt', {
+        type: 'text/plain',
+      });
+      await expect(
+        mockCreateListing({ ...basePayload, images: [badTypeFile] }),
+      ).rejects.toMatchObject({
+        status: 400,
+        code: ERROR_CODES.UPLOAD_INVALID,
+      });
+
+      const hugeFile = new File([new Uint8Array(6 * 1024 * 1024)], 'huge.png', {
+        type: 'image/png',
+      });
+      await expect(
+        mockCreateListing({ ...basePayload, images: [hugeFile] }),
+      ).rejects.toMatchObject({
+        status: 413,
+        code: ERROR_CODES.UPLOAD_INVALID,
+      });
+
+      const sevenImages = Array.from(
+        { length: 7 },
+        (_, i) => new File(['img'], `room-${i}.jpg`, { type: 'image/jpeg' }),
+      );
+      await expect(
+        mockCreateListing({ ...basePayload, images: sevenImages }),
+      ).rejects.toMatchObject({
+        status: 400,
+        code: ERROR_CODES.UPLOAD_INVALID,
+      });
+    });
+
+    it('rejects an expired token with 401 UNAUTHENTICATED', async () => {
+      const expiredPayload = btoa(
+        JSON.stringify({
+          sub: 'u_seeker1',
+          role: 'seeker',
+          exp: Date.now() - 60_000,
+        }),
+      );
+      currentToken = `mock.${expiredPayload}.sig`;
+
+      await expect(mockGetMe()).rejects.toMatchObject({
+        status: 401,
+        code: ERROR_CODES.UNAUTHENTICATED,
       });
     });
   });

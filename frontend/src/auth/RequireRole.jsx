@@ -1,6 +1,6 @@
-import { Navigate, Outlet, useLocation } from "react-router-dom";
-import AccessDeniedPage from "../pages/AccessDeniedPage.jsx";
-import { useAuth } from "./AuthContext.jsx";
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import AccessDeniedPage from '../pages/AccessDeniedPage.jsx';
+import { useAuth } from './AuthContext.jsx';
 
 export default function RequireRole({ allowedRoles = [], children }) {
   const { user, isAuthenticated, isBootstrapping } = useAuth();

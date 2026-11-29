@@ -98,7 +98,7 @@ export default function MyListingsPage() {
             limit: PAGINATION.DEFAULT_LIMIT,
             total: items.length,
             totalPages: items.length > 0 ? 1 : 0,
-          }
+          },
         );
       } catch (error) {
         if (!cancelled) {
@@ -166,7 +166,10 @@ export default function MyListingsPage() {
           </h1>
         </div>
 
-        <Link to="/owner/listings/new" className="nb-btn bg-green-dark text-cream">
+        <Link
+          to="/owner/listings/new"
+          className="nb-btn bg-green-dark text-cream"
+        >
           Add listing
         </Link>
       </div>
@@ -252,7 +255,8 @@ export default function MyListingsPage() {
       {!isLoading && !apiError && listings.length > 0 ? (
         <>
           <p className="font-mono text-label uppercase text-ink-2 tabular-nums">
-            Showing {listings.length} of {meta.total} listing{meta.total === 1 ? '' : 's'}
+            Showing {listings.length} of {meta.total} listing
+            {meta.total === 1 ? '' : 's'}
           </p>
 
           <div className="space-y-4">
@@ -276,6 +280,9 @@ export default function MyListingsPage() {
                         <img
                           src={firstPhoto}
                           alt={listing.title}
+                          width="800"
+                          height="600"
+                          loading="lazy"
                           className="h-full w-full object-cover"
                         />
                       ) : (

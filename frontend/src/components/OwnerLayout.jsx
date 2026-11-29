@@ -35,7 +35,11 @@ export default function OwnerLayout() {
           <ul className="flex flex-wrap gap-2 lg:flex-col lg:gap-2">
             {OWNER_NAV_ITEMS.map((item) => (
               <li key={item.to}>
-                <NavLink to={item.to} end={item.end} className={sidebarLinkClass}>
+                <NavLink
+                  to={item.to}
+                  end={item.end}
+                  className={sidebarLinkClass}
+                >
                   {item.label}
                 </NavLink>
               </li>

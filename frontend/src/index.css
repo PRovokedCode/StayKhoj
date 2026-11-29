@@ -1,32 +1,32 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   /* ─── Colors (DESIGN.md §10) ─── */
   --color-*: initial;
-  --color-cream: #EFE9D9;
-  --color-cream-2: #E4DCC4;
-  --color-ink: #0F0F0F;
-  --color-ink-2: #2A2A2A;
-  --color-green: #1F8A4C;
+  --color-cream: #efe9d9;
+  --color-cream-2: #e4dcc4;
+  --color-ink: #0f0f0f;
+  --color-ink-2: #2a2a2a;
+  --color-green: #1f8a4c;
   --color-green-dark: #136636;
-  --color-pink: #F06CA8;
-  --color-pink-dark: #D14E8B;
-  --color-orange: #E85A1F;
-  --color-yellow: #F5C518;
+  --color-pink: #f06ca8;
+  --color-pink-dark: #d14e8b;
+  --color-orange: #e85a1f;
+  --color-yellow: #f5c518;
 
   /* ─── Typography (DESIGN.md §3 & §10) ─── */
   --font-*: initial;
-  --font-display: "Archivo Black", sans-serif;
-  --font-body: "Space Grotesk", sans-serif;
-  --font-sans: "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: 'Archivo Black', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-sans: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   --text-*: initial;
   --text-display-xl: clamp(2.5rem, 7vw, 5rem);
-  --text-display-xl--line-height: 1.0;
+  --text-display-xl--line-height: 1;
 
   --text-display-lg: clamp(2rem, 5vw, 3.25rem);
-  --text-display-lg--line-height: 1.0;
+  --text-display-lg--line-height: 1;
 
   --text-display-md: clamp(1.5rem, 3.5vw, 2.25rem);
   --text-display-md--line-height: 1.05;
@@ -35,7 +35,7 @@
   --text-display-sm--line-height: 1.1;
 
   --text-stat: clamp(1.75rem, 4vw, 2.5rem);
-  --text-stat--line-height: 1.0;
+  --text-stat--line-height: 1;
 
   --text-body-lg: 1.125rem;
   --text-body-lg--line-height: 1.5;
@@ -68,9 +68,9 @@
   /* ─── Hard Offset Shadows (DESIGN.md §4 & §10) ─── */
   --shadow-*: initial;
   --shadow-none: none;
-  --shadow-sm: 3px 3px 0 #0F0F0F;
-  --shadow-md: 5px 5px 0 #0F0F0F;
-  --shadow-lg: 8px 8px 0 #0F0F0F;
+  --shadow-sm: 3px 3px 0 #0f0f0f;
+  --shadow-md: 5px 5px 0 #0f0f0f;
+  --shadow-lg: 8px 8px 0 #0f0f0f;
 }
 
 @layer base {
@@ -80,7 +80,15 @@
     font-family: var(--font-body);
   }
 
-  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  :where(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex]
+  ):focus-visible {
     outline: 3px solid var(--color-ink);
     outline-offset: 3px;
   }
@@ -100,7 +108,9 @@
     font-size: 0.875rem;
     line-height: 1.1;
     text-transform: uppercase;
-    transition: transform 120ms linear, box-shadow 120ms linear;
+    transition:
+      transform 120ms linear,
+      box-shadow 120ms linear;
   }
 
   .nb-btn:focus-visible {
@@ -167,7 +177,9 @@
   }
 
   .nb-card-selected {
-    box-shadow: 5px 5px 0 var(--color-pink), 5px 5px 0 3px var(--color-ink);
+    box-shadow:
+      5px 5px 0 var(--color-pink),
+      5px 5px 0 3px var(--color-ink);
   }
 }
 

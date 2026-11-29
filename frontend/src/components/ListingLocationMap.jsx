@@ -94,7 +94,8 @@ export default function ListingLocationMap({ coordinates, title, address }) {
   if (lat === null || lng === null) {
     return (
       <div className="border-[3px] border-ink bg-cream-2 p-4 font-mono text-label uppercase text-ink-2">
-        Coordinates unavailable ({DEFAULT_MAP_CENTER[0]}, {DEFAULT_MAP_CENTER[1]})
+        Coordinates unavailable ({DEFAULT_MAP_CENTER[0]},{' '}
+        {DEFAULT_MAP_CENTER[1]})
       </div>
     );
   }

@@ -1,11 +1,11 @@
-import { useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
-import { useAuth } from "../auth/AuthContext.jsx";
-import { ROLE_LABELS, ROLES } from "../constants/enums.js";
+import { useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext.jsx';
+import { ROLE_LABELS, ROLES } from '../constants/enums.js';
 
 function navLinkClass({ isActive }) {
   return `inline-flex min-h-[44px] items-center px-2 font-mono text-label uppercase text-ink ${
-    isActive ? "underline decoration-[3px] underline-offset-4" : ""
+    isActive ? 'underline decoration-[3px] underline-offset-4' : ''
   }`.trim();
 }
 
@@ -55,15 +55,15 @@ export default function AppHeader() {
 
   const roleBadge =
     user?.role === ROLES.OWNER
-      ? { text: "Owner", bg: "bg-cream-2 text-ink" }
+      ? { text: 'Owner', bg: 'bg-cream-2 text-ink' }
       : user?.role === ROLES.ADMIN
-        ? { text: "Admin", bg: "bg-yellow text-ink" }
+        ? { text: 'Admin', bg: 'bg-yellow text-ink' }
         : null;
 
   function renderNavItems(isMobile = false) {
     const itemWrapClass = isMobile
-      ? "flex flex-col items-stretch gap-3"
-      : "flex items-center gap-4";
+      ? 'flex flex-col items-stretch gap-3'
+      : 'flex items-center gap-4';
 
     return (
       <div className={itemWrapClass}>
@@ -189,7 +189,7 @@ export default function AppHeader() {
           onClick={() => setIsMobileMenuOpen((prev) => !prev)}
           aria-expanded={isMobileMenuOpen}
           aria-controls="mobile-nav-panel"
-          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
           className="nb-btn md:hidden bg-cream text-ink px-3"
         >
           <MenuIcon isOpen={isMobileMenuOpen} />

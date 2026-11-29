@@ -2,8 +2,16 @@
 import { simulateNetwork } from '../helpers.js';
 
 const MOCK_JAIPUR_PLACES = [
-  { label: 'Sitapura Industrial Area, Jaipur, Rajasthan', lat: 26.7733, lng: 75.8433 },
-  { label: 'Ramchandrapura, Sitapura, Jaipur, Rajasthan', lat: 26.774, lng: 75.867 },
+  {
+    label: 'Sitapura Industrial Area, Jaipur, Rajasthan',
+    lat: 26.7733,
+    lng: 75.8433,
+  },
+  {
+    label: 'Ramchandrapura, Sitapura, Jaipur, Rajasthan',
+    lat: 26.774,
+    lng: 75.867,
+  },
   { label: 'Jagatpura, Jaipur, Rajasthan', lat: 26.8266, lng: 75.8571 },
   { label: 'Malviya Nagar, Jaipur, Rajasthan', lat: 26.8537, lng: 75.8123 },
   { label: 'Durgapura, Jaipur, Rajasthan', lat: 26.859, lng: 75.794 },
@@ -15,12 +23,13 @@ const MOCK_JAIPUR_PLACES = [
 export async function mockGeocodePlace(query) {
   await simulateNetwork();
 
-  const normalized = typeof query === 'string' ? query.trim().toLowerCase() : '';
+  const normalized =
+    typeof query === 'string' ? query.trim().toLowerCase() : '';
   if (!normalized) {
     return [];
   }
 
   return MOCK_JAIPUR_PLACES.filter((place) =>
-    place.label.toLowerCase().includes(normalized)
+    place.label.toLowerCase().includes(normalized),
   );
 }

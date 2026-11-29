@@ -67,6 +67,29 @@ function createPopupElement(listing, onOpenListingRef) {
   return wrapper;
 }
 
+function applyViewport(map, container, points) {
+  if (
+    !container ||
+    container.clientWidth === 0 ||
+    container.clientHeight === 0
+  ) {
+    return false;
+  }
+
+  if (points.length === 1) {
+    map.setView(points[0], 14, { animate: false });
+  } else if (points.length > 1) {
+    map.fitBounds(L.latLngBounds(points), {
+      padding: [36, 36],
+      maxZoom: 15,
+      animate: false,
+    });
+  } else {
+    map.setView(DEFAULT_MAP_CENTER, 12, { animate: false });
+  }
+  return true;
+}
+
 export default function MapView({
   listings = [],
   searchCenter = null,
@@ -81,6 +104,8 @@ export default function MapView({
   const mapRef = useRef(null);
   const markersLayerRef = useRef(null);
   const markersByIdRef = useRef(new Map());
+  const boundsPointsRef = useRef([]);
+  const pendingViewportRef = useRef(false);
 
   const onSelectListingRef = useRef(onSelectListing);
   const onMapPickRef = useRef(onMapPick);
@@ -132,7 +157,17 @@ export default function MapView({
       typeof ResizeObserver !== 'undefined'
         ? new ResizeObserver(() => {
             if (mapRef.current && container.isConnected) {
-              mapRef.current.invalidateSize();
+              mapRef.current.invalidateSize({ animate: false });
+              if (
+                pendingViewportRef.current &&
+                applyViewport(
+                  mapRef.current,
+                  container,
+                  boundsPointsRef.current,
+                )
+              ) {
+                pendingViewportRef.current = false;
+              }
             }
           })
         : null;
@@ -215,16 +250,12 @@ export default function MapView({
       markersByIdRef.current.set(listing._id, marker);
     }
 
-    if (boundsPoints.length === 1) {
-      map.setView(boundsPoints[0], 14);
-    } else if (boundsPoints.length > 1) {
-      map.fitBounds(L.latLngBounds(boundsPoints), {
-        padding: [36, 36],
-        maxZoom: 15,
-      });
-    } else {
-      map.setView(DEFAULT_MAP_CENTER, 12);
-    }
+    boundsPointsRef.current = boundsPoints;
+    pendingViewportRef.current = !applyViewport(
+      map,
+      containerRef.current,
+      boundsPoints,
+    );
   }, [listings, searchCenter, radiusKm]);
 
   useEffect(() => {
@@ -240,7 +271,18 @@ export default function MapView({
       return;
     }
     const rafId = requestAnimationFrame(() => {
-      mapRef.current?.invalidateSize();
+      if (mapRef.current) {
+        mapRef.current.invalidateSize({ animate: false });
+        if (
+          applyViewport(
+            mapRef.current,
+            containerRef.current,
+            boundsPointsRef.current,
+          )
+        ) {
+          pendingViewportRef.current = false;
+        }
+      }
     });
     return () => cancelAnimationFrame(rafId);
   }, [isVisible]);
@@ -258,7 +300,7 @@ export default function MapView({
 
       <div
         ref={containerRef}
-        className="sk-map-container min-h-[320px] h-[380px] lg:h-[560px] w-full border-[3px] border-ink bg-cream-2 shadow-md"
+        className="sk-map-container min-h-[320px] h-[380px] lg:h-[calc(100vh-8rem)] lg:min-h-[500px] lg:max-h-[680px] w-full border-[3px] border-ink bg-cream-2 shadow-md"
       />
     </aside>
   );

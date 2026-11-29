@@ -1,7 +1,12 @@
 // MOCK
 import { TEXT_LIMITS } from '../../constants/config.js';
 import { getDb, saveDb } from '../db.js';
-import { requireAuth, simulateNetwork, toUserDto, validationError } from '../helpers.js';
+import {
+  requireAuth,
+  simulateNetwork,
+  toUserDto,
+  validationError,
+} from '../helpers.js';
 
 export async function mockGetMe() {
   await simulateNetwork();
@@ -22,7 +27,10 @@ export async function mockUpdateMe(payload = {}) {
 
   if ('name' in payload) {
     const trimmed = typeof payload.name === 'string' ? payload.name.trim() : '';
-    if (trimmed.length < TEXT_LIMITS.NAME_MIN || trimmed.length > TEXT_LIMITS.NAME_MAX) {
+    if (
+      trimmed.length < TEXT_LIMITS.NAME_MIN ||
+      trimmed.length > TEXT_LIMITS.NAME_MAX
+    ) {
       fields.name = `Name must be ${TEXT_LIMITS.NAME_MIN}–${TEXT_LIMITS.NAME_MAX} characters.`;
     } else {
       nextName = trimmed;
@@ -30,7 +38,8 @@ export async function mockUpdateMe(payload = {}) {
   }
 
   if ('phone' in payload) {
-    const trimmed = typeof payload.phone === 'string' ? payload.phone.trim() : '';
+    const trimmed =
+      typeof payload.phone === 'string' ? payload.phone.trim() : '';
     if (!trimmed || trimmed.length < 7) {
       fields.phone = 'Enter a valid phone number.';
     } else {

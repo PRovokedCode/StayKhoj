@@ -54,7 +54,9 @@ export async function searchNearListings(params) {
   if (USE_MOCK) {
     return mockSearchNearListings(params);
   }
-  return apiClient.get('/api/listings/near', { params: buildSearchParams(params) });
+  return apiClient.get('/api/listings/near', {
+    params: buildSearchParams(params),
+  });
 }
 
 /**
@@ -78,7 +80,9 @@ export async function getMyListings(params = {}) {
   if (USE_MOCK) {
     return mockGetMyListings(params);
   }
-  return apiClient.get('/api/listings/mine', { params: buildSearchParams(params) });
+  return apiClient.get('/api/listings/mine', {
+    params: buildSearchParams(params),
+  });
 }
 
 /**

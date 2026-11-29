@@ -6,7 +6,11 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { addShortlist, getShortlist, removeShortlist } from '../api/shortlist.js';
+import {
+  addShortlist,
+  getShortlist,
+  removeShortlist,
+} from '../api/shortlist.js';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { PAGINATION } from '../constants/config.js';
 import { ERROR_CODES, ROLES } from '../constants/enums.js';
@@ -37,7 +41,7 @@ export function ShortlistProvider({ children }) {
       const ids = new Set(
         (Array.isArray(data) ? data : [])
           .map((item) => item?.listing?._id)
-          .filter(Boolean)
+          .filter(Boolean),
       );
       setShortlistedIds(ids);
     } catch {
@@ -64,7 +68,7 @@ export function ShortlistProvider({ children }) {
         const ids = new Set(
           (Array.isArray(data) ? data : [])
             .map((item) => item?.listing?._id)
-            .filter(Boolean)
+            .filter(Boolean),
         );
         setShortlistedIds(ids);
       } catch {
@@ -81,12 +85,12 @@ export function ShortlistProvider({ children }) {
 
   const isShortlisted = useCallback(
     (listingId) => effectiveShortlistedIds.has(listingId),
-    [effectiveShortlistedIds]
+    [effectiveShortlistedIds],
   );
 
   const isToggling = useCallback(
     (listingId) => pendingIds.has(listingId),
-    [pendingIds]
+    [pendingIds],
   );
 
   const toggleShortlist = useCallback(
@@ -139,7 +143,7 @@ export function ShortlistProvider({ children }) {
         });
       }
     },
-    [isSeeker, pendingIds, effectiveShortlistedIds]
+    [isSeeker, pendingIds, effectiveShortlistedIds],
   );
 
   const syncRemoved = useCallback((listingId) => {
@@ -169,7 +173,7 @@ export function ShortlistProvider({ children }) {
       toggleShortlist,
       refreshShortlistIds,
       syncRemoved,
-    ]
+    ],
   );
 
   return (

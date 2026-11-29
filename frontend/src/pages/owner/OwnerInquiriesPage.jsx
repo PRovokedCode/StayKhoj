@@ -16,10 +16,7 @@ import {
   INQUIRY_STATUS_OPTIONS,
 } from '../../constants/enums.js';
 
-const FILTER_OPTIONS = [
-  { value: '', label: 'All' },
-  ...INQUIRY_STATUS_OPTIONS,
-];
+const FILTER_OPTIONS = [{ value: '', label: 'All' }, ...INQUIRY_STATUS_OPTIONS];
 
 const dateFormatter = new Intl.DateTimeFormat('en-IN', {
   dateStyle: 'medium',
@@ -76,7 +73,7 @@ export default function OwnerInquiriesPage() {
             limit: PAGINATION.DEFAULT_LIMIT,
             total: items.length,
             totalPages: items.length > 0 ? 1 : 0,
-          }
+          },
         );
       } catch (error) {
         if (!cancelled) {
@@ -107,10 +104,13 @@ export default function OwnerInquiriesPage() {
     setActionError('');
 
     try {
-      const { data: updated } = await updateInquiryStatus(inquiryId, nextStatus);
+      const { data: updated } = await updateInquiryStatus(
+        inquiryId,
+        nextStatus,
+      );
       setInquiries((prev) => {
         const mapped = prev.map((item) =>
-          item._id === inquiryId ? updated : item
+          item._id === inquiryId ? updated : item,
         );
         return statusFilter
           ? mapped.filter((item) => item.status === statusFilter)
@@ -162,13 +162,17 @@ export default function OwnerInquiriesPage() {
         })}
       </div>
 
-      {isLoading ? <Loader count={2} label="Loading received inquiries…" /> : null}
+      {isLoading ? (
+        <Loader count={2} label="Loading received inquiries…" />
+      ) : null}
 
       {!isLoading && apiError ? (
         <ErrorState
           kicker="INQUIRIES ERROR"
           title="Unable to load inquiries"
-          message={apiError.message || 'Could not fetch inquiries for your listings.'}
+          message={
+            apiError.message || 'Could not fetch inquiries for your listings.'
+          }
           onRetry={() => setRetryCounter((n) => n + 1)}
         />
       ) : null}
@@ -201,7 +205,8 @@ export default function OwnerInquiriesPage() {
 
           <div className="space-y-4">
             {inquiries.map((inquiry) => {
-              const listingTitle = inquiry.listing?.title || 'Listing unavailable';
+              const listingTitle =
+                inquiry.listing?.title || 'Listing unavailable';
               const listingId = inquiry.listing?._id;
               const seeker = inquiry.seeker || {};
               const formattedDate = formatInquiryDate(inquiry.createdAt);

@@ -188,7 +188,7 @@ export default function ListingFormPage() {
       const matches = await geocodePlace(query);
       if (!matches || matches.length === 0) {
         setGeocodeStatus(
-          'No matching address found. Click directly on the map below to set the PG pin.'
+          'No matching address found. Click directly on the map below to set the PG pin.',
         );
         return;
       }
@@ -213,14 +213,16 @@ export default function ListingFormPage() {
       if (matches.length > 1) {
         setGeocodeMatches(matches.slice(0, 4));
         setGeocodeStatus(
-          `Pinned "${top.label}". Pick another match below if needed, or drag the pin.`
+          `Pinned "${top.label}". Pick another match below if needed, or drag the pin.`,
         );
       } else {
-        setGeocodeStatus(`Pinned "${top.label}". Drag the pin on the map if needed.`);
+        setGeocodeStatus(
+          `Pinned "${top.label}". Drag the pin on the map if needed.`,
+        );
       }
     } catch {
       setGeocodeStatus(
-        'Address lookup is temporarily unavailable. Click on the map below to drop the pin.'
+        'Address lookup is temporarily unavailable. Click on the map below to drop the pin.',
       );
     } finally {
       setIsGeocoding(false);
@@ -291,7 +293,7 @@ export default function ListingFormPage() {
     payload.append('rent', String(Number(form.rent)));
     payload.append(
       'deposit',
-      form.deposit.trim() === '' ? '0' : String(Number(form.deposit))
+      form.deposit.trim() === '' ? '0' : String(Number(form.deposit)),
     );
     payload.append('sharingType', form.sharingType);
     payload.append('genderPreference', form.genderPreference);
@@ -321,7 +323,9 @@ export default function ListingFormPage() {
         typeof progressEvent.total === 'number' &&
         progressEvent.total > 0
       ) {
-        const pct = Math.round((progressEvent.loaded / progressEvent.total) * 100);
+        const pct = Math.round(
+          (progressEvent.loaded / progressEvent.total) * 100,
+        );
         setUploadProgress(Math.min(100, Math.max(0, pct)));
       }
     }
@@ -353,10 +357,14 @@ export default function ListingFormPage() {
       }
       if (error.code === ERROR_CODES.UPLOAD_INVALID || error.fields?.images) {
         setUploadError(
-          error.fields?.images || error.message || 'Photo upload failed. Check your files and try again.'
+          error.fields?.images ||
+            error.message ||
+            'Photo upload failed. Check your files and try again.',
         );
       }
-      setFormError(error.message || 'Could not save this listing. Please try again.');
+      setFormError(
+        error.message || 'Could not save this listing. Please try again.',
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -372,7 +380,9 @@ export default function ListingFormPage() {
         <ErrorState
           kicker="LISTING ERROR"
           title="Unable to load listing for editing"
-          message={loadError.message || 'Listing could not be found or accessed.'}
+          message={
+            loadError.message || 'Listing could not be found or accessed.'
+          }
           onRetry={() => setRetryCounter((n) => n + 1)}
         />
         <Link to="/owner/listings" className="nb-btn bg-cream text-ink">
@@ -430,12 +440,15 @@ export default function ListingFormPage() {
             id="listing-title"
             name="title"
             type="text"
+            autoComplete="off"
             value={form.title}
             onChange={(event) => updateField('title', event.target.value)}
             maxLength={TEXT_LIMITS.TITLE_MAX}
             placeholder="e.g., Green Nest Ladies PG near Metro"
             aria-invalid={Boolean(fieldErrors.title)}
-            aria-describedby={fieldErrors.title ? 'listing-title-error' : 'listing-title-hint'}
+            aria-describedby={
+              fieldErrors.title ? 'listing-title-error' : 'listing-title-hint'
+            }
             className="nb-input"
           />
         </FormField>
@@ -458,7 +471,9 @@ export default function ListingFormPage() {
               onChange={(event) => updateField('rent', event.target.value)}
               placeholder="e.g., 8500"
               aria-invalid={Boolean(fieldErrors.rent)}
-              aria-describedby={fieldErrors.rent ? 'listing-rent-error' : undefined}
+              aria-describedby={
+                fieldErrors.rent ? 'listing-rent-error' : undefined
+              }
               className="nb-input tabular-nums"
             />
           </FormField>
@@ -482,7 +497,9 @@ export default function ListingFormPage() {
               placeholder="e.g., 10000"
               aria-invalid={Boolean(fieldErrors.deposit)}
               aria-describedby={
-                fieldErrors.deposit ? 'listing-deposit-error' : 'listing-deposit-hint'
+                fieldErrors.deposit
+                  ? 'listing-deposit-error'
+                  : 'listing-deposit-hint'
               }
               className="nb-input tabular-nums"
             />
@@ -500,7 +517,9 @@ export default function ListingFormPage() {
               id="listing-sharing"
               name="sharingType"
               value={form.sharingType}
-              onChange={(event) => updateField('sharingType', event.target.value)}
+              onChange={(event) =>
+                updateField('sharingType', event.target.value)
+              }
               aria-invalid={Boolean(fieldErrors.sharingType)}
               aria-describedby={
                 fieldErrors.sharingType ? 'listing-sharing-error' : undefined
@@ -525,10 +544,14 @@ export default function ListingFormPage() {
               id="listing-gender"
               name="genderPreference"
               value={form.genderPreference}
-              onChange={(event) => updateField('genderPreference', event.target.value)}
+              onChange={(event) =>
+                updateField('genderPreference', event.target.value)
+              }
               aria-invalid={Boolean(fieldErrors.genderPreference)}
               aria-describedby={
-                fieldErrors.genderPreference ? 'listing-gender-error' : undefined
+                fieldErrors.genderPreference
+                  ? 'listing-gender-error'
+                  : undefined
               }
               className="nb-input"
             >
@@ -540,11 +563,7 @@ export default function ListingFormPage() {
             </select>
           </FormField>
 
-          <FormField
-            id="listing-food"
-            label="Food"
-            error={fieldErrors.food}
-          >
+          <FormField id="listing-food" label="Food" error={fieldErrors.food}>
             <select
               ref={foodRef}
               id="listing-food"
@@ -552,7 +571,9 @@ export default function ListingFormPage() {
               value={form.food}
               onChange={(event) => updateField('food', event.target.value)}
               aria-invalid={Boolean(fieldErrors.food)}
-              aria-describedby={fieldErrors.food ? 'listing-food-error' : undefined}
+              aria-describedby={
+                fieldErrors.food ? 'listing-food-error' : undefined
+              }
               className="nb-input"
             >
               {FOOD_OPTION_LIST.map((option) => (
@@ -600,7 +621,9 @@ export default function ListingFormPage() {
                 <label
                   key={amenity}
                   className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 border-2 border-ink px-3.5 py-1.5 font-mono text-label uppercase transition-colors duration-100 ${
-                    checked ? 'bg-yellow text-ink shadow-sm' : 'bg-cream text-ink'
+                    checked
+                      ? 'bg-yellow text-ink shadow-sm'
+                      : 'bg-cream text-ink'
                   }`}
                 >
                   <input
@@ -628,12 +651,15 @@ export default function ListingFormPage() {
               id="listing-address"
               name="address"
               type="text"
+              autoComplete="street-address"
               value={form.address}
               onChange={(event) => updateField('address', event.target.value)}
               placeholder="e.g., 14th Main, Koramangala 4th Block, Bengaluru"
               aria-invalid={Boolean(fieldErrors.address)}
               aria-describedby={
-                fieldErrors.address ? 'listing-address-error' : 'listing-address-hint'
+                fieldErrors.address
+                  ? 'listing-address-error'
+                  : 'listing-address-hint'
               }
               className="nb-input flex-1"
             />

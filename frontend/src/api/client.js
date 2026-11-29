@@ -101,7 +101,8 @@ export function normalizeError(error) {
   if (contractError && typeof contractError === 'object') {
     return new ApiError({
       code: contractError.code || ERROR_CODES.SERVER_ERROR,
-      message: contractError.message || 'Something went wrong. Please try again.',
+      message:
+        contractError.message || 'Something went wrong. Please try again.',
       fields: contractError.fields ?? null,
       status,
     });
@@ -170,5 +171,5 @@ apiClient.interceptors.response.use(
     }
 
     return Promise.reject(normalized);
-  }
+  },
 );

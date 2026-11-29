@@ -71,7 +71,7 @@ export default function InquiryForm({ listingId }) {
       }
       if (error?.code === ERROR_CODES.RATE_LIMITED || error?.status === 429) {
         setFormError(
-          'Too many inquiries sent. Wait a minute and try again later.'
+          'Too many inquiries sent. Wait a minute and try again later.',
         );
       } else {
         setFormError(error?.message || 'Unable to send inquiry. Try again.');
@@ -110,7 +110,9 @@ export default function InquiryForm({ listingId }) {
           noValidate
           className="border-[3px] border-ink bg-cream p-4 space-y-4"
         >
-          {formError ? <FormAlert variant="error">{formError}</FormAlert> : null}
+          {formError ? (
+            <FormAlert variant="error">{formError}</FormAlert>
+          ) : null}
 
           <FormField
             id="inquiry-message"

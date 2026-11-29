@@ -30,7 +30,9 @@ export function getHomePathForRole(role) {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [isBootstrapping, setIsBootstrapping] = useState(() => Boolean(getToken()));
+  const [isBootstrapping, setIsBootstrapping] = useState(() =>
+    Boolean(getToken()),
+  );
   const [authNotice, setAuthNotice] = useState(null);
 
   const clearAuthNotice = useCallback(() => {
@@ -50,7 +52,8 @@ export function AuthProvider({ children }) {
       }
       const message =
         error?.code === ERROR_CODES.ACCOUNT_DEACTIVATED
-          ? error.message || 'Your account has been deactivated. Contact an administrator.'
+          ? error.message ||
+            'Your account has been deactivated. Contact an administrator.'
           : 'Your session has expired. Please log in again.';
       logout(message);
     });
@@ -80,7 +83,8 @@ export function AuthProvider({ children }) {
           setUser(null);
           if (error?.code === ERROR_CODES.ACCOUNT_DEACTIVATED) {
             setAuthNotice(
-              error.message || 'Your account has been deactivated. Contact an administrator.'
+              error.message ||
+                'Your account has been deactivated. Contact an administrator.',
             );
           }
         }
@@ -121,7 +125,15 @@ export function AuthProvider({ children }) {
       logout,
       updateUserProfile,
     }),
-    [user, isBootstrapping, authNotice, clearAuthNotice, login, logout, updateUserProfile]
+    [
+      user,
+      isBootstrapping,
+      authNotice,
+      clearAuthNotice,
+      login,
+      logout,
+      updateUserProfile,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

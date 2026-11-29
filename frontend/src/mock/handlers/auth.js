@@ -3,7 +3,12 @@ import { ApiError } from '../../api/client.js';
 import { TEXT_LIMITS } from '../../constants/config.js';
 import { ERROR_CODES, PUBLIC_ROLES } from '../../constants/enums.js';
 import { getDb, nextId, saveDb } from '../db.js';
-import { issueMockToken, simulateNetwork, toUserDto, validationError } from '../helpers.js';
+import {
+  issueMockToken,
+  simulateNetwork,
+  toUserDto,
+  validationError,
+} from '../helpers.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -11,13 +16,17 @@ export async function mockRegister(payload = {}) {
   await simulateNetwork();
 
   const name = typeof payload.name === 'string' ? payload.name.trim() : '';
-  const email = typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '';
+  const email =
+    typeof payload.email === 'string' ? payload.email.trim().toLowerCase() : '';
   const phone = typeof payload.phone === 'string' ? payload.phone.trim() : '';
   const password = typeof payload.password === 'string' ? payload.password : '';
   const role = payload.role;
 
   const fields = {};
-  if (name.length < TEXT_LIMITS.NAME_MIN || name.length > TEXT_LIMITS.NAME_MAX) {
+  if (
+    name.length < TEXT_LIMITS.NAME_MIN ||
+    name.length > TEXT_LIMITS.NAME_MAX
+  ) {
     fields.name = `Name must be ${TEXT_LIMITS.NAME_MIN}–${TEXT_LIMITS.NAME_MAX} characters.`;
   }
   if (!EMAIL_REGEX.test(email)) {
@@ -34,7 +43,10 @@ export async function mockRegister(payload = {}) {
   }
 
   if (Object.keys(fields).length > 0) {
-    throw validationError('Please fix the highlighted registration fields.', fields);
+    throw validationError(
+      'Please fix the highlighted registration fields.',
+      fields,
+    );
   }
 
   const db = getDb();
@@ -72,8 +84,12 @@ export async function mockRegister(payload = {}) {
 export async function mockLogin(credentials = {}) {
   await simulateNetwork();
 
-  const email = typeof credentials.email === 'string' ? credentials.email.trim().toLowerCase() : '';
-  const password = typeof credentials.password === 'string' ? credentials.password : '';
+  const email =
+    typeof credentials.email === 'string'
+      ? credentials.email.trim().toLowerCase()
+      : '';
+  const password =
+    typeof credentials.password === 'string' ? credentials.password : '';
 
   const fields = {};
   if (!email) {
@@ -88,7 +104,9 @@ export async function mockLogin(credentials = {}) {
 
   const db = getDb();
   const user = db.users.find((u) => u.email.toLowerCase() === email);
-  const expectedPassword = user ? db.passwords?.[user._id] ?? db.mockPassword : null;
+  const expectedPassword = user
+    ? (db.passwords?.[user._id] ?? db.mockPassword)
+    : null;
 
   if (!user || password !== expectedPassword) {
     throw new ApiError({

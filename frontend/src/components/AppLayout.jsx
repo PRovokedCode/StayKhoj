@@ -1,7 +1,7 @@
-import { Link, Outlet } from "react-router-dom";
-import { useAuth } from "../auth/AuthContext.jsx";
-import AppHeader from "./AppHeader.jsx";
-import CompareTray from "./CompareTray.jsx";
+import { Link, Outlet } from 'react-router-dom';
+import { useAuth } from '../auth/AuthContext.jsx';
+import AppHeader from './AppHeader.jsx';
+import CompareTray from './CompareTray.jsx';
 
 export default function AppLayout() {
   const { isAuthenticated } = useAuth();

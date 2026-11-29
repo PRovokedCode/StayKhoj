@@ -1,29 +1,29 @@
-import { useRef, useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
-import { register as registerRequest } from "../api/auth.js";
-import { getHomePathForRole, useAuth } from "../auth/AuthContext.jsx";
-import FormAlert from "../components/FormAlert.jsx";
-import FormField from "../components/FormField.jsx";
-import { TEXT_LIMITS } from "../constants/config.js";
+import { useRef, useState } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { register as registerRequest } from '../api/auth.js';
+import { getHomePathForRole, useAuth } from '../auth/AuthContext.jsx';
+import FormAlert from '../components/FormAlert.jsx';
+import FormField from '../components/FormField.jsx';
+import { TEXT_LIMITS } from '../constants/config.js';
 import {
   ERROR_CODES,
   PUBLIC_ROLES,
   ROLE_LABELS,
   ROLES,
-} from "../constants/enums.js";
-import { validateRegister } from "../utils/validators.js";
+} from '../constants/enums.js';
+import { validateRegister } from '../utils/validators.js';
 
 export default function RegisterPage() {
   const { user, isAuthenticated, isBootstrapping } = useAuth();
   const navigate = useNavigate();
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [password, setPassword] = useState("");
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [password, setPassword] = useState('');
   const [role, setRole] = useState(ROLES.SEEKER);
   const [fieldErrors, setFieldErrors] = useState({});
-  const [formError, setFormError] = useState("");
+  const [formError, setFormError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const nameRef = useRef(null);
@@ -50,7 +50,7 @@ export default function RegisterPage() {
       return;
     }
 
-    setFormError("");
+    setFormError('');
 
     const { isValid, errors } = validateRegister({
       name,
@@ -76,8 +76,8 @@ export default function RegisterPage() {
         password,
         role,
       });
-      setPassword("");
-      navigate("/login", {
+      setPassword('');
+      navigate('/login', {
         replace: true,
         state: {
           registeredMessage: 'Account created. Log in to continue.',
@@ -86,7 +86,7 @@ export default function RegisterPage() {
     } catch (error) {
       if (error?.code === ERROR_CODES.EMAIL_EXISTS) {
         setFieldErrors({ email: 'Email already exists.' });
-        setFormError("An account with this email already exists.");
+        setFormError('An account with this email already exists.');
         emailRef.current?.focus();
       } else {
         if (error?.fields) {
@@ -136,7 +136,7 @@ export default function RegisterPage() {
             onChange={(e) => setName(e.target.value)}
             aria-invalid={Boolean(fieldErrors.name)}
             aria-describedby={
-              fieldErrors.name ? "register-name-error" : undefined
+              fieldErrors.name ? 'register-name-error' : undefined
             }
             className="nb-input"
           />
@@ -155,7 +155,7 @@ export default function RegisterPage() {
             onChange={(e) => setEmail(e.target.value)}
             aria-invalid={Boolean(fieldErrors.email)}
             aria-describedby={
-              fieldErrors.email ? "register-email-error" : undefined
+              fieldErrors.email ? 'register-email-error' : undefined
             }
             className="nb-input"
           />
@@ -174,7 +174,7 @@ export default function RegisterPage() {
             onChange={(e) => setPhone(e.target.value)}
             aria-invalid={Boolean(fieldErrors.phone)}
             aria-describedby={
-              fieldErrors.phone ? "register-phone-error" : undefined
+              fieldErrors.phone ? 'register-phone-error' : undefined
             }
             className="nb-input"
           />
@@ -198,14 +198,18 @@ export default function RegisterPage() {
             aria-invalid={Boolean(fieldErrors.password)}
             aria-describedby={
               fieldErrors.password
-                ? "register-password-error"
-                : "register-password-hint"
+                ? 'register-password-error'
+                : 'register-password-hint'
             }
             className="nb-input"
           />
         </FormField>
 
-        <FormField id="register-role" label="Register as" error={fieldErrors.role}>
+        <FormField
+          id="register-role"
+          label="Register as"
+          error={fieldErrors.role}
+        >
           <select
             ref={roleRef}
             id="register-role"
@@ -214,7 +218,7 @@ export default function RegisterPage() {
             onChange={(e) => setRole(e.target.value)}
             aria-invalid={Boolean(fieldErrors.role)}
             aria-describedby={
-              fieldErrors.role ? "register-role-error" : undefined
+              fieldErrors.role ? 'register-role-error' : undefined
             }
             className="nb-input"
           >
@@ -232,11 +236,11 @@ export default function RegisterPage() {
             disabled={isSubmitting}
             className="nb-btn bg-green-dark text-cream"
           >
-            {isSubmitting ? "Creating account…" : "Create account"}
+            {isSubmitting ? 'Creating account…' : 'Create account'}
           </button>
 
           <p className="text-body text-ink-2">
-            Already registered?{" "}
+            Already registered?{' '}
             <Link
               to="/login"
               className="font-bold text-ink underline decoration-2 underline-offset-4"

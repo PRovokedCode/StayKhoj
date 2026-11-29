@@ -36,7 +36,10 @@ const LISTING_STATUS_VALUES = Object.values(LISTING_STATUSES);
 
 function rejectRawOperators(params) {
   for (const [key, value] of Object.entries(params)) {
-    if (key.includes('$') || (typeof value === 'object' && value !== null && !Array.isArray(value))) {
+    if (
+      key.includes('$') ||
+      (typeof value === 'object' && value !== null && !Array.isArray(value))
+    ) {
       throw validationError('Invalid query parameter format.');
     }
   }
@@ -59,9 +62,13 @@ function applyListingFilters(listings, params) {
   const fields = {};
 
   const minRent =
-    params.minRent !== undefined && params.minRent !== '' ? Number(params.minRent) : null;
+    params.minRent !== undefined && params.minRent !== ''
+      ? Number(params.minRent)
+      : null;
   const maxRent =
-    params.maxRent !== undefined && params.maxRent !== '' ? Number(params.maxRent) : null;
+    params.maxRent !== undefined && params.maxRent !== ''
+      ? Number(params.maxRent)
+      : null;
 
   if (minRent !== null && (!Number.isFinite(minRent) || minRent < 0)) {
     fields.minRent = 'Minimum rent must be a non-negative number.';
@@ -76,7 +83,10 @@ function applyListingFilters(listings, params) {
   if (params.sharingType && !SHARING_VALUES.includes(params.sharingType)) {
     fields.sharingType = 'Invalid sharing type.';
   }
-  if (params.genderPreference && !GENDER_VALUES.includes(params.genderPreference)) {
+  if (
+    params.genderPreference &&
+    !GENDER_VALUES.includes(params.genderPreference)
+  ) {
     fields.genderPreference = 'Invalid gender preference.';
   }
   if (params.food && !FOOD_VALUES.includes(params.food)) {
@@ -115,8 +125,12 @@ function applyListingFilters(listings, params) {
       return false;
     }
     if (requiredAmenities.length > 0) {
-      const listingAmenities = Array.isArray(listing.amenities) ? listing.amenities : [];
-      const hasAll = requiredAmenities.every((item) => listingAmenities.includes(item));
+      const listingAmenities = Array.isArray(listing.amenities)
+        ? listing.amenities
+        : [];
+      const hasAll = requiredAmenities.every((item) =>
+        listingAmenities.includes(item),
+      );
       if (!hasAll) {
         return false;
       }
@@ -127,12 +141,20 @@ function applyListingFilters(listings, params) {
 
 function sortEntries(entries, sortBy, allowDistance) {
   const validSorts = allowDistance
-    ? [SORT_OPTIONS.DISTANCE, SORT_OPTIONS.RENT_ASC, SORT_OPTIONS.RENT_DESC, SORT_OPTIONS.RATING]
+    ? [
+        SORT_OPTIONS.DISTANCE,
+        SORT_OPTIONS.RENT_ASC,
+        SORT_OPTIONS.RENT_DESC,
+        SORT_OPTIONS.RATING,
+      ]
     : [SORT_OPTIONS.RENT_ASC, SORT_OPTIONS.RENT_DESC, SORT_OPTIONS.RATING];
 
-  const effectiveSort = sortBy || (allowDistance ? SORT_OPTIONS.DISTANCE : SORT_OPTIONS.RENT_ASC);
+  const effectiveSort =
+    sortBy || (allowDistance ? SORT_OPTIONS.DISTANCE : SORT_OPTIONS.RENT_ASC);
   if (!validSorts.includes(effectiveSort)) {
-    throw validationError('Invalid sort option.', { sort: 'Unsupported sort value.' });
+    throw validationError('Invalid sort option.', {
+      sort: 'Unsupported sort value.',
+    });
   }
 
   return [...entries].sort((a, b) => {
@@ -155,7 +177,9 @@ function readListingPayload(input) {
   if (typeof FormData !== 'undefined' && input instanceof FormData) {
     const amenitiesRaw = input.getAll('amenities');
     const amenities =
-      amenitiesRaw.length === 1 && typeof amenitiesRaw[0] === 'string' && amenitiesRaw[0].includes(',')
+      amenitiesRaw.length === 1 &&
+      typeof amenitiesRaw[0] === 'string' &&
+      amenitiesRaw[0].includes(',')
         ? amenitiesRaw[0]
             .split(',')
             .map((s) => s.trim())
@@ -216,7 +240,9 @@ function processUploadedImages(newImages, keepImages, isEdit) {
         throw new ApiError({
           code: ERROR_CODES.UPLOAD_INVALID,
           message: `Each image must be ${IMAGE_LIMITS.MAX_SIZE_MB} MB or smaller.`,
-          fields: { images: `File exceeds ${IMAGE_LIMITS.MAX_SIZE_MB} MB limit.` },
+          fields: {
+            images: `File exceeds ${IMAGE_LIMITS.MAX_SIZE_MB} MB limit.`,
+          },
           status: 413,
         });
       }
@@ -243,7 +269,8 @@ function processUploadedImages(newImages, keepImages, isEdit) {
 function validateListingFields(data) {
   const fields = {};
   const title = typeof data.title === 'string' ? data.title.trim() : '';
-  const description = typeof data.description === 'string' ? data.description.trim() : '';
+  const description =
+    typeof data.description === 'string' ? data.description.trim() : '';
   const address = typeof data.address === 'string' ? data.address.trim() : '';
   const rent = data.rent === '' || data.rent == null ? NaN : Number(data.rent);
   const deposit =
@@ -251,14 +278,18 @@ function validateListingFields(data) {
   const lat = Number(data.lat);
   const lng = Number(data.lng);
 
-  if (title.length < TEXT_LIMITS.TITLE_MIN || title.length > TEXT_LIMITS.TITLE_MAX) {
+  if (
+    title.length < TEXT_LIMITS.TITLE_MIN ||
+    title.length > TEXT_LIMITS.TITLE_MAX
+  ) {
     fields.title = `Title must be ${TEXT_LIMITS.TITLE_MIN}–${TEXT_LIMITS.TITLE_MAX} characters.`;
   }
   if (description.length > TEXT_LIMITS.DESCRIPTION_MAX) {
     fields.description = `Description cannot exceed ${TEXT_LIMITS.DESCRIPTION_MAX} characters.`;
   }
   if (!Number.isInteger(rent) || rent <= 0) {
-    fields.rent = 'Monthly rent is required and must be a positive whole number.';
+    fields.rent =
+      'Monthly rent is required and must be a positive whole number.';
   }
   if (!Number.isInteger(deposit) || deposit < 0) {
     fields.deposit = 'Deposit must be a non-negative whole number.';
@@ -302,12 +333,14 @@ export async function mockSearchListings(params = {}) {
   rejectRawOperators(params);
 
   const db = getDb();
-  const active = db.listings.filter((item) => item.status === LISTING_STATUSES.ACTIVE);
+  const active = db.listings.filter(
+    (item) => item.status === LISTING_STATUSES.ACTIVE,
+  );
   const filtered = applyListingFilters(active, params);
   const sorted = sortEntries(
     filtered.map((listing) => ({ listing })),
     params.sort,
-    false
+    false,
   );
 
   const summaries = sorted.map((entry) => toListingSummaryDto(entry.listing));
@@ -321,13 +354,25 @@ export async function mockSearchNearListings(params = {}) {
   const lat = Number(params.lat);
   const lng = Number(params.lng);
   const radius =
-    params.radius === undefined || params.radius === '' ? DEFAULT_RADIUS_KM : Number(params.radius);
+    params.radius === undefined || params.radius === ''
+      ? DEFAULT_RADIUS_KM
+      : Number(params.radius);
 
   const fields = {};
-  if (params.lat === undefined || params.lat === '' || params.lng === undefined || params.lng === '' || !isValidCoords(lat, lng)) {
+  if (
+    params.lat === undefined ||
+    params.lat === '' ||
+    params.lng === undefined ||
+    params.lng === '' ||
+    !isValidCoords(lat, lng)
+  ) {
     fields.location = 'Valid lat and lng coordinates are required.';
   }
-  if (!Number.isFinite(radius) || radius < MIN_RADIUS_KM || radius > MAX_RADIUS_KM) {
+  if (
+    !Number.isFinite(radius) ||
+    radius < MIN_RADIUS_KM ||
+    radius > MAX_RADIUS_KM
+  ) {
     fields.radius = `Radius must be between ${MIN_RADIUS_KM} and ${MAX_RADIUS_KM} km.`;
   }
   if (Object.keys(fields).length > 0) {
@@ -335,7 +380,9 @@ export async function mockSearchNearListings(params = {}) {
   }
 
   const db = getDb();
-  const active = db.listings.filter((item) => item.status === LISTING_STATUSES.ACTIVE);
+  const active = db.listings.filter(
+    (item) => item.status === LISTING_STATUSES.ACTIVE,
+  );
   const filtered = applyListingFilters(active, params);
 
   const withDistance = [];
@@ -348,7 +395,9 @@ export async function mockSearchNearListings(params = {}) {
   }
 
   const sorted = sortEntries(withDistance, params.sort, true);
-  const summaries = sorted.map((entry) => toListingSummaryDto(entry.listing, entry.distanceKm));
+  const summaries = sorted.map((entry) =>
+    toListingSummaryDto(entry.listing, entry.distanceKm),
+  );
   return paginate(summaries, params.page, params.limit);
 }
 
@@ -388,7 +437,9 @@ export async function mockGetMyListings(params = {}) {
   const caller = requireRole(ROLES.OWNER);
 
   if (params.status && !LISTING_STATUS_VALUES.includes(params.status)) {
-    throw validationError('Invalid listing status filter.', { status: 'Invalid status.' });
+    throw validationError('Invalid listing status filter.', {
+      status: 'Invalid status.',
+    });
   }
 
   const db = getDb();

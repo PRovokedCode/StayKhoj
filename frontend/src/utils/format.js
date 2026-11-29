@@ -32,7 +32,11 @@ export function formatRent(amount) {
  * @returns {string}
  */
 export function formatDistance(distanceKm) {
-  if (typeof distanceKm !== 'number' || !Number.isFinite(distanceKm) || distanceKm < 0) {
+  if (
+    typeof distanceKm !== 'number' ||
+    !Number.isFinite(distanceKm) ||
+    distanceKm < 0
+  ) {
     return '';
   }
   const rounded = Number(distanceKm.toFixed(1));

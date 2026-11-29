@@ -1,50 +1,50 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { searchListings, searchNearListings } from "../api/listings.js";
-import EmptyState from "../components/EmptyState.jsx";
-import ErrorState from "../components/ErrorState.jsx";
-import FilterPanel from "../components/FilterPanel.jsx";
-import { FilterIcon } from "../components/Icons.jsx";
-import ListingCard from "../components/ListingCard.jsx";
-import Loader from "../components/Loader.jsx";
-import LocationSearchBar from "../components/LocationSearchBar.jsx";
-import MapView from "../components/MapView.jsx";
-import Pagination from "../components/Pagination.jsx";
-import { DEFAULT_RADIUS_KM, PAGINATION } from "../constants/config.js";
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { searchListings, searchNearListings } from '../api/listings.js';
+import EmptyState from '../components/EmptyState.jsx';
+import ErrorState from '../components/ErrorState.jsx';
+import FilterPanel from '../components/FilterPanel.jsx';
+import { FilterIcon } from '../components/Icons.jsx';
+import ListingCard from '../components/ListingCard.jsx';
+import Loader from '../components/Loader.jsx';
+import LocationSearchBar from '../components/LocationSearchBar.jsx';
+import MapView from '../components/MapView.jsx';
+import Pagination from '../components/Pagination.jsx';
+import { DEFAULT_RADIUS_KM, PAGINATION } from '../constants/config.js';
 import {
   LISTING_STATUSES,
   SORT_OPTION_LABELS,
   SORT_OPTIONS,
-} from "../constants/enums.js";
-import { haversineKm } from "../utils/distance.js";
-import { isValidCoords } from "../utils/geo.js";
+} from '../constants/enums.js';
+import { haversineKm } from '../utils/distance.js';
+import { isValidCoords } from '../utils/geo.js';
 
 function parseSearchState(searchParams) {
-  const q = searchParams.get("q") || "";
-  const rawLat = searchParams.get("lat");
-  const rawLng = searchParams.get("lng");
-  const lat = rawLat !== null && rawLat !== "" ? Number(rawLat) : NaN;
-  const lng = rawLng !== null && rawLng !== "" ? Number(rawLng) : NaN;
+  const q = searchParams.get('q') || '';
+  const rawLat = searchParams.get('lat');
+  const rawLng = searchParams.get('lng');
+  const lat = rawLat !== null && rawLat !== '' ? Number(rawLat) : NaN;
+  const lng = rawLng !== null && rawLng !== '' ? Number(rawLng) : NaN;
   const hasGeo = isValidCoords(lat, lng);
 
-  const rawRadius = Number(searchParams.get("radius"));
+  const rawRadius = Number(searchParams.get('radius'));
   const radius =
     Number.isFinite(rawRadius) && rawRadius > 0 ? rawRadius : DEFAULT_RADIUS_KM;
 
-  const minRent = searchParams.get("minRent") || "";
-  const maxRent = searchParams.get("maxRent") || "";
-  const sharingType = searchParams.get("sharingType") || "";
-  const genderPreference = searchParams.get("genderPreference") || "";
-  const food = searchParams.get("food") || "";
-  const amenitiesRaw = searchParams.get("amenities") || "";
+  const minRent = searchParams.get('minRent') || '';
+  const maxRent = searchParams.get('maxRent') || '';
+  const sharingType = searchParams.get('sharingType') || '';
+  const genderPreference = searchParams.get('genderPreference') || '';
+  const food = searchParams.get('food') || '';
+  const amenitiesRaw = searchParams.get('amenities') || '';
   const amenities = amenitiesRaw
     ? amenitiesRaw
-        .split(",")
+        .split(',')
         .map((s) => s.trim())
         .filter(Boolean)
     : [];
 
-  const requestedSort = searchParams.get("sort") || "";
+  const requestedSort = searchParams.get('sort') || '';
   const allowedSorts = hasGeo
     ? [
         SORT_OPTIONS.DISTANCE,
@@ -59,7 +59,7 @@ function parseSearchState(searchParams) {
     ? requestedSort
     : defaultSort;
 
-  const rawPage = Number(searchParams.get("page"));
+  const rawPage = Number(searchParams.get('page'));
   const page =
     Number.isInteger(rawPage) && rawPage >= 1
       ? rawPage
@@ -85,28 +85,28 @@ function parseSearchState(searchParams) {
 
 function buildSearchParamsFromState(nextState) {
   const params = new URLSearchParams();
-  if (nextState.q) params.set("q", nextState.q);
+  if (nextState.q) params.set('q', nextState.q);
   if (nextState.searchCenter) {
-    params.set("lat", String(nextState.searchCenter.lat));
-    params.set("lng", String(nextState.searchCenter.lng));
-    params.set("radius", String(nextState.radius || DEFAULT_RADIUS_KM));
+    params.set('lat', String(nextState.searchCenter.lat));
+    params.set('lng', String(nextState.searchCenter.lng));
+    params.set('radius', String(nextState.radius || DEFAULT_RADIUS_KM));
   }
   if (nextState.filters.minRent)
-    params.set("minRent", nextState.filters.minRent);
+    params.set('minRent', nextState.filters.minRent);
   if (nextState.filters.maxRent)
-    params.set("maxRent", nextState.filters.maxRent);
+    params.set('maxRent', nextState.filters.maxRent);
   if (nextState.filters.sharingType) {
-    params.set("sharingType", nextState.filters.sharingType);
+    params.set('sharingType', nextState.filters.sharingType);
   }
   if (nextState.filters.genderPreference) {
-    params.set("genderPreference", nextState.filters.genderPreference);
+    params.set('genderPreference', nextState.filters.genderPreference);
   }
-  if (nextState.filters.food) params.set("food", nextState.filters.food);
+  if (nextState.filters.food) params.set('food', nextState.filters.food);
   if (nextState.filters.amenities?.length > 0) {
-    params.set("amenities", nextState.filters.amenities.join(","));
+    params.set('amenities', nextState.filters.amenities.join(','));
   }
-  if (nextState.sort) params.set("sort", nextState.sort);
-  params.set("page", String(nextState.page || 1));
+  if (nextState.sort) params.set('sort', nextState.sort);
+  params.set('page', String(nextState.page || 1));
   return params;
 }
 
@@ -118,7 +118,7 @@ export default function SearchResultsPage() {
   const [listings, setListings] = useState([]);
   const [meta, setMeta] = useState({
     page: 1,
-    limit: PAGINATION.DEFAULT_LIMIT,
+    limit: PAGINATION.SEARCH_LIMIT,
     total: 0,
     totalPages: 0,
   });
@@ -127,7 +127,7 @@ export default function SearchResultsPage() {
   const [retryCounter, setRetryCounter] = useState(0);
 
   const [selectedListingId, setSelectedListingId] = useState(null);
-  const [mobileView, setMobileView] = useState("list");
+  const [mobileView, setMobileView] = useState('list');
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   useEffect(() => {
@@ -149,7 +149,7 @@ export default function SearchResultsPage() {
             : undefined,
         sort: state.sort,
         page: state.page,
-        limit: PAGINATION.DEFAULT_LIMIT,
+        limit: PAGINATION.SEARCH_LIMIT,
       };
 
       try {
@@ -172,7 +172,7 @@ export default function SearchResultsPage() {
           setMeta(
             result.meta || {
               page: state.page,
-              limit: PAGINATION.DEFAULT_LIMIT,
+              limit: PAGINATION.SEARCH_LIMIT,
               total: activeOnly.length,
               totalPages: activeOnly.length > 0 ? 1 : 0,
             },
@@ -224,7 +224,7 @@ export default function SearchResultsPage() {
 
   function handleBrowseAll(radius) {
     updateUrlState({
-      q: "",
+      q: '',
       searchCenter: null,
       radius,
       sort:
@@ -245,11 +245,11 @@ export default function SearchResultsPage() {
   function handleResetFilters() {
     updateUrlState({
       filters: {
-        minRent: "",
-        maxRent: "",
-        sharingType: "",
-        genderPreference: "",
-        food: "",
+        minRent: '',
+        maxRent: '',
+        sharingType: '',
+        genderPreference: '',
+        food: '',
         amenities: [],
       },
       page: 1,
@@ -265,7 +265,7 @@ export default function SearchResultsPage() {
 
   function handleMapPick(lat, lng) {
     updateUrlState({
-      q: "Map pin",
+      q: 'Map pin',
       searchCenter: {
         lat: Number(lat.toFixed(5)),
         lng: Number(lng.toFixed(5)),
@@ -303,8 +303,8 @@ export default function SearchResultsPage() {
           {state.hasGeo && state.q
             ? `PGs near ${state.q}`
             : state.hasGeo
-              ? "Nearby PGs"
-              : "All active PGs"}
+              ? 'Nearby PGs'
+              : 'All active PGs'}
         </h1>
       </div>
 
@@ -325,7 +325,7 @@ export default function SearchResultsPage() {
             className="nb-btn bg-cream text-ink lg:hidden gap-2"
           >
             <FilterIcon size={16} />
-            <span>{showMobileFilters ? "Hide filters" : "Filters"}</span>
+            <span>{showMobileFilters ? 'Hide filters' : 'Filters'}</span>
           </button>
 
           <div
@@ -335,22 +335,22 @@ export default function SearchResultsPage() {
           >
             <button
               type="button"
-              aria-pressed={mobileView === "list"}
-              onClick={() => setMobileView("list")}
+              aria-pressed={mobileView === 'list'}
+              onClick={() => setMobileView('list')}
               className={`min-h-[44px] border-[3px] border-ink px-4 py-2 font-mono text-label uppercase ${
-                mobileView === "list"
-                  ? "bg-ink text-cream"
-                  : "bg-cream text-ink"
+                mobileView === 'list'
+                  ? 'bg-ink text-cream'
+                  : 'bg-cream text-ink'
               }`}
             >
               List
             </button>
             <button
               type="button"
-              aria-pressed={mobileView === "map"}
-              onClick={() => setMobileView("map")}
+              aria-pressed={mobileView === 'map'}
+              onClick={() => setMobileView('map')}
               className={`min-h-[44px] border-[3px] border-l-0 border-ink px-4 py-2 font-mono text-label uppercase ${
-                mobileView === "map" ? "bg-ink text-cream" : "bg-cream text-ink"
+                mobileView === 'map' ? 'bg-ink text-cream' : 'bg-cream text-ink'
               }`}
             >
               Map
@@ -360,8 +360,8 @@ export default function SearchResultsPage() {
 
         <p className="font-mono text-label uppercase text-ink tabular-nums">
           {isLoading
-            ? "Loading…"
-            : `${meta.total} ${meta.total === 1 ? "listing" : "listings"} found`}
+            ? 'Loading…'
+            : `${meta.total} ${meta.total === 1 ? 'listing' : 'listings'} found`}
         </p>
 
         <div className="flex items-center gap-2">
@@ -387,8 +387,10 @@ export default function SearchResultsPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)_320px] gap-6 items-start">
-        <div className={`${showMobileFilters ? "block" : "hidden"} lg:block`}>
+      <div className="grid grid-cols-1 lg:grid-cols-[248px_minmax(0,1fr)_330px] xl:grid-cols-[256px_minmax(0,1fr)_360px] gap-6 items-start">
+        <div
+          className={`${showMobileFilters ? 'block' : 'hidden'} lg:block lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto`}
+        >
           <FilterPanel
             filters={state.filters}
             onChangeFilters={handleChangeFilters}
@@ -398,7 +400,7 @@ export default function SearchResultsPage() {
 
         <div
           className={`${
-            mobileView === "list" ? "block" : "hidden"
+            mobileView === 'list' ? 'block' : 'hidden'
           } lg:block space-y-6`}
         >
           {isLoading ? <Loader count={3} label="Searching PGs…" /> : null}
@@ -409,7 +411,7 @@ export default function SearchResultsPage() {
               title="Unable to load PG listings"
               message={
                 apiError.message ||
-                "Something went wrong while fetching listings."
+                'Something went wrong while fetching listings.'
               }
               onRetry={() => setRetryCounter((n) => n + 1)}
             />
@@ -421,14 +423,14 @@ export default function SearchResultsPage() {
               title={
                 state.hasGeo
                   ? `Nothing within ${state.radius} km`
-                  : "No PGs match your filters"
+                  : 'No PGs match your filters'
               }
               message={
                 state.hasGeo
                   ? state.radius < 5
                     ? `Nothing matched within ${state.radius} km. Try widening the radius to 5 km or clearing some filters.`
                     : `Nothing matched within ${state.radius} km. Try clearing some filters or picking another location.`
-                  : "No active listings match your current filters. Clear filters to see all PGs."
+                  : 'No active listings match your current filters. Clear filters to see all PGs.'
               }
               actions={
                 <>
@@ -457,12 +459,12 @@ export default function SearchResultsPage() {
 
           {!isLoading && !apiError && listings.length > 0 ? (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 gap-5">
                 {listings.map((listing) => {
                   const coords = listing.location?.coordinates;
                   const fallbackDist =
                     state.hasGeo &&
-                    typeof listing.distanceKm !== "number" &&
+                    typeof listing.distanceKm !== 'number' &&
                     Array.isArray(coords)
                       ? haversineKm(
                           state.searchCenter.lat,
@@ -476,6 +478,7 @@ export default function SearchResultsPage() {
                     <ListingCard
                       key={listing._id}
                       listing={listing}
+                      layout="horizontal"
                       fallbackDistanceKm={fallbackDist}
                       searchCenter={state.searchCenter}
                       isHighlighted={selectedListingId === listing._id}
@@ -494,6 +497,7 @@ export default function SearchResultsPage() {
                 page={meta.page}
                 totalPages={meta.totalPages}
                 total={meta.total}
+                showWhenSinglePage
                 onPageChange={(nextPage) => updateUrlState({ page: nextPage })}
               />
             </>
@@ -501,7 +505,7 @@ export default function SearchResultsPage() {
         </div>
 
         <div
-          className={`${mobileView === "map" ? "block" : "hidden"} lg:block`}
+          className={`${mobileView === 'map' ? 'block' : 'hidden'} lg:block lg:sticky lg:top-6`}
         >
           <MapView
             listings={listings}
@@ -516,7 +520,7 @@ export default function SearchResultsPage() {
                 : `/listings/${id}`;
               navigate(target);
             }}
-            isVisible={mobileView === "map"}
+            isVisible={mobileView === 'map'}
           />
         </div>
       </div>

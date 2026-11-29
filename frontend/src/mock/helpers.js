@@ -106,7 +106,11 @@ export function decodeMockToken(token) {
   }
   try {
     const payload = JSON.parse(decodeBase64(parts[1]));
-    if (!payload?.sub || typeof payload.exp !== 'number' || payload.exp <= Date.now()) {
+    if (
+      !payload?.sub ||
+      typeof payload.exp !== 'number' ||
+      payload.exp <= Date.now()
+    ) {
       return null;
     }
     return payload;
@@ -225,7 +229,7 @@ export function toListingDto(listing, caller = null) {
     status: listing.status,
     rejectionReason:
       canSeeRejection && listing.status === LISTING_STATUSES.REJECTED
-        ? listing.rejectionReason ?? null
+        ? (listing.rejectionReason ?? null)
         : null,
     avgRating: Number(listing.avgRating || 0),
     reviewCount: Number(listing.reviewCount || 0),
@@ -313,10 +317,19 @@ export function toInquiryDto(inquiry, includeSeekerContact = false) {
 }
 
 export function paginate(items, rawPage, rawLimit) {
-  const parsedPage = rawPage === undefined || rawPage === '' ? PAGINATION.DEFAULT_PAGE : Number(rawPage);
-  const parsedLimit = rawLimit === undefined || rawLimit === '' ? PAGINATION.DEFAULT_LIMIT : Number(rawLimit);
+  const parsedPage =
+    rawPage === undefined || rawPage === ''
+      ? PAGINATION.DEFAULT_PAGE
+      : Number(rawPage);
+  const parsedLimit =
+    rawLimit === undefined || rawLimit === ''
+      ? PAGINATION.DEFAULT_LIMIT
+      : Number(rawLimit);
 
-  const page = Number.isInteger(parsedPage) && parsedPage >= 1 ? parsedPage : PAGINATION.DEFAULT_PAGE;
+  const page =
+    Number.isInteger(parsedPage) && parsedPage >= 1
+      ? parsedPage
+      : PAGINATION.DEFAULT_PAGE;
   const limit =
     Number.isInteger(parsedLimit) && parsedLimit >= 1
       ? Math.min(parsedLimit, PAGINATION.MAX_LIMIT)

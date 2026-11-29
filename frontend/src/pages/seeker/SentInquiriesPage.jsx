@@ -52,7 +52,7 @@ export default function SentInquiriesPage() {
               limit: PAGINATION.DEFAULT_LIMIT,
               total: Array.isArray(data) ? data.length : 0,
               totalPages: Array.isArray(data) && data.length > 0 ? 1 : 0,
-            }
+            },
           );
         }
       } catch (error) {

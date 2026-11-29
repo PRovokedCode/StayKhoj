@@ -1,7 +1,7 @@
 export default function FormAlert({
-  variant = "info",
+  variant = 'info',
   children,
-  className = "",
+  className = '',
 }) {
   if (!children) {
     return null;

@@ -36,7 +36,7 @@ export default function ShortlistPage() {
         });
         if (!cancelled) {
           const activeItems = (Array.isArray(data) ? data : []).filter(
-            (entry) => entry?.listing?.status === LISTING_STATUSES.ACTIVE
+            (entry) => entry?.listing?.status === LISTING_STATUSES.ACTIVE,
           );
           setItems(activeItems);
           setMeta(
@@ -45,7 +45,7 @@ export default function ShortlistPage() {
               limit: PAGINATION.DEFAULT_LIMIT,
               total: activeItems.length,
               totalPages: activeItems.length > 0 ? 1 : 0,
-            }
+            },
           );
         }
       } catch (error) {
@@ -68,7 +68,9 @@ export default function ShortlistPage() {
 
   function handleShortlistChanged(listingId, isSaved) {
     if (!isSaved) {
-      setItems((prev) => prev.filter((entry) => entry.listing._id !== listingId));
+      setItems((prev) =>
+        prev.filter((entry) => entry.listing._id !== listingId),
+      );
       setMeta((prev) => {
         const nextTotal = Math.max(0, (prev.total || 1) - 1);
         return {

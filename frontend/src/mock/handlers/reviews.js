@@ -18,9 +18,14 @@ export async function mockGetListingReviews(listingId, params = {}) {
   const listing = db.listings.find((l) => l._id === listingId);
   const caller = tryGetCaller();
   const canViewInactive =
-    caller && listing && (caller._id === listing.owner || caller.role === ROLES.ADMIN);
+    caller &&
+    listing &&
+    (caller._id === listing.owner || caller.role === ROLES.ADMIN);
 
-  if (!listing || (listing.status !== LISTING_STATUSES.ACTIVE && !canViewInactive)) {
+  if (
+    !listing ||
+    (listing.status !== LISTING_STATUSES.ACTIVE && !canViewInactive)
+  ) {
     throw new ApiError({
       code: ERROR_CODES.NOT_FOUND,
       message: 'Listing not found.',
@@ -40,18 +45,27 @@ export async function mockCreateReview(payload = {}) {
   await simulateNetwork();
   const caller = requireRole(ROLES.SEEKER);
 
-  const listingId = typeof payload.listingId === 'string' ? payload.listingId.trim() : '';
+  const listingId =
+    typeof payload.listingId === 'string' ? payload.listingId.trim() : '';
   const rating = Number(payload.rating);
-  const comment = typeof payload.comment === 'string' ? payload.comment.trim() : '';
+  const comment =
+    typeof payload.comment === 'string' ? payload.comment.trim() : '';
 
   const fields = {};
   if (!listingId) {
     fields.listingId = 'Listing ID is required.';
   }
-  if (!Number.isInteger(rating) || rating < RATING_LIMITS.MIN || rating > RATING_LIMITS.MAX) {
+  if (
+    !Number.isInteger(rating) ||
+    rating < RATING_LIMITS.MIN ||
+    rating > RATING_LIMITS.MAX
+  ) {
     fields.rating = `Rating must be a whole number from ${RATING_LIMITS.MIN} to ${RATING_LIMITS.MAX}.`;
   }
-  if (comment.length < TEXT_LIMITS.REVIEW_MIN || comment.length > TEXT_LIMITS.REVIEW_MAX) {
+  if (
+    comment.length < TEXT_LIMITS.REVIEW_MIN ||
+    comment.length > TEXT_LIMITS.REVIEW_MAX
+  ) {
     fields.comment = `Comment must be ${TEXT_LIMITS.REVIEW_MIN}–${TEXT_LIMITS.REVIEW_MAX} characters.`;
   }
   if (Object.keys(fields).length > 0) {
@@ -76,7 +90,7 @@ export async function mockCreateReview(payload = {}) {
   }
 
   const alreadyReviewed = db.reviews.some(
-    (rev) => rev.listing === listingId && rev.user === caller._id
+    (rev) => rev.listing === listingId && rev.user === caller._id,
   );
   if (alreadyReviewed) {
     throw new ApiError({
@@ -134,7 +148,11 @@ export async function mockUpdateReview(id, payload = {}) {
 
   if ('rating' in payload) {
     const parsed = Number(payload.rating);
-    if (!Number.isInteger(parsed) || parsed < RATING_LIMITS.MIN || parsed > RATING_LIMITS.MAX) {
+    if (
+      !Number.isInteger(parsed) ||
+      parsed < RATING_LIMITS.MIN ||
+      parsed > RATING_LIMITS.MAX
+    ) {
       fields.rating = `Rating must be a whole number from ${RATING_LIMITS.MIN} to ${RATING_LIMITS.MAX}.`;
     } else {
       nextRating = parsed;
@@ -142,8 +160,12 @@ export async function mockUpdateReview(id, payload = {}) {
   }
 
   if ('comment' in payload) {
-    const trimmed = typeof payload.comment === 'string' ? payload.comment.trim() : '';
-    if (trimmed.length < TEXT_LIMITS.REVIEW_MIN || trimmed.length > TEXT_LIMITS.REVIEW_MAX) {
+    const trimmed =
+      typeof payload.comment === 'string' ? payload.comment.trim() : '';
+    if (
+      trimmed.length < TEXT_LIMITS.REVIEW_MIN ||
+      trimmed.length > TEXT_LIMITS.REVIEW_MAX
+    ) {
       fields.comment = `Comment must be ${TEXT_LIMITS.REVIEW_MIN}–${TEXT_LIMITS.REVIEW_MAX} characters.`;
     } else {
       nextComment = trimmed;

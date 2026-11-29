@@ -32,7 +32,9 @@ export async function mockGetAdminListings(params = {}) {
   const caller = requireRole(ROLES.ADMIN);
 
   if (params.status && !LISTING_STATUS_VALUES.includes(params.status)) {
-    throw validationError('Invalid listing status filter.', { status: 'Invalid status.' });
+    throw validationError('Invalid listing status filter.', {
+      status: 'Invalid status.',
+    });
   }
 
   const db = getDb();
@@ -49,7 +51,8 @@ export async function mockReviewListing(id, payload = {}) {
   const caller = requireRole(ROLES.ADMIN);
 
   const decision = payload.decision;
-  const reason = typeof payload.reason === 'string' ? payload.reason.trim() : '';
+  const reason =
+    typeof payload.reason === 'string' ? payload.reason.trim() : '';
 
   if (decision !== 'approve' && decision !== 'reject') {
     throw validationError('Decision must be approve or reject.', {
@@ -73,7 +76,9 @@ export async function mockReviewListing(id, payload = {}) {
   }
 
   listing.status =
-    decision === 'approve' ? LISTING_STATUSES.ACTIVE : LISTING_STATUSES.REJECTED;
+    decision === 'approve'
+      ? LISTING_STATUSES.ACTIVE
+      : LISTING_STATUSES.REJECTED;
   listing.rejectionReason = decision === 'reject' ? reason : null;
   listing.updatedAt = new Date().toISOString();
   saveDb(db);
@@ -99,14 +104,18 @@ export async function mockGetUsers(params = {}) {
     } else if (params.isActive === false || params.isActive === 'false') {
       isActiveFilter = false;
     } else {
-      throw validationError('Invalid isActive filter.', { isActive: 'Must be true or false.' });
+      throw validationError('Invalid isActive filter.', {
+        isActive: 'Must be true or false.',
+      });
     }
   }
 
   const db = getDb();
   const users = db.users
     .filter((u) => !params.role || u.role === params.role)
-    .filter((u) => isActiveFilter === null || Boolean(u.isActive) === isActiveFilter)
+    .filter(
+      (u) => isActiveFilter === null || Boolean(u.isActive) === isActiveFilter,
+    )
     .map(toUserDto);
 
   return paginate(users, params.page, params.limit);
@@ -117,7 +126,9 @@ export async function mockUpdateUserStatus(id, isActive) {
   const caller = requireRole(ROLES.ADMIN);
 
   if (typeof isActive !== 'boolean') {
-    throw validationError('isActive must be a boolean.', { isActive: 'Must be true or false.' });
+    throw validationError('isActive must be a boolean.', {
+      isActive: 'Must be true or false.',
+    });
   }
 
   if (id === caller._id) {
@@ -158,8 +169,12 @@ export async function mockGetOverview() {
       owners: db.users.filter((u) => u.role === ROLES.OWNER).length,
       seekers: db.users.filter((u) => u.role === ROLES.SEEKER).length,
       totalListings: db.listings.length,
-      activeListings: db.listings.filter((l) => l.status === LISTING_STATUSES.ACTIVE).length,
-      pendingListings: db.listings.filter((l) => l.status === LISTING_STATUSES.PENDING).length,
+      activeListings: db.listings.filter(
+        (l) => l.status === LISTING_STATUSES.ACTIVE,
+      ).length,
+      pendingListings: db.listings.filter(
+        (l) => l.status === LISTING_STATUSES.PENDING,
+      ).length,
     },
     meta: null,
   };

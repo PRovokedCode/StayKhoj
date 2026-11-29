@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
+import {
+  Link,
+  useLocation,
+  useParams,
+  useSearchParams,
+} from 'react-router-dom';
 import { getListingById } from '../api/listings.js';
 import { deleteReview, getListingReviews } from '../api/reviews.js';
 import { useAuth } from '../auth/AuthContext.jsx';
@@ -239,7 +244,9 @@ export default function ListingDetailsPage() {
         <ErrorState
           kicker="LISTING ERROR"
           title="Could not load PG details"
-          message={apiError?.message || 'Unable to load this listing right now.'}
+          message={
+            apiError?.message || 'Unable to load this listing right now.'
+          }
           onRetry={() => setRetryCounter((n) => n + 1)}
           extraAction={
             <Link to="/search" className="nb-btn bg-cream text-ink">
@@ -254,12 +261,19 @@ export default function ListingDetailsPage() {
   const listingCoords = toLeaflet(listing.location?.coordinates);
   const distanceKm =
     searchCenter && listingCoords
-      ? haversineKm(searchCenter.lat, searchCenter.lng, listingCoords[0], listingCoords[1])
+      ? haversineKm(
+          searchCenter.lat,
+          searchCenter.lng,
+          listingCoords[0],
+          listingCoords[1],
+        )
       : null;
   const distanceText =
     typeof distanceKm === 'number' ? formatDistance(distanceKm) : '';
 
-  const amenitiesList = Array.isArray(listing.amenities) ? listing.amenities : [];
+  const amenitiesList = Array.isArray(listing.amenities)
+    ? listing.amenities
+    : [];
 
   return (
     <div className="space-y-8">
@@ -282,7 +296,10 @@ export default function ListingDetailsPage() {
         <div className="space-y-6">
           <PhotoGallery images={listing.images} title={listing.title} />
 
-          <section aria-labelledby="about-pg-heading" className="nb-card p-4 sm:p-6 space-y-4">
+          <section
+            aria-labelledby="about-pg-heading"
+            className="nb-card p-4 sm:p-6 space-y-4"
+          >
             <h2
               id="about-pg-heading"
               className="font-display text-display-sm uppercase text-ink"
@@ -294,7 +311,10 @@ export default function ListingDetailsPage() {
             </p>
           </section>
 
-          <section aria-labelledby="amenities-heading" className="nb-card p-4 sm:p-6 space-y-4">
+          <section
+            aria-labelledby="amenities-heading"
+            className="nb-card p-4 sm:p-6 space-y-4"
+          >
             <h2
               id="amenities-heading"
               className="font-display text-display-sm uppercase text-ink"
@@ -317,7 +337,10 @@ export default function ListingDetailsPage() {
             )}
           </section>
 
-          <section aria-labelledby="location-heading" className="nb-card p-4 sm:p-6 space-y-4">
+          <section
+            aria-labelledby="location-heading"
+            className="nb-card p-4 sm:p-6 space-y-4"
+          >
             <h2
               id="location-heading"
               className="font-display text-display-sm uppercase text-ink"
@@ -333,7 +356,10 @@ export default function ListingDetailsPage() {
           </section>
         </div>
 
-        <aside aria-label="Listing summary" className="nb-card-featured p-4 sm:p-6 space-y-5 lg:sticky lg:top-6">
+        <aside
+          aria-label="Listing summary"
+          className="nb-card-featured p-4 sm:p-6 space-y-5 lg:sticky lg:top-6"
+        >
           <div className="space-y-2 border-b-[3px] border-ink pb-4">
             <h1 className="font-body text-[1.75rem] font-bold leading-tight text-ink">
               {listing.title}
@@ -363,7 +389,9 @@ export default function ListingDetailsPage() {
           <div className="space-y-3 border-b-[3px] border-ink pb-4">
             <div className="flex flex-wrap gap-2">
               <span className="rounded-pill border-2 border-ink bg-cream px-3 py-1 font-mono text-kicker uppercase text-ink">
-                {SHARING_TYPE_LABELS[listing.sharingType] || listing.sharingType} sharing
+                {SHARING_TYPE_LABELS[listing.sharingType] ||
+                  listing.sharingType}{' '}
+                sharing
               </span>
               <span className="rounded-pill border-2 border-ink bg-cream px-3 py-1 font-mono text-kicker uppercase text-ink">
                 {GENDER_PREFERENCE_LABELS[listing.genderPreference] ||
@@ -382,7 +410,9 @@ export default function ListingDetailsPage() {
 
           <div className="space-y-4">
             <div className="space-y-2">
-              <p className="font-mono text-label uppercase text-ink-2">Listed by</p>
+              <p className="font-mono text-label uppercase text-ink-2">
+                Listed by
+              </p>
               <p className="font-body text-body-strong text-ink">
                 {listing.owner?.name || 'PG Owner'}
               </p>
@@ -419,7 +449,10 @@ export default function ListingDetailsPage() {
         </aside>
       </div>
 
-      <section aria-labelledby="reviews-heading" className="nb-card p-4 sm:p-6 space-y-6">
+      <section
+        aria-labelledby="reviews-heading"
+        className="nb-card p-4 sm:p-6 space-y-6"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-ink pb-3">
           <h2
             id="reviews-heading"
@@ -436,7 +469,9 @@ export default function ListingDetailsPage() {
         <ReviewForm
           listingId={listing._id}
           existingReview={
-            user ? reviews.find((rev) => rev.user?._id === user._id) || null : null
+            user
+              ? reviews.find((rev) => rev.user?._id === user._id) || null
+              : null
           }
           onReviewSaved={handleReviewSaved}
         />

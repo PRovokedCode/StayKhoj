@@ -42,7 +42,7 @@ export default function ComparePage() {
             listing: data,
             distanceKm: item.distanceKm ?? null,
           };
-        })
+        }),
       );
 
       if (cancelled) {
@@ -127,7 +127,9 @@ export default function ComparePage() {
         ) : null}
       </div>
 
-      {compareNotice ? <FormAlert variant="warning">{compareNotice}</FormAlert> : null}
+      {compareNotice ? (
+        <FormAlert variant="warning">{compareNotice}</FormAlert>
+      ) : null}
 
       {showLoading ? <Loader count={2} label="Loading compared PGs…" /> : null}
 
@@ -135,7 +137,9 @@ export default function ComparePage() {
         <ErrorState
           kicker="COMPARE ERROR"
           title="Unable to load compared listings"
-          message={visibleError.message || 'Could not load one or more selected PGs.'}
+          message={
+            visibleError.message || 'Could not load one or more selected PGs.'
+          }
           onRetry={() => setRetryCounter((n) => n + 1)}
         />
       ) : null}

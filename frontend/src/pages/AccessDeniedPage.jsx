@@ -1,9 +1,9 @@
-import { Link } from "react-router-dom";
-import { getHomePathForRole, useAuth } from "../auth/AuthContext.jsx";
+import { Link } from 'react-router-dom';
+import { getHomePathForRole, useAuth } from '../auth/AuthContext.jsx';
 
 export default function AccessDeniedPage() {
   const { user } = useAuth();
-  const homePath = user ? getHomePathForRole(user.role) : "/";
+  const homePath = user ? getHomePathForRole(user.role) : '/';
 
   return (
     <section

@@ -11,7 +11,9 @@ import { CloseIcon } from './Icons.jsx';
 function getBestSet(entries, selector, mode = 'min') {
   const values = entries
     .map((entry) => ({ id: entry.listing._id, value: selector(entry) }))
-    .filter((item) => typeof item.value === 'number' && Number.isFinite(item.value));
+    .filter(
+      (item) => typeof item.value === 'number' && Number.isFinite(item.value),
+    );
 
   if (values.length < 2) {
     return new Set();
@@ -33,7 +35,7 @@ export default function CompareTable({ entries = [], onRemove }) {
   const bestRatingIds = getBestSet(
     entries,
     (e) => (e.listing.reviewCount > 0 ? e.listing.avgRating : null),
-    'max'
+    'max',
   );
 
   const rows = [
@@ -87,8 +89,7 @@ export default function CompareTable({ entries = [], onRemove }) {
       key: 'food',
       label: 'Food',
       bestIds: new Set(),
-      render: ({ listing }) =>
-        FOOD_OPTION_LABELS[listing.food] || listing.food,
+      render: ({ listing }) => FOOD_OPTION_LABELS[listing.food] || listing.food,
     },
     {
       key: 'amenities',

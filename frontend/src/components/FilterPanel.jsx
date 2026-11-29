@@ -68,11 +68,11 @@ export default function FilterPanel({
 
   const hasActiveFilters = Boolean(
     filters.minRent ||
-      filters.maxRent ||
-      filters.sharingType ||
-      filters.genderPreference ||
-      filters.food ||
-      (filters.amenities && filters.amenities.length > 0)
+    filters.maxRent ||
+    filters.sharingType ||
+    filters.genderPreference ||
+    filters.food ||
+    (filters.amenities && filters.amenities.length > 0),
   );
 
   return (
@@ -186,7 +186,9 @@ export default function FilterPanel({
           id="filter-gender"
           name="genderPreference"
           value={filters.genderPreference || ''}
-          onChange={(e) => onChangeFilters({ genderPreference: e.target.value })}
+          onChange={(e) =>
+            onChangeFilters({ genderPreference: e.target.value })
+          }
           className="nb-input"
         >
           <option value="">All</option>

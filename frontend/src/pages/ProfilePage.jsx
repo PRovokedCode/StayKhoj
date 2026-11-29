@@ -1,20 +1,20 @@
-import { useEffect, useRef, useState } from "react";
-import { updateMe } from "../api/users.js";
-import { useAuth } from "../auth/AuthContext.jsx";
-import FormAlert from "../components/FormAlert.jsx";
-import FormField from "../components/FormField.jsx";
-import { ROLE_LABELS } from "../constants/enums.js";
-import { validateProfile } from "../utils/validators.js";
+import { useEffect, useRef, useState } from 'react';
+import { updateMe } from '../api/users.js';
+import { useAuth } from '../auth/AuthContext.jsx';
+import FormAlert from '../components/FormAlert.jsx';
+import FormField from '../components/FormField.jsx';
+import { ROLE_LABELS } from '../constants/enums.js';
+import { validateProfile } from '../utils/validators.js';
 
 export default function ProfilePage() {
   const { user, updateUserProfile } = useAuth();
 
-  const [name, setName] = useState(user?.name || "");
-  const [phone, setPhone] = useState(user?.phone || "");
+  const [name, setName] = useState(user?.name || '');
+  const [phone, setPhone] = useState(user?.phone || '');
   const [prevUser, setPrevUser] = useState(user);
   const [fieldErrors, setFieldErrors] = useState({});
-  const [formError, setFormError] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
+  const [formError, setFormError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
   const [isSaving, setIsSaving] = useState(false);
 
   const nameRef = useRef(null);
@@ -23,13 +23,13 @@ export default function ProfilePage() {
   if (prevUser !== user) {
     setPrevUser(user);
     if (user) {
-      setName(user.name || "");
-      setPhone(user.phone || "");
+      setName(user.name || '');
+      setPhone(user.phone || '');
     }
   }
 
   const isDirty = Boolean(
-    user && (name !== (user.name || "") || phone !== (user.phone || "")),
+    user && (name !== (user.name || '') || phone !== (user.phone || '')),
   );
 
   useEffect(() => {
@@ -38,10 +38,10 @@ export default function ProfilePage() {
     }
     function handleBeforeUnload(event) {
       event.preventDefault();
-      event.returnValue = "";
+      event.returnValue = '';
     }
-    window.addEventListener("beforeunload", handleBeforeUnload);
-    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
   }, [isDirty]);
 
   function focusFirstError(errors) {
@@ -55,8 +55,8 @@ export default function ProfilePage() {
       return;
     }
 
-    setFormError("");
-    setSuccessMessage("");
+    setFormError('');
+    setSuccessMessage('');
 
     const { isValid, errors } = validateProfile({ name, phone });
     if (!isValid) {
@@ -74,13 +74,13 @@ export default function ProfilePage() {
         phone: phone.trim(),
       });
       updateUserProfile(data);
-      setSuccessMessage("Profile updated.");
+      setSuccessMessage('Profile updated.');
     } catch (error) {
       if (error?.fields) {
         setFieldErrors(error.fields);
         focusFirstError(error.fields);
       }
-      setFormError(error?.message || "Unable to update profile. Try again.");
+      setFormError(error?.message || 'Unable to update profile. Try again.');
     } finally {
       setIsSaving(false);
     }
@@ -135,7 +135,7 @@ export default function ProfilePage() {
             onChange={(e) => setName(e.target.value)}
             aria-invalid={Boolean(fieldErrors.name)}
             aria-describedby={
-              fieldErrors.name ? "profile-name-error" : undefined
+              fieldErrors.name ? 'profile-name-error' : undefined
             }
             className="nb-input"
           />
@@ -154,7 +154,7 @@ export default function ProfilePage() {
             onChange={(e) => setPhone(e.target.value)}
             aria-invalid={Boolean(fieldErrors.phone)}
             aria-describedby={
-              fieldErrors.phone ? "profile-phone-error" : undefined
+              fieldErrors.phone ? 'profile-phone-error' : undefined
             }
             className="nb-input"
           />
@@ -166,7 +166,7 @@ export default function ProfilePage() {
             disabled={isSaving}
             className="nb-btn bg-green-dark text-cream"
           >
-            {isSaving ? "Saving…" : "Save changes"}
+            {isSaving ? 'Saving…' : 'Save changes'}
           </button>
         </div>
       </form>

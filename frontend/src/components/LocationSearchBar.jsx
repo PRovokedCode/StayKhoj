@@ -12,7 +12,9 @@ export default function LocationSearchBar({
   showClearLocation = false,
 }) {
   const [query, setQuery] = useState(initialQuery);
-  const [radius, setRadius] = useState(Number(initialRadius) || DEFAULT_RADIUS_KM);
+  const [radius, setRadius] = useState(
+    Number(initialRadius) || DEFAULT_RADIUS_KM,
+  );
   const [prevInitialQuery, setPrevInitialQuery] = useState(initialQuery);
   const [prevInitialRadius, setPrevInitialRadius] = useState(initialRadius);
   const [isGeocoding, setIsGeocoding] = useState(false);
@@ -50,7 +52,8 @@ export default function LocationSearchBar({
         setSearchIssue({
           kicker: 'ENTER A PLACE',
           title: 'Type a location or use current location',
-          message: 'Enter a workplace, college, or area name to search nearby PGs.',
+          message:
+            'Enter a workplace, college, or area name to search nearby PGs.',
         });
       }
       return;
@@ -63,7 +66,8 @@ export default function LocationSearchBar({
         setSearchIssue({
           kicker: "COULDN'T FIND THAT PLACE",
           title: 'No matching location found',
-          message: 'Check the spelling, try a broader Jaipur area, or use your current location.',
+          message:
+            'Check the spelling, try a broader Jaipur area, or use your current location.',
         });
         return;
       }
@@ -83,7 +87,9 @@ export default function LocationSearchBar({
       setSearchIssue({
         kicker: 'GEOCODE ERROR',
         title: 'Location lookup failed',
-        message: error?.message || 'Unable to look up that place right now. Try again.',
+        message:
+          error?.message ||
+          'Unable to look up that place right now. Try again.',
       });
     } finally {
       setIsGeocoding(false);
@@ -102,7 +108,8 @@ export default function LocationSearchBar({
       setSearchIssue({
         kicker: 'LOCATION UNAVAILABLE',
         title: 'Geolocation not supported',
-        message: 'Your browser cannot read your location. Type a workplace, college, or area instead.',
+        message:
+          'Your browser cannot read your location. Type a workplace, college, or area instead.',
       });
       return;
     }
@@ -125,7 +132,8 @@ export default function LocationSearchBar({
           setSearchIssue({
             kicker: 'LOCATION BLOCKED',
             title: 'Location permission denied',
-            message: 'Allow location access in your browser, or type a place name instead.',
+            message:
+              'Allow location access in your browser, or type a place name instead.',
           });
         } else {
           setSearchIssue({
@@ -135,7 +143,7 @@ export default function LocationSearchBar({
           });
         }
       },
-      { enableHighAccuracy: false, timeout: 10000 }
+      { enableHighAccuracy: false, timeout: 10000 },
     );
   }
 

@@ -31,7 +31,7 @@ export async function mockSendInquiry(payload = {}) {
 
   const nowMs = Date.now();
   const recent = (inquiryTimestampsByUser.get(caller._id) || []).filter(
-    (ts) => nowMs - ts < RATE_WINDOW_MS
+    (ts) => nowMs - ts < RATE_WINDOW_MS,
   );
   if (recent.length >= MAX_INQUIRIES_PER_WINDOW) {
     throw new ApiError({
@@ -41,14 +41,19 @@ export async function mockSendInquiry(payload = {}) {
     });
   }
 
-  const listingId = typeof payload.listingId === 'string' ? payload.listingId.trim() : '';
-  const message = typeof payload.message === 'string' ? payload.message.trim() : '';
+  const listingId =
+    typeof payload.listingId === 'string' ? payload.listingId.trim() : '';
+  const message =
+    typeof payload.message === 'string' ? payload.message.trim() : '';
 
   const fields = {};
   if (!listingId) {
     fields.listingId = 'Listing ID is required.';
   }
-  if (message.length < TEXT_LIMITS.INQUIRY_MIN || message.length > TEXT_LIMITS.INQUIRY_MAX) {
+  if (
+    message.length < TEXT_LIMITS.INQUIRY_MIN ||
+    message.length > TEXT_LIMITS.INQUIRY_MAX
+  ) {
     fields.message = `Message must be ${TEXT_LIMITS.INQUIRY_MIN}–${TEXT_LIMITS.INQUIRY_MAX} characters.`;
   }
   if (Object.keys(fields).length > 0) {
@@ -114,7 +119,9 @@ export async function mockGetReceivedInquiries(params = {}) {
   const caller = requireRole(ROLES.OWNER);
 
   if (params.status && !INQUIRY_STATUS_VALUES.includes(params.status)) {
-    throw validationError('Invalid inquiry status filter.', { status: 'Invalid status.' });
+    throw validationError('Invalid inquiry status filter.', {
+      status: 'Invalid status.',
+    });
   }
 
   const db = getDb();

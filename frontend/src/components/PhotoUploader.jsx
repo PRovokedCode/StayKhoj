@@ -67,7 +67,7 @@ export default function PhotoUploader({
 
     if (totalCount + incoming.length > IMAGE_LIMITS.MAX_COUNT) {
       setLocalError(
-        `You can upload at most ${IMAGE_LIMITS.MAX_COUNT} photos (${remainingSlots} slot${remainingSlots === 1 ? '' : 's'} left).`
+        `You can upload at most ${IMAGE_LIMITS.MAX_COUNT} photos (${remainingSlots} slot${remainingSlots === 1 ? '' : 's'} left).`,
       );
       return;
     }
@@ -128,11 +128,13 @@ export default function PhotoUploader({
 
     setLocalError('');
     if (target.kind === 'existing') {
-      onChangeExisting?.(existingImages.filter((_, idx) => idx !== target.index));
+      onChangeExisting?.(
+        existingImages.filter((_, idx) => idx !== target.index),
+      );
       onChangeNewFiles?.([...newFiles, file]);
     } else {
       onChangeNewFiles?.(
-        newFiles.map((item, idx) => (idx === target.index ? file : item))
+        newFiles.map((item, idx) => (idx === target.index ? file : item)),
       );
     }
   }
@@ -200,8 +202,8 @@ export default function PhotoUploader({
               Drop photos here or browse from your device
             </p>
             <p className="font-mono text-kicker uppercase text-ink-2">
-              JPEG, PNG, or WebP · Max {IMAGE_LIMITS.MAX_SIZE_MB} MB each · Up to{' '}
-              {IMAGE_LIMITS.MAX_COUNT} photos
+              JPEG, PNG, or WebP · Max {IMAGE_LIMITS.MAX_SIZE_MB} MB each · Up
+              to {IMAGE_LIMITS.MAX_COUNT} photos
             </p>
           </div>
 
@@ -227,7 +229,9 @@ export default function PhotoUploader({
         >
           <div className="flex items-center justify-between font-mono text-kicker uppercase text-ink tabular-nums">
             <span>Uploading listing and photos…</span>
-            <span>{Math.min(100, Math.max(0, Math.round(uploadProgress)))}%</span>
+            <span>
+              {Math.min(100, Math.max(0, Math.round(uploadProgress)))}%
+            </span>
           </div>
           <div className="h-5 w-full border-[3px] border-ink bg-cream-2">
             <div
@@ -263,6 +267,9 @@ export default function PhotoUploader({
                 <img
                   src={url}
                   alt={`Saved property photo ${index + 1}`}
+                  width="800"
+                  height="600"
+                  loading="lazy"
                   className="h-full w-full object-cover"
                 />
                 <span className="absolute left-2 top-2 border-2 border-ink bg-cream px-1.5 py-0.5 font-mono text-kicker uppercase text-ink">
@@ -301,6 +308,8 @@ export default function PhotoUploader({
                   <img
                     src={previewUrls[index]}
                     alt={`Selected upload ${file.name}`}
+                    width="800"
+                    height="600"
                     className="h-full w-full object-cover"
                   />
                 ) : null}

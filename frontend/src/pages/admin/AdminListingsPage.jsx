@@ -7,7 +7,10 @@ import Loader from '../../components/Loader.jsx';
 import Pagination from '../../components/Pagination.jsx';
 import StatusBadge from '../../components/StatusBadge.jsx';
 import { PAGINATION } from '../../constants/config.js';
-import { LISTING_STATUS_LABELS, LISTING_STATUSES } from '../../constants/enums.js';
+import {
+  LISTING_STATUS_LABELS,
+  LISTING_STATUSES,
+} from '../../constants/enums.js';
 import { formatRent } from '../../utils/format.js';
 
 const VALID_TABS = ['pending', 'active', 'rejected', 'all'];
@@ -64,7 +67,10 @@ export default function AdminListingsPage() {
       try {
         const result =
           activeTab === LISTING_STATUSES.PENDING
-            ? await getPendingListings({ page, limit: PAGINATION.DEFAULT_LIMIT })
+            ? await getPendingListings({
+                page,
+                limit: PAGINATION.DEFAULT_LIMIT,
+              })
             : await getAdminListings({
                 status: activeTab === 'all' ? undefined : activeTab,
                 page,
@@ -83,7 +89,7 @@ export default function AdminListingsPage() {
             limit: PAGINATION.DEFAULT_LIMIT,
             total: items.length,
             totalPages: items.length > 0 ? 1 : 0,
-          }
+          },
         );
       } catch (error) {
         if (!cancelled) {
@@ -177,8 +183,12 @@ export default function AdminListingsPage() {
               ? 'All submitted PGs have been reviewed. Check Active or Rejected listings to inspect past decisions.'
               : 'Switch tabs above to view listings in another status.'
           }
-          actionLabel={activeTab === 'all' ? 'Back to Overview' : 'View all listings'}
-          onAction={activeTab === 'all' ? undefined : () => handleSelectTab('all')}
+          actionLabel={
+            activeTab === 'all' ? 'Back to Overview' : 'View all listings'
+          }
+          onAction={
+            activeTab === 'all' ? undefined : () => handleSelectTab('all')
+          }
           actionTo={activeTab === 'all' ? '/admin' : undefined}
         />
       ) : null}

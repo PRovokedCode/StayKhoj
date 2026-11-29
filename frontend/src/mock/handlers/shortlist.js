@@ -2,7 +2,12 @@
 import { ApiError } from '../../api/client.js';
 import { ERROR_CODES, LISTING_STATUSES, ROLES } from '../../constants/enums.js';
 import { getDb, nextId, saveDb } from '../db.js';
-import { paginate, requireRole, simulateNetwork, toListingSummaryDto } from '../helpers.js';
+import {
+  paginate,
+  requireRole,
+  simulateNetwork,
+  toListingSummaryDto,
+} from '../helpers.js';
 
 export async function mockAddShortlist(listingId) {
   await simulateNetwork();
@@ -26,7 +31,7 @@ export async function mockAddShortlist(listingId) {
   }
 
   const exists = db.shortlists.some(
-    (s) => s.seeker === caller._id && s.listing === listingId
+    (s) => s.seeker === caller._id && s.listing === listingId,
   );
   if (exists) {
     throw new ApiError({
@@ -60,7 +65,7 @@ export async function mockGetShortlist(params = {}) {
     .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
     .map((entry) => {
       const listing = db.listings.find(
-        (l) => l._id === entry.listing && l.status === LISTING_STATUSES.ACTIVE
+        (l) => l._id === entry.listing && l.status === LISTING_STATUSES.ACTIVE,
       );
       if (!listing) {
         return null;
@@ -82,7 +87,7 @@ export async function mockRemoveShortlist(listingId) {
 
   const db = getDb();
   const next = db.shortlists.filter(
-    (s) => !(s.seeker === caller._id && s.listing === listingId)
+    (s) => !(s.seeker === caller._id && s.listing === listingId),
   );
   if (next.length !== db.shortlists.length) {
     db.shortlists = next;

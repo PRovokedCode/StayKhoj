@@ -21,7 +21,10 @@ function buildInitialDb() {
 
 function hasLocalStorage() {
   try {
-    return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
+    return (
+      typeof window !== 'undefined' &&
+      typeof window.localStorage !== 'undefined'
+    );
   } catch {
     return false;
   }
@@ -37,7 +40,11 @@ function loadFromStorage() {
       return null;
     }
     const parsed = JSON.parse(raw);
-    if (!parsed || !Array.isArray(parsed.users) || !Array.isArray(parsed.listings)) {
+    if (
+      !parsed ||
+      !Array.isArray(parsed.users) ||
+      !Array.isArray(parsed.listings)
+    ) {
       return null;
     }
     return parsed;
@@ -101,7 +108,10 @@ export function recalculateListingRatings(listingId) {
   if (listingReviews.length === 0) {
     listing.avgRating = 0;
   } else {
-    const sum = listingReviews.reduce((acc, rev) => acc + Number(rev.rating || 0), 0);
+    const sum = listingReviews.reduce(
+      (acc, rev) => acc + Number(rev.rating || 0),
+      0,
+    );
     listing.avgRating = Number((sum / listingReviews.length).toFixed(1));
   }
 

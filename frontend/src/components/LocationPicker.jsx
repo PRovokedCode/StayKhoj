@@ -92,7 +92,12 @@ export default function LocationPicker({
 
     const numLat = Number(lat);
     const numLng = Number(lng);
-    const hasCoords = lat !== '' && lat !== null && lng !== '' && lng !== null && isValidCoords(numLat, numLng);
+    const hasCoords =
+      lat !== '' &&
+      lat !== null &&
+      lng !== '' &&
+      lng !== null &&
+      isValidCoords(numLat, numLng);
 
     if (!hasCoords) {
       if (markerRef.current) {
@@ -104,7 +109,9 @@ export default function LocationPicker({
     }
 
     if (!markerRef.current) {
-      const marker = L.marker([numLat, numLng], { draggable: !disabled }).addTo(map);
+      const marker = L.marker([numLat, numLng], { draggable: !disabled }).addTo(
+        map,
+      );
       marker.on('dragend', () => {
         const pos = marker.getLatLng();
         const nextLat = Number(pos.lat.toFixed(6));
@@ -129,14 +136,21 @@ export default function LocationPicker({
       Math.abs(prev.lng - numLng) > 0.00001;
 
     if (changedExternally) {
-      map.setView([numLat, numLng], Math.max(map.getZoom(), 15), { animate: false });
+      map.setView([numLat, numLng], Math.max(map.getZoom(), 15), {
+        animate: false,
+      });
       lastMarkerPosRef.current = { lat: numLat, lng: numLng };
     }
   }, [lat, lng, disabled]);
 
   const numLat = Number(lat);
   const numLng = Number(lng);
-  const hasCoords = lat !== '' && lat !== null && lng !== '' && lng !== null && isValidCoords(numLat, numLng);
+  const hasCoords =
+    lat !== '' &&
+    lat !== null &&
+    lng !== '' &&
+    lng !== null &&
+    isValidCoords(numLat, numLng);
 
   return (
     <div className="space-y-2">

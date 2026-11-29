@@ -59,12 +59,7 @@
       "sharingType": "double",
       "genderPreference": "boys",
       "food": "with meals",
-      "amenities": [
-        "Wi-Fi",
-        "AC",
-        "laundry",
-        "power backup"
-      ],
+      "amenities": ["Wi-Fi", "AC", "laundry", "power backup"],
       "images": [
         "https://picsum.photos/seed/lst_001-1/800/600",
         "https://picsum.photos/seed/lst_001-2/800/600",
@@ -73,10 +68,7 @@
       "address": "Sitapura, Jaipur, Rajasthan",
       "location": {
         "type": "Point",
-        "coordinates": [
-          75.8433,
-          26.7733
-        ]
+        "coordinates": [75.8433, 26.7733]
       },
       "status": "active",
       "rejectionReason": null,
@@ -95,11 +87,7 @@
       "sharingType": "double",
       "genderPreference": "any",
       "food": "with meals",
-      "amenities": [
-        "Wi-Fi",
-        "laundry",
-        "parking"
-      ],
+      "amenities": ["Wi-Fi", "laundry", "parking"],
       "images": [
         "https://picsum.photos/seed/lst_002-1/800/600",
         "https://picsum.photos/seed/lst_002-2/800/600",
@@ -108,10 +96,7 @@
       "address": "Sitapura, Jaipur, Rajasthan",
       "location": {
         "type": "Point",
-        "coordinates": [
-          75.8473,
-          26.7793
-        ]
+        "coordinates": [75.8473, 26.7793]
       },
       "status": "active",
       "rejectionReason": null,
@@ -130,10 +115,7 @@
       "sharingType": "triple",
       "genderPreference": "girls",
       "food": "with meals",
-      "amenities": [
-        "Wi-Fi",
-        "power backup"
-      ],
+      "amenities": ["Wi-Fi", "power backup"],
       "images": [
         "https://picsum.photos/seed/lst_003-1/800/600",
         "https://picsum.photos/seed/lst_003-2/800/600",
@@ -142,10 +124,7 @@
       "address": "Ramchandrapura, Jaipur, Rajasthan",
       "location": {
         "type": "Point",
-        "coordinates": [
-          75.867,
-          26.774
-        ]
+        "coordinates": [75.867, 26.774]
       },
       "status": "active",
       "rejectionReason": null,
@@ -164,13 +143,7 @@
       "sharingType": "single",
       "genderPreference": "any",
       "food": "kitchen",
-      "amenities": [
-        "Wi-Fi",
-        "AC",
-        "laundry",
-        "power backup",
-        "parking"
-      ],
+      "amenities": ["Wi-Fi", "AC", "laundry", "power backup", "parking"],
       "images": [
         "https://picsum.photos/seed/lst_004-1/800/600",
         "https://picsum.photos/seed/lst_004-2/800/600",
@@ -179,10 +152,7 @@
       "address": "Jagatpura, Jaipur, Rajasthan",
       "location": {
         "type": "Point",
-        "coordinates": [
-          75.8571,
-          26.8266
-        ]
+        "coordinates": [75.8571, 26.8266]
       },
       "status": "active",
       "rejectionReason": null,
@@ -201,11 +171,7 @@
       "sharingType": "double",
       "genderPreference": "boys",
       "food": "without meals",
-      "amenities": [
-        "Wi-Fi",
-        "AC",
-        "parking"
-      ],
+      "amenities": ["Wi-Fi", "AC", "parking"],
       "images": [
         "https://picsum.photos/seed/lst_005-1/800/600",
         "https://picsum.photos/seed/lst_005-2/800/600",
@@ -214,10 +180,7 @@
       "address": "Malviya Nagar, Jaipur, Rajasthan",
       "location": {
         "type": "Point",
-        "coordinates": [
-          75.8123,
-          26.8537
-        ]
+        "coordinates": [75.8123, 26.8537]
       },
       "status": "active",
       "rejectionReason": null,
@@ -236,11 +199,7 @@
       "sharingType": "triple",
       "genderPreference": "girls",
       "food": "with meals",
-      "amenities": [
-        "Wi-Fi",
-        "laundry",
-        "power backup"
-      ],
+      "amenities": ["Wi-Fi", "laundry", "power backup"],
       "images": [
         "https://picsum.photos/seed/lst_006-1/800/600",
         "https://picsum.photos/seed/lst_006-2/800/600",
@@ -249,10 +208,7 @@
       "address": "Mansarovar, Jaipur, Rajasthan",
       "location": {
         "type": "Point",
-        "coordinates": [
-          75.7645,
-          26.8449
-        ]
+        "coordinates": [75.7645, 26.8449]
       },
       "status": "active",
       "rejectionReason": null,
@@ -271,13 +227,7 @@
       "sharingType": "single",
       "genderPreference": "any",
       "food": "with meals",
-      "amenities": [
-        "Wi-Fi",
-        "AC",
-        "laundry",
-        "power backup",
-        "parking"
-      ],
+      "amenities": ["Wi-Fi", "AC", "laundry", "power backup", "parking"],
       "images": [
         "https://picsum.photos/seed/lst_007-1/800/600",
         "https://picsum.photos/seed/lst_007-2/800/600",
@@ -286,10 +236,7 @@
       "address": "Vaishali Nagar, Jaipur, Rajasthan",
       "location": {
         "type": "Point",
-        "coordinates": [
-          75.7273,
-          26.9124
-        ]
+        "coordinates": [75.7273, 26.9124]
       },
       "status": "active",
       "rejectionReason": null,
@@ -308,9 +255,7 @@
       "sharingType": "triple",
       "genderPreference": "boys",
       "food": "without meals",
-      "amenities": [
-        "Wi-Fi"
-      ],
+      "amenities": ["Wi-Fi"],
       "images": [
         "https://picsum.photos/seed/lst_008-1/800/600",
         "https://picsum.photos/seed/lst_008-2/800/600",
@@ -319,10 +264,7 @@
       "address": "Durgapura, Jaipur, Rajasthan",
       "location": {
         "type": "Point",
-        "coordinates": [
-          75.794,
-          26.859
-        ]
+        "coordinates": [75.794, 26.859]
       },
       "status": "active",
       "rejectionReason": null,
@@ -341,10 +283,7 @@
       "sharingType": "double",
       "genderPreference": "any",
       "food": "kitchen",
-      "amenities": [
-        "Wi-Fi",
-        "laundry"
-      ],
+      "amenities": ["Wi-Fi", "laundry"],
       "images": [
         "https://picsum.photos/seed/lst_009-1/800/600",
         "https://picsum.photos/seed/lst_009-2/800/600",
@@ -353,10 +292,7 @@
       "address": "Ramchandrapura, Jaipur, Rajasthan",
       "location": {
         "type": "Point",
-        "coordinates": [
-          75.876,
-          26.765
-        ]
+        "coordinates": [75.876, 26.765]
       },
       "status": "active",
       "rejectionReason": null,
@@ -375,10 +311,7 @@
       "sharingType": "double",
       "genderPreference": "girls",
       "food": "with meals",
-      "amenities": [
-        "Wi-Fi",
-        "AC"
-      ],
+      "amenities": ["Wi-Fi", "AC"],
       "images": [
         "https://picsum.photos/seed/lst_010-1/800/600",
         "https://picsum.photos/seed/lst_010-2/800/600",
@@ -387,10 +320,7 @@
       "address": "Jagatpura, Jaipur, Rajasthan",
       "location": {
         "type": "Point",
-        "coordinates": [
-          75.8621,
-          26.8306
-        ]
+        "coordinates": [75.8621, 26.8306]
       },
       "status": "pending",
       "rejectionReason": null,
@@ -409,10 +339,7 @@
       "sharingType": "single",
       "genderPreference": "any",
       "food": "without meals",
-      "amenities": [
-        "Wi-Fi",
-        "parking"
-      ],
+      "amenities": ["Wi-Fi", "parking"],
       "images": [
         "https://picsum.photos/seed/lst_011-1/800/600",
         "https://picsum.photos/seed/lst_011-2/800/600",
@@ -421,10 +348,7 @@
       "address": "Mansarovar, Jaipur, Rajasthan",
       "location": {
         "type": "Point",
-        "coordinates": [
-          75.7685,
-          26.8389
-        ]
+        "coordinates": [75.7685, 26.8389]
       },
       "status": "pending",
       "rejectionReason": null,
@@ -452,10 +376,7 @@
       "address": "Sitapura, Jaipur, Rajasthan",
       "location": {
         "type": "Point",
-        "coordinates": [
-          75.8333,
-          26.7833
-        ]
+        "coordinates": [75.8333, 26.7833]
       },
       "status": "rejected",
       "rejectionReason": "Photos do not match the listed address. Please upload clear photos of the property.",
